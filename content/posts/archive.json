@@ -39933,5 +39933,1013 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "archive-ai-engineering-book-diagram-truth-gate",
+    "title": "A diagram gate that checks the numbers, not only the render date",
+    "slug": {
+      "current": "ai-engineering-book-diagram-truth-gate"
+    },
+    "authorName": "Timur Isachenko",
+    "publishedAt": "2026-11-28T09:00:00.000Z",
+    "_updatedAt": "2026-11-28T09:00:00.000Z",
+    "excerpt": "Three diagrams in the ai-engineering-book-lab repo said the corpus held 794 videos when it held 1,468, and two CI checks passed them. This post shows the script that now derives the counts from the stats file, how its --check mode decides between lag and a wrong chart, and why the first version would have failed on a near-tie.",
+    "categories": [
+      "AI engineering",
+      "Testing"
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "n0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n0s0",
+            "text": "What does a CI check on a diagram prove when the diagram passes? It proves only that the PNG is newer than its source: three diagrams here passed two checks while they printed 794 videos for a corpus of 1,468.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n1",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n1l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab"
+          },
+          {
+            "_type": "link",
+            "_key": "n1l1",
+            "href": "/blog/from-copilot-to-colleague-the-book"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n1s0",
+            "text": "This post is for people who keep generated figures next to data that grows. It follows one fix in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n1s1",
+            "text": "ai-engineering-book-lab",
+            "marks": [
+              "n1l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n1s2",
+            "text": ", the repo behind the book ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n1s3",
+            "text": "From Copilot to Colleague",
+            "marks": [
+              "n1l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n1s4",
+            "text": ". You get the defect, the gate rules in code, and the tests that make the gate able to fail.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n2",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n2s0",
+            "text": "The defect: 794 printed, 1,468 in the corpus",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n3",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n3l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/ac32f1b"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n3s0",
+            "text": "Three diagrams quote the size of the video corpus. The script docstring says: \"All three were drawn when the corpus held 794 notes and were never revisited.\" The fix landed on 18 November 2026 in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s1",
+            "text": "ac32f1b",
+            "marks": [
+              "n3l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s2",
+            "text": ", subject \"diagrams: three diagrams said 794 videos; the corpus holds 1,468\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n4s0",
+            "text": "The three files are ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s1",
+            "text": "04-theme-corpus-map",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s2",
+            "text": " (a bar chart per theme), ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s3",
+            "text": "02-autoresearch-machine",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s4",
+            "text": " (the pipeline) and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s5",
+            "text": "maps/02-methodology-deep-dive",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s6",
+            "text": ". The test file calls the printed size \"46% wrong\". The workflow names a second fault: \"the chart's biggest bar named a theme that had fallen to fourth.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n5",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n5s0",
+            "text": "Why two checks passed a wrong diagram",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n6s0",
+            "text": "scripts/check_diagram_sync.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s1",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n6s2",
+            "text": "scripts/sync-diagrams.sh --check",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s3",
+            "text": " both reported the diagrams clean. The docstring gives the reason: both \"ask only whether the PNG is newer than its ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n6s4",
+            "text": ".excalidraw",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s5",
+            "text": " source.\" The workflow comment puts it in four words: \"Freshness is not truth.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n7s0",
+            "text": "The freshness check had its own fault before this one. A comment in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n7s1",
+            "text": ".github/workflows/diagrams-check.yml",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s2",
+            "text": " says the old step used ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n7s3",
+            "text": "stat -f %m",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s4",
+            "text": ". That is BSD syntax, and GNU coreutils reads it as ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n7s5",
+            "text": "file system",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s6",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n8l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/3d3935d"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n8s0",
+            "text": "Every call errored on ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n8s1",
+            "text": "ubuntu-latest",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n8s2",
+            "text": ", the error was swallowed, and the step printed \"0 stale, 0 missing-source\" each day. The comment says the workflow did not enforce this until 2026-11-15, when the logic moved to ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n8s3",
+            "text": "scripts/check_diagram_sync.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n8s4",
+            "text": ". The commit list for that day holds ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n8s5",
+            "text": "3d3935d",
+            "marks": [
+              "n8l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n8s6",
+            "text": ": \"diagrams: make the gate able to fail, and re-render the figure it found\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n9s0",
+            "text": "How the script derives the counts",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n10s0",
+            "text": "diagrams/_update_corpus_counts.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s1",
+            "text": " reads ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s2",
+            "text": "99_Meta/Corpus Stats.md",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s3",
+            "text": ". It parses the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s4",
+            "text": "- Total notes: N",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s5",
+            "text": " line and the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s6",
+            "text": "- Name: N",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s7",
+            "text": " lines under ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s8",
+            "text": "## Theme counts",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s9",
+            "text": ". It rewrites the counts, bar widths and colours in the theme map (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s10",
+            "text": "04-theme-corpus-map",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s11",
+            "text": "), and the corpus-size text in the other two, by element id. It does not render PNGs, so you run two commands:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n11",
+        "language": "bash",
+        "code": "python3 diagrams/_update_corpus_counts.py\nscripts/sync-diagrams.sh"
+      },
+      {
+        "_type": "block",
+        "_key": "n12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n12s0",
+            "text": "A second run against an unchanged stats file writes nothing. One parser bug shows in the tests: the theme parser did not stop at the next heading, and the \"Frequent speakers\" list \"parsed as twelve extra themes\". The parser now splits at the next ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n12s1",
+            "text": "## ",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n12s2",
+            "text": " heading.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n13",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n13s0",
+            "text": "The verdict: labels and colours fail at once, rank and lag fail past 5%",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n14s0",
+            "text": "CI runs ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n14s1",
+            "text": "python3 diagrams/_update_corpus_counts.py --check",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n14s2",
+            "text": ". In this mode the script edits copies in a temporary directory and writes nothing to the repo. The ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n14s3",
+            "text": "verdict",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n14s4",
+            "text": " function applies three rules in order:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n15",
+        "language": "python",
+        "code": "if problems:\n    return False, f\"{len(problems)} structural problem(s)\"\nif not changes:\n    return True, \"in sync\"\nif printed is None:\n    return False, \"headline count unreadable\"\nbehind = abs(total - printed) / total\nif behind > tolerance:\n    return False, f\"{behind:.1%} behind, tolerance {tolerance:.0%}\""
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n16s0",
+            "text": "A structural problem is a row with another theme's chapter label, a bar in another act's colour, a theme missing from or extra on the chart, or a ranking out of order. A wrong chapter label, a wrong colour, or a missing or extra theme fails at any tolerance. A ranking swap fails only when the lower row's count is more than the tolerance above the upper row's.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n17s0",
+            "text": "The default tolerance is ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n17s1",
+            "text": "0.05",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n17s2",
+            "text": ". The help text says why it is not zero: \"a gate that failed on every new note would be routed around within a week.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n18",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n18s0",
+            "text": "The near-tie that would have cried wolf",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n19l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/1846b5b"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n19s0",
+            "text": "The same day, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n19s1",
+            "text": "1846b5b",
+            "marks": [
+              "n19l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n19s2",
+            "text": " changed the ranking rule: \"diagrams: the truth gate would have cried wolf on a near-tie\". The docstring of ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n19s3",
+            "text": "structural_problems",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n19s4",
+            "text": " says the first version \"compared change labels, and so called any row swap structural\". ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n19s5",
+            "text": "Evals & Reliability",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n19s6",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n19s7",
+            "text": "Agent Architecture",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n19s8",
+            "text": " sat four notes apart. The test comment gives 838 and 834.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n20s0",
+            "text": "The docstring says four more talks would have reordered the chart, \"failed the gate on an unrelated corpus PR, and opened an issue a night\". The scheduled run opens an issue on failure. The rule now is:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n21",
+        "language": "python",
+        "code": "if below > above * (1 + tolerance):"
+      },
+      {
+        "_type": "block",
+        "_key": "n22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n22s0",
+            "text": "The rule reads both counts from the stats file, not from the chart. As a worked example, take the 838 notes that the test comment gives for ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s1",
+            "text": "Evals & Reliability",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s2",
+            "text": ". Then ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s3",
+            "text": "Agent Architecture",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s4",
+            "text": " must pass 879.9 (838 × 1.05) before the swap counts as structural. The live stats file has since moved on, so the threshold today is different.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n23s0",
+            "text": "The test ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s1",
+            "text": "test_a_near_tie_swap_is_lag_not_structure",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s2",
+            "text": " nudges ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s3",
+            "text": "Agent Architecture",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s4",
+            "text": " to three above ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s5",
+            "text": "Evals & Reliability",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s6",
+            "text": " and expects no problems. The test ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s7",
+            "text": "test_a_real_rank_change_is_structural",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s8",
+            "text": " sets one theme to three times the top row's count and expects a failure.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n24s0",
+            "text": "What the tests hold",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n25s0",
+            "text": "scripts/test_update_corpus_counts.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s1",
+            "text": " calls itself \"Negative controls\". Its cases check that a mislabelled row, a miscoloured bar and an unknown theme each fail. An eleventh theme stops the run with a \"10 rows\" error instead of losing a row. The smallest bar keeps a 4 px floor but prints its real count.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n26",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n26s0",
+            "text": "The tests above are for the gate script. The README says the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n26s1",
+            "text": "_gen_*.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n26s2",
+            "text": " figure scripts \"are not linted and have no tests\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n27s0",
+            "text": "What is not measured",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n28",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n28s0",
+            "text": "No file in the repo shows the output of a ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n28s1",
+            "text": "--check",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n28s2",
+            "text": " run, before or after the fix. The messages above come from the code.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n29",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n29s0",
+            "text": "No file records how many corpus PRs the first ranking rule would have failed. \"An issue a night\" is the docstring's forecast.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n30",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n30s0",
+            "text": "The 5% tolerance is a choice in the code, not a measured value.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n31",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n31s0",
+            "text": "This script checks three diagrams. The post does not cover other figures in the repo.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n32",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n32s0",
+            "text": "How this post was made: an AI agent drafted it from the sources listed for this post (the ai-engineering-book-lab script, tests, workflow, README and git log), a second agent reviewed it, and Timur merged it.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
