@@ -1,11 +1,11 @@
 title: A diagram gate that checks the numbers, not only the render date
 slug: ai-engineering-book-diagram-truth-gate
-excerpt: Three diagrams in the ai-engineering-book-lab repo said the corpus held 794 videos when it held 1,468, and two CI checks passed them. This post shows the script that now derives the counts from the stats file, how its --check mode decides between lag and a wrong chart, and why the first version would have failed on a near-tie.
+excerpt: Three diagrams in the ai-engineering-book-lab repo said the corpus held 794 videos when it held 1,468, and two CI checks passed them. This post shows the script that now derives the counts from the stats file, how its --check mode decides between lag and a wrong chart, and why, by its own docstring, the first ranking rule would have failed on a near-tie.
 category: AI engineering
 category: Testing
 date: 2026-11-28T09:00:00.000Z
 
-What does a CI check on a diagram prove when the diagram passes? It proves only that the PNG is newer than its source: three diagrams here passed two checks while they printed 794 videos for a corpus of 1,468.
+What does a CI check on a diagram prove when the diagram passes? A freshness check asks only whether the PNG is newer than its source: three diagrams here passed two checks while they printed 794 videos for a corpus of 1,468.
 
 This post is for people who keep generated figures next to data that grows. It follows one fix in [ai-engineering-book-lab](https://github.com/isatimur/ai-engineering-book-lab), the repo behind the book [From Copilot to Colleague](/blog/from-copilot-to-colleague-the-book). You get the defect, the gate rules in code, and the tests that make the gate able to fail.
 
@@ -32,11 +32,11 @@ python3 diagrams/_update_corpus_counts.py
 scripts/sync-diagrams.sh
 ```
 
-A second run against an unchanged stats file writes nothing. One parser bug shows in the tests: the theme parser did not stop at the next heading, and the "Frequent speakers" list "parsed as twelve extra themes". The parser now splits at the next `## ` heading.
+The script's docstring says a second run against an unchanged corpus writes nothing. One parser bug shows in the tests: the theme parser did not stop at the next heading, and the "Frequent speakers" list "parsed as twelve extra themes". The parser now splits at the next `## ` heading.
 
 ## The verdict: labels and colours fail at once, rank and lag fail past 5%
 
-CI runs `python3 diagrams/_update_corpus_counts.py --check`. In this mode the script edits copies in a temporary directory and writes nothing to the repo. The `verdict` function applies three rules in order:
+CI runs `python3 diagrams/_update_corpus_counts.py --check`. In this mode the script edits copies in a temporary directory and writes nothing to the repo. The `verdict` function runs four checks in order (excerpt):
 
 ```python
 if problems:
@@ -56,7 +56,7 @@ The default tolerance is `0.05`. The help text says why it is not zero: "a gate 
 
 ## The near-tie that would have cried wolf
 
-The same day, [1846b5b](https://github.com/isatimur/ai-engineering-book-lab/commit/1846b5b) changed the ranking rule: "diagrams: the truth gate would have cried wolf on a near-tie". The docstring of `structural_problems` says the first version "compared change labels, and so called any row swap structural". *Evals & Reliability* and *Agent Architecture* sat four notes apart. The test comment gives 838 and 834.
+On 18 November 2026, the same day as the fix above, [1846b5b](https://github.com/isatimur/ai-engineering-book-lab/commit/1846b5b) changed the ranking rule: "diagrams: the truth gate would have cried wolf on a near-tie". The docstring of `structural_problems` says the first version "compared change labels, and so called any row swap structural". *Evals & Reliability* and *Agent Architecture* sat four notes apart. The test comment gives 838 and 834.
 
 The docstring says four more talks would have reordered the chart, "failed the gate on an unrelated corpus PR, and opened an issue a night". The scheduled run opens an issue on failure. The rule now is:
 
@@ -66,7 +66,7 @@ if below > above * (1 + tolerance):
 
 The rule reads both counts from the stats file, not from the chart. As a worked example, take the 838 notes that the test comment gives for *Evals & Reliability*. Then *Agent Architecture* must pass 879.9 (838 × 1.05) before the swap counts as structural. The live stats file has since moved on, so the threshold today is different.
 
-The test `test_a_near_tie_swap_is_lag_not_structure` nudges *Agent Architecture* to three above *Evals & Reliability* and expects no problems. The test `test_a_real_rank_change_is_structural` sets one theme to three times the top row's count and expects a failure.
+The test `test_a_near_tie_swap_is_lag_not_structure` nudges *Agent Architecture* to three more than *Evals & Reliability* and expects no problems. The test `test_a_real_rank_change_is_structural` sets one theme to three times the top row's count and expects a failure.
 
 ## What the tests hold
 

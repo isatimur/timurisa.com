@@ -39943,7 +39943,7 @@
     "authorName": "Timur Isachenko",
     "publishedAt": "2026-11-28T09:00:00.000Z",
     "_updatedAt": "2026-11-28T09:00:00.000Z",
-    "excerpt": "Three diagrams in the ai-engineering-book-lab repo said the corpus held 794 videos when it held 1,468, and two CI checks passed them. This post shows the script that now derives the counts from the stats file, how its --check mode decides between lag and a wrong chart, and why the first version would have failed on a near-tie.",
+    "excerpt": "Three diagrams in the ai-engineering-book-lab repo said the corpus held 794 videos when it held 1,468, and two CI checks passed them. This post shows the script that now derives the counts from the stats file, how its --check mode decides between lag and a wrong chart, and why, by its own docstring, the first ranking rule would have failed on a near-tie.",
     "categories": [
       "AI engineering",
       "Testing"
@@ -39958,7 +39958,7 @@
           {
             "_type": "span",
             "_key": "n0s0",
-            "text": "What does a CI check on a diagram prove when the diagram passes? It proves only that the PNG is newer than its source: three diagrams here passed two checks while they printed 794 videos for a corpus of 1,468.",
+            "text": "What does a CI check on a diagram prove when the diagram passes? A freshness check asks only whether the PNG is newer than its source: three diagrams here passed two checks while they printed 794 videos for a corpus of 1,468.",
             "marks": []
           }
         ]
@@ -40423,7 +40423,7 @@
           {
             "_type": "span",
             "_key": "n12s0",
-            "text": "A second run against an unchanged stats file writes nothing. One parser bug shows in the tests: the theme parser did not stop at the next heading, and the \"Frequent speakers\" list \"parsed as twelve extra themes\". The parser now splits at the next ",
+            "text": "The script's docstring says a second run against an unchanged corpus writes nothing. One parser bug shows in the tests: the theme parser did not stop at the next heading, and the \"Frequent speakers\" list \"parsed as twelve extra themes\". The parser now splits at the next ",
             "marks": []
           },
           {
@@ -40493,7 +40493,7 @@
           {
             "_type": "span",
             "_key": "n14s4",
-            "text": " function applies three rules in order:",
+            "text": " function runs four checks in order (excerpt):",
             "marks": []
           }
         ]
@@ -40575,7 +40575,7 @@
           {
             "_type": "span",
             "_key": "n19s0",
-            "text": "The same day, ",
+            "text": "On 18 November 2026, the same day as the fix above, ",
             "marks": []
           },
           {
@@ -40735,7 +40735,7 @@
           {
             "_type": "span",
             "_key": "n23s4",
-            "text": " to three above ",
+            "text": " to three more than ",
             "marks": []
           },
           {
