@@ -40941,5 +40941,975 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "archive-ai-engineering-book-ingest-no-captions-verdict",
+    "title": "When may an ingest script say a video has no captions? Five fixes from October 2026",
+    "slug": {
+      "current": "ai-engineering-book-ingest-no-captions-verdict"
+    },
+    "authorName": "Timur Isachenko",
+    "publishedAt": "2026-12-02T09:00:00.000Z",
+    "_updatedAt": "2026-12-02T09:00:00.000Z",
+    "excerpt": "The ingest script in ai-engineering-book-lab marked talks as having no captions when YouTube only rate-limited it. This post follows the October 2026 commits that made \"no captions\" a verdict the script has to earn: a rate limit, an unpaced fetch loop, a fetch that ground for half an hour, an absent subtitle file, and an unknown error.",
+    "categories": [
+      "AI engineering",
+      "Testing"
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "n0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n0l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab"
+          },
+          {
+            "_type": "link",
+            "_key": "n0l1",
+            "href": "/blog/from-copilot-to-colleague-the-book"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n0s0",
+            "text": "When may a script write \"this video has no captions\"? In ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s1",
+            "text": "ai-engineering-book-lab",
+            "marks": [
+              "n0l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s2",
+            "text": ", a wrong answer lost talks from the corpus behind the book ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s3",
+            "text": "From Copilot to Colleague",
+            "marks": [
+              "n0l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s4",
+            "text": ". The answer now: only when ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s5",
+            "text": "yt-dlp",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s6",
+            "text": " says so in words. Anything else leaves the talk queued, and the code says that check \"has never fired\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n1s0",
+            "text": "This post is for people who bulk-read a service they do not control. It follows the ingest fixes from October 2026. You get each failure with its date and count, the rule the script uses now, and the limit the code leaves open on purpose.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n2",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n2s0",
+            "text": "Why a wrong \"no captions\" note is permanent",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n3s0",
+            "text": "The ingest fetches captions with ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s1",
+            "text": "yt-dlp",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s2",
+            "text": " and writes one note per talk into ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s3",
+            "text": "01_Videos",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s4",
+            "text": ". It finds missing talks by a glob of ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s5",
+            "text": "01_Videos/*.md",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s6",
+            "text": ". The code comment says a note written during a rate limit \"marks the talk permanently ingested with no transcript and nothing ever retries it.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n4s0",
+            "text": "The code calls ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s1",
+            "text": "unavailable",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s2",
+            "text": " \"a permanent verdict\". The fixes below change when the script may give it, and how the script behaves when a fetch fails.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n5",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n5s0",
+            "text": "10 October: a rate limit recorded as \"no captions\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n6s0",
+            "text": "The docstring of ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n6s1",
+            "text": "TranscriptFetchBlocked",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s2",
+            "text": " records the loss on 2026-10-10. On 2026-10-10, 16 of 18 talks became transcript-less notes \"while YouTube returned HTTP 429 — captions existed for every one of them.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n7l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/3406ef8"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n7s0",
+            "text": "The fix is commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n7s1",
+            "text": "3406ef8",
+            "marks": [
+              "n7l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s2",
+            "text": ", subject \"ingest: stop recording a rate-limit as \"no captions\", and unbreak synthesis\". A blocked fetch now raises ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n7s3",
+            "text": "TranscriptFetchBlocked",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s4",
+            "text": ", and the script writes no note.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n8",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n8s0",
+            "text": "13 October: pace the fetch, skip the blocked talk",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n9",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n9l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/3406942"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n9s0",
+            "text": "Three talks downloaded by hand on 2026-10-13. Then, by the code comment, \"the same three returned 429 the moment the unpaced loop asked for them.\" Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n9s1",
+            "text": "3406942",
+            "marks": [
+              "n9l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n9s2",
+            "text": " added pacing and changed a blocked talk from a halt to a skip.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n10s0",
+            "text": "The skip has its own number. The comment in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s1",
+            "text": "main()",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s2",
+            "text": " says that on 2026-10-13 \"exactly one of 206 was returning 429 while the rest downloaded fine.\" A halt would let that one video block every talk behind it.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n11",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n11s0",
+            "text": "30 October: three commits on one day",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n12s0",
+            "text": "The evidence file lists three ingest commits on 2026-10-30. Oldest first:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n13",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n13l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/a4a10f4"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n13s0",
+            "text": "a4a10f4",
+            "marks": [
+              "n13l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n13s1",
+            "text": ", \"fail fast on a blocked video instead of grinding for half an hour\". The retry settings were 5 / 3 / ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n13s2",
+            "text": "exp=5:120",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n13s3",
+            "text": ". One unfetchable video could burn about 30 minutes of backoff. A 10-video run wrote nothing in an hour, \"while the same command succeeded by hand in 10 seconds.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n14",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n14l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/a5a26db"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n14s0",
+            "text": "a5a26db",
+            "marks": [
+              "n14l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n14s1",
+            "text": ", \"an absent subtitle file is not proof the talk has no captions\". ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n14s2",
+            "text": "yt-dlp",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n14s3",
+            "text": " can exit 0 and write no file. That path cost two talks in a batch where 37 others succeeded. Both \"downloaded fine by hand minutes later.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n15",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n15l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/ed4d56a"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n15s0",
+            "text": "ed4d56a",
+            "marks": [
+              "n15l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n15s1",
+            "text": ", \"earn \"no captions\" with an allow-list, not a deny-list\". The first guard asked whether an error looked transient, and gave the permanent verdict to everything else. On 2026-10-30 one talk got ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n15s2",
+            "text": "unavailable",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n15s3",
+            "text": " from an error outside the transient list, \"while the talk has both en and en-orig auto-captions.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n16s0",
+            "text": "The rule now: only yt-dlp's own words count",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n17s0",
+            "text": "99_Meta/scripts/ingest_ai_engineer_videos.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n17s1",
+            "text": " holds the allow-list:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n18",
+        "language": "python",
+        "code": "# The ONLY evidence that a talk has no captions: yt-dlp saying so in words.\n# …\n_NO_SUBTITLES = (\n    \"has no subtitles\",\n    \"there are no subtitles\",\n    \"no subtitles for the requested languages\",\n    \"requested subtitles are not available\",\n)"
+      },
+      {
+        "_type": "block",
+        "_key": "n19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n19s0",
+            "text": "Every other failure raises ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n19s1",
+            "text": "TranscriptFetchBlocked",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n19s2",
+            "text": ". The comment gives the cost: \"one more attempt later and loses nothing.\" The pacing and retry flags now read:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n20",
+        "language": "python",
+        "code": "\"--sleep-requests\", os.environ.get(\"INGEST_SLEEP_REQUESTS\", \"2\"),\n\"--sleep-subtitles\", os.environ.get(\"INGEST_SLEEP_SUBTITLES\", \"3\"),\n# …\n\"--retries\", \"2\",\n\"--extractor-retries\", \"1\",\n\"--retry-sleep\", \"exp=3:20\","
+      },
+      {
+        "_type": "block",
+        "_key": "n21",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n21s0",
+            "text": "retry_ingest.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n21s1",
+            "text": " runs slower on purpose: 8 and 15 seconds of sleep, 3 attempts, and a wait between runs that doubles from 3 hours to 24 when nothing lands.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n22l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/1d64e87"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n22s0",
+            "text": "The commits after the fixes show the batches. On 30 and 31 October, batches of 78, 79 and 77 talks landed. Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s1",
+            "text": "1d64e87",
+            "marks": [
+              "n22l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s2",
+            "text": " on 2026-10-31 ingested \"the last 17 talks, closing the 343-talk backlog\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n23",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n23s0",
+            "text": "The known limit: the allow-list has never fired",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n24",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n24s0",
+            "text": "A code comment marks a \"KNOWN LIMIT\": \"this has never fired, and as written it cannot.\" ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n24s1",
+            "text": "yt-dlp",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n24s2",
+            "text": " prints \"There are no subtitles for the requested languages\" on stdout and exits 0. The check reads stderr, and only on a non-zero exit. A talk with no captions stays retryable forever.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n25s0",
+            "text": "The comment records a check on 2026-11-14: 1455 notes in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s1",
+            "text": "01_Videos",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s2",
+            "text": ", zero with ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s3",
+            "text": "transcript_status",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s4",
+            "text": " ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s5",
+            "text": "unavailable",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s6",
+            "text": ". The limit is \"left alone on purpose\", because \"making 'unavailable' easier to earn is how 16 of 18 talks were lost on 2026-10-10.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n26",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n26s0",
+            "text": "14 November: a new toolchain, the same 429",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n27l0",
+            "href": "https://github.com/isatimur/ai-engineering-book-lab/commit/cc242bd"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n27s0",
+            "text": "Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n27s1",
+            "text": "cc242bd",
+            "marks": [
+              "n27l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n27s2",
+            "text": " on 2026-11-14 recorded the toolchain: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n27s3",
+            "text": "yt-dlp",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n27s4",
+            "text": " 2026.10.26 with deno 2.9.8. A deno 1.41 on PATH \"was NOT detected\". The same probe on the new stack still got HTTP 429 on the caption endpoint.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n28",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n28l0",
+            "href": "/blog/ai-engineering-book-diagram-truth-gate"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n28s0",
+            "text": "For a related gate in the same repo, see ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n28s1",
+            "text": "the diagram truth gate",
+            "marks": [
+              "n28l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n28s2",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n29",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n29s0",
+            "text": "What is not measured",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n30",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n30s0",
+            "text": "None of the files this post draws on shows a test that runs the allow-list against real ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n30s1",
+            "text": "yt-dlp",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n30s2",
+            "text": " output.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n31",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n31s0",
+            "text": "The code says it is \"untested\" whether the old ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n31s1",
+            "text": "yt-dlp",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n31s2",
+            "text": " stack made the rate limiting worse.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n32",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n32s0",
+            "text": "None of these files gives a total of talks lost before the fixes beyond the counts above (16 on 10 October, three on 30 October).",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n33",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n33s0",
+            "text": "The pacing values (2 / 3 and 8 / 15 seconds) are choices in the code. No file shows a measurement of the rate limit they avoid.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n34",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n34s0",
+            "text": "How this post was made: an AI agent drafted it from the project files listed in the repo, a second agent reviewed it, and Timur merged it.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
