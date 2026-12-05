@@ -78,7 +78,10 @@
     "**/@sanity/runtime-cli/adm-zip": "0.6.1",
     "**/cross-spawn": "7.1.2",
     "**/@module-federation/dts-plugin/ws": "8.23.1",
-    "**/jsdom/ws": "8.23.1"
+    "**/jsdom/ws": "8.23.1",
+    "**/@sanity/cli/tar": "8.1.3",
+    "**/@sanity/workbench-cli/tar": "8.1.3",
+    "**/skills/tar": "8.1.3"
   },
   "overrides": {
     "@vercel/frameworks": {
@@ -99,6 +102,15 @@
     },
     "@module-federation/dts-plugin": {
       "ws": "8.23.1"
+    },
+    "@sanity/cli": {
+      "tar": "8.1.3"
+    },
+    "@sanity/workbench-cli": {
+      "tar": "8.1.3"
+    },
+    "skills": {
+      "tar": "8.1.3"
     }
   }
 }
