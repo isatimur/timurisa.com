@@ -89,6 +89,12 @@
     },
     "sanity": {
       "adm-zip": "0.6.1"
+    },
+    "@architect/utils": {
+      "glob": "10.5.0"
+    },
+    "@module-federation/dts-plugin": {
+      "ws": "8.23.1"
     }
   }
 }
