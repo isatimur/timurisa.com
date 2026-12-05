@@ -41911,5 +41911,696 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "archive-porto-3d-draw-only-the-road-cells-in-view",
+    "title": "Porto 3D perf round 3: drawing only the road cells in view",
+    "slug": {
+      "current": "porto-3d-draw-only-the-road-cells-in-view"
+    },
+    "authorName": "Timur Isachenko",
+    "publishedAt": "2026-12-04T09:30:00.000Z",
+    "_updatedAt": "2026-12-04T09:30:00.000Z",
+    "excerpt": "The porto-3d road layer spans the whole city, so three.js drew it in full even when the camera looked out to sea. Perf round 3 on 17 November 2026 sorted the road triangles into grid cells and draws only the cells in view. Here is how, what it cost at load, and the numbers from the repo's BASELINE.",
+    "categories": [
+      "Product engineering",
+      "Three.js"
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "n0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n0l0",
+            "href": "https://github.com/isatimur/porto-3d"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n0s0",
+            "text": "How do you stop three.js from drawing a mesh as wide as the city when most of it is behind the camera? This post is for developers who build large Three.js scenes from merged meshes. It follows perf round 3 of ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s1",
+            "text": "porto-3d",
+            "marks": [
+              "n0l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s2",
+            "text": ", a 3D map of Porto. You get the cause, the cell sort that fixed it, its load-time price, and the measured results.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n1s0",
+            "text": "What the measurements showed before the change",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n2s0",
+            "text": "The owner's goal for the round: \"do not draw the whole map, only the visible part\". The symptom was a ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s1",
+            "text": "#quest",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s2",
+            "text": " deep link that took 22.7 s on the live site before the route card showed.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n3s0",
+            "text": "The road layer is a dozen meshes and fat-line sets. Each spans the city, with a bounding radius of about 1650 units (6.6 km). three.js culls whole objects, so the roads drew in full in each view. With the camera on the sea and the city behind it, they drew 1.19 M primitives, none on screen. ## How cell-runs.js draws only the visible cells",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n4l0",
+            "href": "https://github.com/isatimur/porto-3d/commit/fc5545f"
+          },
+          {
+            "_type": "link",
+            "_key": "n4l1",
+            "href": "https://github.com/isatimur/porto-3d/commit/f1c589f"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n4s0",
+            "text": "The round 3 commits are dated 17 November 2026 and merged in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s1",
+            "text": "fc5545f",
+            "marks": [
+              "n4l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s2",
+            "text": ". In ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s3",
+            "text": "f1c589f",
+            "marks": [
+              "n4l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s4",
+            "text": ", the roads draw only their 1 km cells in view, through ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s5",
+            "text": "src/cell-runs.js",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s6",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n5s0",
+            "text": "The file sorts an object's triangles or line segments by grid cell along a Morton curve, once, in place. The buffers keep their size. In the file's words: \"no triangle is split or copied, so no seam can open between cells.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n6s0",
+            "text": "Each frame, the culler takes the cells whose boxes touch the view, and for a shadow caster also the shadow camera's view. Consecutive visible cells form runs. The closest runs merge until at most ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n6s1",
+            "text": "maxRuns",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s2",
+            "text": " remain. Each run is one draw of a child \"slot\" that shares the object's buffers.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n7",
+        "language": "js",
+        "code": "export function cellRuns(object, { cell = 250, maxRuns = 3, gapShare = 0.06, pad = 0, min = 3000 } = {}) {"
+      },
+      {
+        "_type": "block",
+        "_key": "n8",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n8s0",
+            "text": "What the cell sort cost at load, and how it moved",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n9s0",
+            "text": "The first version sorted inside the roads build step. That added 55 to 140 ms to the first full frame on the desktop profile and 340 to 650 ms on phone-low.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n10",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n10l0",
+            "href": "https://github.com/isatimur/porto-3d/commit/2cbd81b"
+          },
+          {
+            "_type": "link",
+            "_key": "n10l1",
+            "href": "https://github.com/isatimur/porto-3d/commit/580d308"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n10s0",
+            "text": "2cbd81b",
+            "marks": [
+              "n10l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s1",
+            "text": " brought a counting sort over the grid cells, \"3x faster, same order\". ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s2",
+            "text": "580d308",
+            "marks": [
+              "n10l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s3",
+            "text": " then moved the sort after ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s4",
+            "text": "ready",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s5",
+            "text": ", one road object per idle slot. The roads step came back to main's time. Until an object is sorted, it draws whole, as on main.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n11s0",
+            "text": "The price moved too. On phone-low the sort ends 1.4 to 1.9 s after ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n11s1",
+            "text": "ready",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n11s2",
+            "text": " and adds 1 to 3 long tasks of 52 to 92 ms.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n12",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n12s0",
+            "text": "The results: main against the branch",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n13s0",
+            "text": "Both builds ran in turn in headless Chromium on ANGLE/Metal; figures are medians of three rounds. Main-pass primitives:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n14",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n14s0",
+            "text": "Sea view, city behind: 1.50 -> 0.21 M on desktop-gpu, 1.43 -> 0.15 M on phone-low.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n15",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n15s0",
+            "text": "Ribeira, street level: 2.72 -> 1.91 M on desktop-gpu, 2.07 -> 1.01 M on phone-low.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n16s0",
+            "text": "Route stop (São Bento): 2.12 -> 0.92 M on desktop-gpu, 1.91 -> 0.71 M on phone-low.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n17s0",
+            "text": "On phone-low, every view is faster at the median. The sea view went from 6.2 to 4.0 ms p50. Most close views now cost 15 to 25 more draw calls on phone-low. The São Bento stop costs 2 more (85 to 87). On desktop the p50 does not move: BASELINE says the GPU \"is pixel-bound at DPR 2\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n18l0",
+            "href": "https://github.com/isatimur/porto-3d/commit/4476621"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n18s0",
+            "text": "The route card opened in 1.25 to 1.30 s on desktop (main: 4.56 to 4.57 s) and 16.0 to 16.9 s on phone-low (main: 30.63 to 30.80 s). BASELINE expected that gain from opening the card with the landmarks. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n18s1",
+            "text": "4476621",
+            "marks": [
+              "n18l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n18s2",
+            "text": " does that in the same branch.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n19",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n19s0",
+            "text": "How the round checked that nothing went missing",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n20s0",
+            "text": "scripts/cell-runs.test.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s1",
+            "text": " checks, for random cameras, that no triangle or segment whose box meets the view or the shadow camera is left out.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n21",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n21s0",
+            "text": "A screenshot test at four street-level spots turned the camera in 45° steps and drew each frame twice: culled, and with each road object whole. 64 of 64 pairs were pixel-identical. The log records ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n21s1",
+            "text": "node --test scripts/*.test.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n21s2",
+            "text": " at 32/32 and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n21s3",
+            "text": "npm run verify",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n21s4",
+            "text": " at 16/16.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n22",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n22s0",
+            "text": "A measurement fault on the way",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n23s0",
+            "text": "Uncapped, the app's 120 Hz frame limiter sometimes read the fast animation frames as a 120 Hz panel and drew every other frame. That made one round of phone-low numbers worthless, so the round dropped it. For the view numbers above, the round switched the limiter off. BASELINE warns that ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s1",
+            "text": "scripts/perf-bench.mjs --analysis",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s2",
+            "text": " \"may carry the same halving\" below class XL.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n24s0",
+            "text": "What is still open",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n25s0",
+            "text": "The tram rails, a static InstancedMesh of 53 to 67 k triangles, still draw whole when part of them is in view. BASELINE says three.js \"cannot draw a window of an InstancedMesh\", and cells would add draw calls at the overview, where desktop is at 323 of its 330 budget. ## What is not measured",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n26",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n26s0",
+            "text": "Real phones, other GPUs, Safari and Firefox. The log lists them as not checked.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n27",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n27s0",
+            "text": "The live site. The 22.7 s figure \"cannot be reproduced here\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n28",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n28s0",
+            "text": "Phone figures come from one Apple M1 Max that emulates a phone profile's CPU, network and GPU load. Other work shared the machine during the runs.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n29",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n29s0",
+            "text": "The gain on GPUs where vertices cost: \"this machine cannot show it\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n30",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n30s0",
+            "text": "How this post was made: an AI agent drafted it from the project files listed in the repo, a second agent reviewed it, and Timur merged it.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

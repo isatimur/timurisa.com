@@ -11,7 +11,8 @@
     "porto-3d-walk-mode-street-level-faults-and-fixes",
     "portugal-3d-phone-pass-44-px-targets",
     "ai-engineering-book-diagram-truth-gate",
-    "ai-engineering-book-ingest-no-captions-verdict"
+    "ai-engineering-book-ingest-no-captions-verdict",
+    "porto-3d-draw-only-the-road-cells-in-view"
   ],
   "lastRun": "2026-11-25T09:37:38.918397",
   "lastSourceScan": "2026-11-26T18:00:00Z"
