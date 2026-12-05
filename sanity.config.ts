@@ -15,7 +15,7 @@ import { markdownSchema } from 'sanity-plugin-markdown'
 import {apiVersion, dataset, projectId} from '@/sanity/env'
 import {schema} from '@/sanity/schemaTypes'
 import {structure} from '@/sanity/structure'
-import {defineDocuments, presentationTool} from "@sanity/presentation";
+import {defineDocuments, presentationTool} from 'sanity/presentation'
 
 const SANITY_STUDIO_PREVIEW_URL = (
     process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:3000'
