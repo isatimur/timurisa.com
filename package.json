@@ -83,7 +83,8 @@
     "**/@sanity/workbench-cli/tar": "8.1.3",
     "**/skills/tar": "8.1.3",
     "**/@typescript-eslint/typescript-estree/minimatch": "11.0.10",
-    "**/@oclif/core/minimatch": "11.0.10"
+    "**/@oclif/core/minimatch": "11.0.10",
+    "**/flat-cache/rimraf": "6.1.4"
   },
   "overrides": {
     "@vercel/frameworks": {
@@ -119,6 +120,9 @@
     },
     "@oclif/core": {
       "minimatch": "11.0.10"
+    },
+    "flat-cache": {
+      "rimraf": "6.1.4"
     }
   }
 }
