@@ -42602,5 +42602,769 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "archive-braga-3d-phone-gpu-memory-stages-0-and-1",
+    "title": "Braga 3D on a phone profile: GPU memory from 359 MB to about 210 MB",
+    "slug": {
+      "current": "braga-3d-phone-gpu-memory-stages-0-and-1"
+    },
+    "authorName": "Timur Isachenko",
+    "publishedAt": "2026-12-06T09:30:00.000Z",
+    "_updatedAt": "2026-12-06T09:30:00.000Z",
+    "excerpt": "The braga-3d map used 359 MB of GPU memory on an iPhone profile, and its JS heap sat at 450 to 650 MB. Two stages of work on 1 December 2026 brought the GPU to 203 to 212 MB. Here is what the probe measured, which Stage 0 step bought what, and what the probe cannot prove for a real phone.",
+    "categories": [
+      "Product engineering",
+      "Three.js"
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "n0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n0l0",
+            "href": "https://github.com/isatimur/braga-3d"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n0s0",
+            "text": "Where does the memory go when a 3D city map loads on a phone, and what brings it down? On the braga-3d probe, GPU memory fell from 359 MB to 203 to 212 MB across two stages, and the 250 MB target was met only after the second. This post is for developers who ship large 3D scenes to phones. It follows two stages of mobile work on ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s1",
+            "text": "braga-3d",
+            "marks": [
+              "n0l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s2",
+            "text": ", a 3D map of Braga. You get the first measurement, the changes in order, the before and after numbers, and the limits of the method.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n1s0",
+            "text": "What the first measurement showed",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n2s0",
+            "text": "The brief for the work guessed that bytes and decode time were the cause. The spec (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s1",
+            "text": "docs/specs/mobile-app-v1.md",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s2",
+            "text": " in the braga-3d repository) says: \"The numbers say otherwise.\" Before the first full frame the page loads 2.0 MB in 36 requests. The cost was main-thread CPU and memory.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n3s0",
+            "text": "GPU memory was 350 to 360 MB, and 260 MB of it was geometry buffers. The JS heap sat at 450 to 650 MB. The spec names the heap as \"the iOS risk\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n4s0",
+            "text": "The spec also lists geometry by scene group at class S: roads 130 MB, walls 95 MB, landmarks 77 MB, buildings 37 MB, schools 36 MB, mission characters 30 MB. These group figures add up to 405 MB, which is more than the 260 MB geometry total in the same spec line. The spec does not explain the gap.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n5s0",
+            "text": "The probe also found that the automatic quality class on a phone profile was M. The CI gate pinned class S. So the path a real phone takes was untested.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n6",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n6s0",
+            "text": "How the probe measures a phone, and where it stops",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n7s0",
+            "text": "The probe is ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n7s1",
+            "text": "scripts/perf-phone.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s2",
+            "text": ". It runs through a throttle server that models Fast 4G (9 Mbps, 165 ms RTT). Playwright uses an iPhone 15 Pro profile at DPR 3, with CPU throttled 4x and 6x.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n8s0",
+            "text": "The GPU is the host Mac's Metal GPU. The spec calls frame times \"a floor for a phone\". It says bytes, GPU MB, JS heap and draw calls carry over to a phone.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n9s0",
+            "text": "The Mac was busy: the spec records a load average of 11 to 60, with a simulator and Chrome running beside the probe. It says times move by about 10 percent between runs of the same build, and it calls bytes, GPU MB, calls and class exact.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n10s0",
+            "text": "The probe had its own bug. The throttle server cut gzip responses short, so a page could hang. It now streams in order.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n11",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n11s0",
+            "text": "Stage 0: class S on phones, lazy models, longer wall pieces",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n12s0",
+            "text": "A phone now starts in class S \"whatever the chip says\". The spec defines a phone as a coarse pointer and a short side under 820 px. Class S has no sun shadow pass, and its anisotropy is 2. Phones also lose MSAA. The governor can still promote the class after 60 s of calm frames.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n13s0",
+            "text": "The eight mission characters carried 30 MB of geometry and 32 MB of textures. On phone budgets a character's model now loads when the walker is within 80 m. Walls were 95 MB of geometry, one vertex set per 8 m. On phone budgets a wall piece is 16 m.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n14s0",
+            "text": "What each step bought, in GPU MB at 4x CPU:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n15",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n15s0",
+            "text": "Baseline, auto class M: 359 MB.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n16s0",
+            "text": "Class S, no MSAA, no shadow, anisotropy 2: 325 to 337 MB.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n17",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n17s0",
+            "text": "Lazy mission models and 16 m walls: 276 to 289 MB.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n18s0",
+            "text": "The target was 250 MB. Stage 0 ended at 289 MB: not met. The after screenshots show no sun shadows and hard edges. The scene, HUD and walker are intact.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n19",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n19s0",
+            "text": "Stage 1: five changes, three described here",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n20s0",
+            "text": "Stage 1 went after the rest. The spec lists five changes. This post describes three of them. The other two are lighter school fences with wider yard cells on phones, and a bucket table for the terrain grid lookup, which the spec says gives the same result in fewer steps.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n21l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/bb0a573"
+          },
+          {
+            "_type": "link",
+            "_key": "n21l1",
+            "href": "https://github.com/isatimur/braga-3d/commit/c8444cb"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n21s0",
+            "text": "The ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n21s1",
+            "text": "commit bb0a573",
+            "marks": [
+              "n21l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n21s2",
+            "text": " moved phones to compact vertex formats: Int8 normals, Uint8 colours and Int16 ids. It also frees the CPU copy of buildings, walls and schools after upload to the GPU. A later commit, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n21s3",
+            "text": "c8444cb",
+            "marks": [
+              "n21l1"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n21s4",
+            "text": ", adds a debug counter, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n21s5",
+            "text": "debug.releasedArrays",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n21s6",
+            "text": ". The spec reports 176 freed arrays.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n22l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/64bbdd4"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n22s0",
+            "text": "The ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s1",
+            "text": "commit 64bbdd4",
+            "marks": [
+              "n22l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s2",
+            "text": " frees the build arrays that closures kept alive in roads, walls, buildings and calçada. Heap after garbage collection went from 347 to 166 MB.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n23s0",
+            "text": "The Stage 1 base is a fresh run of the Stage 0 build, logged in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s1",
+            "text": "base1.log",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s2",
+            "text": ". Its numbers differ from the Stage 0 run: GPU low end 282 against 276 MB, heap max 510 against 466 MB, interactive 16.9 against 16.7 s.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n24",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n24s0",
+            "text": "Stage 0 code (the Stage 1 base run, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n24s1",
+            "text": "base1.log",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n24s2",
+            "text": ") against the code after Stage 1:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n25",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n25s0",
+            "text": "GPU MB at the 4 poses: 282 to 289 before, 203 to 212 after.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n26",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n26s0",
+            "text": "JS heap MB at the 4 poses: 510, 429, 358, 416 before; 304, 252, 171, 226 after.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n27",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n27s0",
+            "text": "Draw calls at the 4 poses: 135, 78, 85, 80 before; 129, 78, 85, 80 after.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n28",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n28s0",
+            "text": "Interactive: 16.9 s before, 16.9 s after.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n29s0",
+            "text": "The GPU target of 250 MB is met. The gates for the Stage 1 commits passed: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n29s1",
+            "text": "npm test",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n29s2",
+            "text": " with 525 tests, and the phone draw-call budget at 133 calls against a limit of 191.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n30",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n30s0",
+            "text": "What memory work did not change",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n31s0",
+            "text": "Boot time did not move. Interactive stayed at 16.9 s. The spec says boot is CPU-bound in landmark fits, roads, buildings and landmarks. Later stages attacked that.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n32",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n32s0",
+            "text": "Stage 2 reached a median of 8.2 s at 4x CPU, against 10.1 to 10.2 s on main. It missed the 8 s target by about 0.2 s.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n33",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n33s0",
+            "text": "What is not measured",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n34",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n34s0",
+            "text": "No real phone. Every number comes from a Playwright iPhone profile on a Mac. The spec says 30 fps at 4x CPU is \"not proven for a phone\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n35",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n35s0",
+            "text": "The JS heap on Safari. Safari has no ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n35s1",
+            "text": "performance.memory",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n35s2",
+            "text": ", so the overlay shows \"-\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n36",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n36s0",
+            "text": "The per-change split inside Stage 1. The spec lists five changes but gives one GPU result for all of them. The commit subject of bb0a573 says \"GPU 289 to 217 MB\". The spec table says 203 to 212 MB.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n37",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n37s0",
+            "text": "The run file for the class S step was not kept.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n38",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n38s0",
+            "text": "How this post was made: an AI agent drafted it from the project files listed in the repo, a second agent reviewed it, and Timur merged it.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
