@@ -43366,5 +43366,876 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "archive-braga-3d-boot-to-interactive-on-a-phone-profile",
+    "title": "Braga 3D on a phone profile: three stages of boot work and the 8 s target they missed",
+    "slug": {
+      "current": "braga-3d-boot-to-interactive-on-a-phone-profile"
+    },
+    "authorName": "Timur Isachenko",
+    "publishedAt": "2026-12-07T09:30:00.000Z",
+    "_updatedAt": "2026-12-07T09:30:00.000Z",
+    "excerpt": "On an iPhone profile with 4x CPU throttle, the braga-3d map took 15.3 to 16.0 s to become interactive. Two stages of work on 1 and 2 December 2026 brought the median to 8.2 s. A third bought about 0.5 s more against main (8.3 s against 8.85 s) on a busier Mac. Here is what each change bought, what it cost, and why the spec says to read the gap between main and branch, not the absolute numbers.",
+    "categories": [
+      "Product engineering",
+      "Three.js"
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "n0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n0l0",
+            "href": "https://github.com/isatimur/braga-3d"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n0s0",
+            "text": "How do you cut the boot time of a 3D city map on a phone when the cost is main-thread CPU, not bytes? This post is for developers who ship large Three.js scenes to phones. It follows three stages of boot work on ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s1",
+            "text": "braga-3d",
+            "marks": [
+              "n0l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s2",
+            "text": ", a 3D map of Braga. Precomputing landmark fits, moving stone textures to a worker, a cheaper ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s3",
+            "text": "planCuts",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s4",
+            "text": " scan, and deferring far pieces until after the first full frame took interactive from 15.3 to 16.0 s down to a median of 8.2 s, still short of the 8 s target.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n1s0",
+            "text": "The target and what \"interactive\" means here",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n2s0",
+            "text": "The target in the spec (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s1",
+            "text": "docs/specs/mobile-app-v1.md",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s2",
+            "text": ") is \"interactive at most 8 s at 4x CPU\". The probe is a Playwright iPhone 15 Pro profile at DPR 3 on a Mac, with Fast 4G throttling. The spec defines \"interactive\" as the first full frame, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s3",
+            "text": "__braga.frames > 0",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s4",
+            "text": ", where controls go live. The spec's boot-time section measures a walk start, a URL with ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s5",
+            "text": "#walk",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s6",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n3",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n3l0",
+            "href": "/blog/braga-3d-phone-gpu-memory-stages-0-and-1"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n3s0",
+            "text": "Stages 0 and 1, in an ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s1",
+            "text": "earlier post",
+            "marks": [
+              "n3l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s2",
+            "text": ", worked on GPU memory. Stage 1 did not move boot time: interactive was 16.9 s before and after.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n4",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n4s0",
+            "text": "Stage 1, part 2: fit the landmarks at build time, build the near city first",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n5l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/fbf4178"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n5s0",
+            "text": "The main change is precomputed fits (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n5s1",
+            "text": "fbf4178",
+            "marks": [
+              "n5l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n5s2",
+            "text": ", 2026-12-01). A build step fits every landmark in Node and writes ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n5s3",
+            "text": "data/landmark-fits.json",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n5s4",
+            "text": " with a hash of its inputs. The app uses the file only when the hashes match. Otherwise it fits at boot.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n6s0",
+            "text": "The file does not hold the models: the model builders are 3.4 s of the 3.7 s of fits at 4x.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n7s0",
+            "text": "Before the first full frame, the boot builds the models and houses within 300 m of the walk start. The rest follows after it, nearest models first. This applies to a ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n7s1",
+            "text": "#walk",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s2",
+            "text": " start with a fresh fits file. A map start or a stale file takes the old path.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n8s0",
+            "text": "Result: interactive at 10.2 s and 12.6 s (the run the spec labels quiet), against 16.0 and 15.3 s before. The spec marks it \"Not met\". From the marks of the first run, precomputed fits with near-first models bought 2.9 s and near-first houses 1.1 s.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n9s0",
+            "text": "The cost: for about 6 s at 4x after the first frame, the far models and houses pop in. The walker collides with the far houses only as they arrive.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n10s0",
+            "text": "Stage 2: move ground, textures and road detail off the first frame",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n11s0",
+            "text": "Stage 2 made four changes on 2026-12-02:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n12",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n12l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/795d997"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n12s0",
+            "text": "planCuts",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n12s1",
+            "text": " rejects samples outside the approach box before its nearest-point scan (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n12s2",
+            "text": "795d997",
+            "marks": [
+              "n12l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n12s3",
+            "text": ").",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n13",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n13l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/aaeba12"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n13s0",
+            "text": "Stone textures build in a worker (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n13s1",
+            "text": "aaeba12",
+            "marks": [
+              "n13l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n13s2",
+            "text": ").",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n14",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n14l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/b0875ca"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n14s0",
+            "text": "Ground AO within 1 km of a phone walk start runs before the first frame, the rest in 20 ms slices after it (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n14s1",
+            "text": "b0875ca",
+            "marks": [
+              "n14l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n14s2",
+            "text": ").",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n15",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n15l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/4009e94"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n15s0",
+            "text": "Lane markings, sidewalks and roundabout islands beyond 300 m of the start wait for the first full frame (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n15s1",
+            "text": "4009e94",
+            "marks": [
+              "n15l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n15s2",
+            "text": ").",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n16l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/b09578b"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n16s0",
+            "text": "Results in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s1",
+            "text": "b09578b",
+            "marks": [
+              "n16l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s2",
+            "text": ": 7.9 to 8.4 s, median 8.2 s, against 10.1 to 10.2 s on main ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s3",
+            "text": "ad3030f",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s4",
+            "text": ". The target \"is missed by about 0.2 s\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n17s0",
+            "text": "From the marks, ground AO near first and the stone textures in a worker bought about 0.8 s (ground mark 4.7 to 3.9 s). Far road detail and the first ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n17s1",
+            "text": "planCuts",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n17s2",
+            "text": " reject bought about 0.6 s (near fits to roads 2.4 s down to 1.5 s).",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n18",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n18s0",
+            "text": "Stage 3: precompute the tunnel cuttings and coarsen the far ground",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n19s0",
+            "text": "Stage 3 tried both options from the Stage 2 notes: precompute ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n19s1",
+            "text": "buildNetwork",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n19s2",
+            "text": ", or a cheaper ground grid before the first frame. A whole-network file \"is not possible\": ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n19s3",
+            "text": "buildNetwork",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n19s4",
+            "text": " returns 14,000 ways that point into the roads object, closures and the traffic graph.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n20l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/432448e"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n20s0",
+            "text": "The part that fits in a file is ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n20s1",
+            "text": "planCuts",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s2",
+            "text": ", 40 to 45 percent of the build. The file is 23.4 KB, 8.6 KB gzip (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n20s3",
+            "text": "432448e",
+            "marks": [
+              "n20l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s4",
+            "text": ").",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n21",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n21s0",
+            "text": "The second change gives a phone walk start a coarse far ground. Heights are exact within 2.5 km of the start and on every 4th grid line. The rest is a bilinear fill, refined in slices after the first frame.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n22s0",
+            "text": "Result: median 8.3 s against 8.85 s on main ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s1",
+            "text": "2af7737",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s2",
+            "text": ". The tunnel cuttings bought about 0.3 s and the coarse ground about 0.2 s. The target is \"Not met\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n23s0",
+            "text": "The cost: for the first seconds after interactive, the ground beyond 2.5 km of the start is a smoothed stand-in. The walk surface reads the mesh, so a teleport beyond 2.5 km before ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s1",
+            "text": "groundAo",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s2",
+            "text": " stands on the stand-in. The three probe targets are inside 2.5 km.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n24s0",
+            "text": "Why the numbers move between stages",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n25s0",
+            "text": "The Stage 2 branch measured a median of 8.2 s. In the Stage 3 runs, main measured 8.4 to 9.3 s. The Mac was busy: the load average was 15 to 200 for Stage 2 and 360 to 430 for Stage 3.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n26",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n26s0",
+            "text": "For Stage 2 the spec says \"read the order, not the decimals\". For Stage 3 it says: \"Read the difference between main and branch, not the absolute numbers.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n27s0",
+            "text": "What is not measured",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n28",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n28s0",
+            "text": "No real phone. Every number comes from a Playwright iPhone profile on a Mac.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n29",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n29s0",
+            "text": "No quiet-machine numbers for Stages 2 and 3, and two runs per build.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n30",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n30l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/b98cdbd"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n30s0",
+            "text": "Stage 4 (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n30s1",
+            "text": "b98cdbd",
+            "marks": [
+              "n30l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n30s2",
+            "text": ", 2026-12-02) has no results in the spec.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n31s0",
+            "text": "How this post was made: an AI agent drafted it from the project files listed in the repo, a second agent reviewed it, and Timur merged it.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
