@@ -247,7 +247,7 @@
           {
             "_type": "span",
             "_key": "b16s0",
-            "text": "Generating the outline was fast. Debugging those boundaries was where I learned the system. I would not describe the generated version as finished simply because the happy path looked convincing.",
+            "text": "Generating the outline was fast. Debugging those boundaries was where I learned the system. I would not describe the generated version as finished because the happy path looked convincing.",
             "marks": []
           }
         ]
@@ -331,7 +331,7 @@
           {
             "_type": "span",
             "_key": "b22s0",
-            "text": "As the codebase grew, I moved more of the work into Claude Code. The task was no longer simply to sketch a grid. It involved understanding existing components, changing several files together, and reasoning about state across the application.",
+            "text": "As the codebase grew, I moved more of the work into Claude Code. The task was no longer to sketch a grid. It involved understanding existing components, changing several files together, and reasoning about state across the application.",
             "marks": []
           }
         ]
@@ -1505,7 +1505,7 @@
           {
             "_type": "span",
             "_key": "b0s0",
-            "text": "At the end of 2024, the AI work I was most excited about involved helping teams find opportunities in government contracting. It gave the technology a concrete purpose: support a difficult business task, rather than add a chat interface simply because one was possible.",
+            "text": "At the end of 2024, the AI work I was most excited about involved helping teams find opportunities in government contracting. It gave the technology a concrete purpose: support a difficult business task, rather than add a chat interface because one was possible.",
             "marks": []
           }
         ]
@@ -1885,7 +1885,7 @@
           {
             "_type": "span",
             "_key": "b5s0",
-            "text": "My original post was mostly an announcement and a thank-you. That remains the right centre of this note. The milestone was not simply adding another title to a list; it was returning to a working relationship I valued.",
+            "text": "My original post was mostly an announcement and a thank-you. That remains the right centre of this note. The milestone was not adding another title to a list; it was returning to a working relationship I valued.",
             "marks": []
           }
         ]
@@ -2541,7 +2541,7 @@
           {
             "_type": "span",
             "_key": "b0s0",
-            "text": "A useful first local AI project is simply getting a model to answer a question on your own machine. That gives you a foundation for later work with retrieval, tools, and agents, while keeping the first troubleshooting task manageable.",
+            "text": "A useful first local AI project is getting a model to answer a question on your own machine. That gives you a foundation for later work with retrieval, tools, and agents, while keeping the first troubleshooting task manageable.",
             "marks": []
           }
         ]
@@ -10363,7 +10363,7 @@
           {
             "_type": "span",
             "_key": "b9s0",
-            "text": "The team adds harnesses, specs, validation, context discipline, eval loops, runtime structure, and review surfaces. A harness is the structure around a coding agent that makes its work bounded and inspectable. As the team builds these, the repository changes character. It behaves less like a chat playground and more like a managed production environment for machine labor.",
+            "text": "The team adds harnesses, specs, validation, context discipline, eval loops, runtime structure, and review surfaces. A harness is the structure around a coding agent that makes its work bounded and inspectable. As the team builds these, the repository changes character. It is a managed production environment for machine labor.",
             "marks": []
           }
         ]
@@ -11223,7 +11223,7 @@
           {
             "_type": "span",
             "_key": "b10s0",
-            "text": "For genuinely disposable work, such as a one-off script or a prototype nobody inherits, the chapter says to skip the judgment overhead. The aim is not to slow every build down. The aim is to know which kind of build you are doing.",
+            "text": "For disposable work, such as a one-off script or a prototype nobody inherits, the chapter says to skip the judgment overhead. The aim is not to slow every build down. The aim is to know which kind of build you are doing.",
             "marks": []
           }
         ]
@@ -12125,7 +12125,7 @@
           {
             "_type": "span",
             "_key": "b12s0",
-            "text": "Nothing in that list needs a better model. The repo becomes less like a haunted archive of past decisions and more like a managed surface for machine labor. The chapter says the leverage sits where the team stopped treating its own tacit judgment as invisible infrastructure. It calls the larger pattern the software factory.",
+            "text": "Nothing in that list needs a better model. The repo is a managed surface for machine labor. The chapter says the leverage sits where the team stopped treating its own tacit judgment as invisible infrastructure. It calls the larger pattern the software factory.",
             "marks": []
           }
         ]
@@ -13099,7 +13099,7 @@
           {
             "_type": "span",
             "_key": "b10s0",
-            "text": "The scene also answers a common hope. Colvin says a coding agent can use type checking “to basically mark its own homework.” Static checks, tests, and schemas catch the errors a machine can already define. This patch cleared every one of those gates. Self-verification cannot certify that the whole change was correct. Production reliability needs several layers of evidence.",
+            "text": "The scene also answers a common hope. Colvin says a coding agent can use type checking “to mark its own homework.” Static checks, tests, and schemas catch the errors a machine can already define. This patch cleared every one of those gates. Self-verification cannot certify that the whole change was correct. Production reliability needs several layers of evidence.",
             "marks": []
           }
         ]
@@ -13333,7 +13333,7 @@
           {
             "_type": "span",
             "_key": "b3s0",
-            "text": "The chapter names the usual sequence. The team says the system can reach the knowledge. The product disappoints. The team blames the model. Often the system simply handed the model the wrong working set: too much, too little, or the right ingredients in the wrong order.",
+            "text": "The chapter names the usual sequence. The team says the system can reach the knowledge. The product disappoints. The team blames the model. Often the system handed the model the wrong working set: too much, too little, or the right ingredients in the wrong order.",
             "marks": []
           }
         ]
@@ -15131,7 +15131,7 @@
           {
             "_type": "span",
             "_key": "b8s0",
-            "text": "So the chapter moves the conversation to runtime design: operating system boundaries, execution isolation, token scope, credential lifetimes, and mediation layers. These decide what the system can do when the model is confused, manipulated, or simply too eager.",
+            "text": "So the chapter moves the conversation to runtime design: operating system boundaries, execution isolation, token scope, credential lifetimes, and mediation layers. These decide what the system can do when the model is confused, manipulated, or too eager.",
             "marks": []
           }
         ]
@@ -17373,7 +17373,7 @@
           {
             "_type": "span",
             "_key": "b10s0",
-            "text": "The fifth check applies when you use redundancy to judge output. Majority voting and model debate can beat one expensive call. The chapter describes sampling several responses and voting, and having weaker models debate what a stronger model says. But the voters must be genuinely independent. One model sampled five times cancels noise. It does not cancel its shared blind spot. If your review setup samples one model repeatedly, add a voter that can disagree for different reasons.",
+            "text": "The fifth check applies when you use redundancy to judge output. Majority voting and model debate can beat one expensive call. The chapter describes sampling several responses and voting, and having weaker models debate what a stronger model says. But the voters must be independent. One model sampled five times cancels noise. It does not cancel its shared blind spot. If your review setup samples one model repeatedly, add a voter that can disagree for different reasons.",
             "marks": []
           }
         ]
