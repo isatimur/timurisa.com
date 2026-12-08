@@ -66,12 +66,40 @@ const slugs = archive.map((p) => p.slug.current)
     for (const b of p.body || []) {
       if (b._type !== 'block') continue
       const t = (b.children || []).map((c) => c.text).join('')
-      if (!b.listItem && /(\*\*[^*]+\*\*|^\s*[-*]\s|^#{1,6}\s|```|^\|.*\|\s*$)/m.test(t)) {
+      if (!b.listItem && /(\*\*[^*]+\*\*|^\s*[-*]\s|^#{1,6}\s|```|^\|.*\|\s*$|!\[[^\]]*\]\()/m.test(t)) {
         bad++
         fail('markdown', `${p.slug.current}: raw markdown in a rendered block: ${t.slice(0, 50)}`)
       }
     }
   if (!bad) passed.push('no raw markdown in post bodies')
+}
+
+// 3c. Diagram blocks point at a real, safe SVG file and carry alt text.
+// The SVG is public static content, so it must hold no script, event handler, foreignObject or external reference.
+{
+  let bad = 0
+  const unsafeSvg = /<script|\son\w+\s*=|<foreignObject|<image|(?:xlink:)?href\s*=\s*["'](?!#)|javascript:|<!ENTITY|@import|url\(\s*["']?(?!#)/i
+  for (const p of archive)
+    for (const b of p.body || []) {
+      if (b._type !== 'explainer') continue
+      const where = `${p.slug.current}: diagram ${b.src}`
+      const file = typeof b.src === 'string' && /^\/explainers\/[\w.-]+\.svg$/.test(b.src) ? path.join(root, 'public', b.src) : ''
+      if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+        bad++
+        fail('explainer', `${where}: file missing or path not allowed`)
+        continue
+      }
+      if (typeof b.alt !== 'string' || b.alt.trim().length < 20) {
+        bad++
+        fail('explainer', `${where}: needs alt text of at least 20 characters`)
+      }
+      const svg = fs.readFileSync(file, 'utf8')
+      if (!/^\s*<svg[\s>]/.test(svg) || svg.length > 200000 || unsafeSvg.test(svg)) {
+        bad++
+        fail('explainer', `${where}: not a plain SVG (script, handler, external reference, or too large)`)
+      }
+    }
+  if (!bad) passed.push('diagram blocks resolve')
 }
 
 // 4. Banned terms and secrets in drafts and archive

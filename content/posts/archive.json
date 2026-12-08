@@ -44910,41 +44910,48 @@
         ]
       },
       {
-        "_type": "block",
+        "_type": "explainer",
         "_key": "n15",
+        "src": "/explainers/braga-3d-offline-after-the-first-visit.svg",
+        "alt": "Diagram of the first visit: the page loads, the worker installs late, the page posts the URLs it loaded, and the worker stores them in the static, data and photo caches; an offline reload reads from the four caches",
+        "caption": "From the first visit to an offline reload. The cache rules are the ones in public/sw.js."
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
         "style": "normal",
         "markDefs": [
           {
             "_type": "link",
-            "_key": "n15l0",
+            "_key": "n16l0",
             "href": "https://github.com/isatimur/braga-3d/commit/79e53b9"
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "n15s0",
+            "_key": "n16s0",
             "text": "Commit ",
             "marks": []
           },
           {
             "_type": "span",
-            "_key": "n15s1",
+            "_key": "n16s1",
             "text": "79e53b9",
             "marks": [
-              "n15l0",
+              "n16l0",
               "code"
             ]
           },
           {
             "_type": "span",
-            "_key": "n15s2",
+            "_key": "n16s2",
             "text": " adds core data first, a tile cap and a second precache pass. The cap in ",
             "marks": []
           },
           {
             "_type": "span",
-            "_key": "n15s3",
+            "_key": "n16s3",
             "text": "public/sw-core.js",
             "marks": [
               "code"
@@ -44952,22 +44959,8 @@
           },
           {
             "_type": "span",
-            "_key": "n15s4",
+            "_key": "n16s4",
             "text": " is 700 tiles, \"about 16 KB each: ~11 MB at the cap\".",
-            "marks": []
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "n16",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "n16s0",
-            "text": "The network adaptation section of the spec has a table, then a \"Read this honestly\" list. A bullet in that list describes an offline visit. Its steps are a cold load, \"then one online reload so the worker fills its caches\", then offline.",
             "marks": []
           }
         ]
@@ -44981,21 +44974,7 @@
           {
             "_type": "span",
             "_key": "n17s0",
-            "text": "The bullet gives the first frame at 13.7 s, in class ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n17s1",
-            "text": "offline",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n17s2",
-            "text": ", with the offline note shown. The spec gives the reason for the extra reload (to fill the caches). It does not say whether the run came before the first-visit precache, or when it happened.",
+            "text": "The network adaptation section of the spec has a table, then a \"Read this honestly\" list. A bullet in that list describes an offline visit. Its steps are a cold load, \"then one online reload so the worker fills its caches\", then offline.",
             "marks": []
           }
         ]
@@ -45003,13 +44982,27 @@
       {
         "_type": "block",
         "_key": "n18",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "n18s0",
-            "text": "A check that reloads offline in map and walk mode",
+            "text": "The bullet gives the first frame at 13.7 s, in class ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n18s1",
+            "text": "offline",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n18s2",
+            "text": ", with the offline note shown. The spec gives the reason for the extra reload (to fill the caches). It does not say whether the run came before the first-visit precache, or when it happened.",
             "marks": []
           }
         ]
@@ -45017,62 +45010,13 @@
       {
         "_type": "block",
         "_key": "n19",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_type": "link",
-            "_key": "n19l0",
-            "href": "https://github.com/isatimur/braga-3d/commit/79e53b9"
-          },
-          {
-            "_type": "link",
-            "_key": "n19l1",
-            "href": "https://github.com/isatimur/braga-3d/commit/418fc3c"
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "n19s0",
-            "text": "scripts/check-offline.mjs",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n19s1",
-            "text": " does a cold load, waits until the page is ready and the worker has finished its passes, goes offline and reloads. It requires the same city: core buildings drawn at the same count as online, the side panel filled in map mode, and no page error. Commit ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n19s2",
-            "text": "79e53b9",
-            "marks": [
-              "n19l0",
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n19s3",
-            "text": " runs the check in map and walk mode. Commit ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n19s4",
-            "text": "418fc3c",
-            "marks": [
-              "n19l1",
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n19s5",
-            "text": " makes the walk mode check street level and paving, online and offline.",
+            "text": "A check that reloads offline in map and walk mode",
             "marks": []
           }
         ]
@@ -45081,11 +45025,74 @@
         "_type": "block",
         "_key": "n20",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n20l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/79e53b9"
+          },
+          {
+            "_type": "link",
+            "_key": "n20l1",
+            "href": "https://github.com/isatimur/braga-3d/commit/418fc3c"
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "n20s0",
+            "text": "scripts/check-offline.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s1",
+            "text": " does a cold load, waits until the page is ready and the worker has finished its passes, goes offline and reloads. It requires the same city: core buildings drawn at the same count as online, the side panel filled in map mode, and no page error. Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n20s2",
+            "text": "79e53b9",
+            "marks": [
+              "n20l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s3",
+            "text": " runs the check in map and walk mode. Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n20s4",
+            "text": "418fc3c",
+            "marks": [
+              "n20l1",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s5",
+            "text": " makes the walk mode check street level and paving, online and offline.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n21",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n21s0",
             "text": "The file header gives the command:",
             "marks": []
           }
@@ -45093,19 +45100,19 @@
       },
       {
         "_type": "code",
-        "_key": "n21",
+        "_key": "n22",
         "language": "text",
         "code": "PLAYWRIGHT_CORE=.../playwright-core/index.mjs node scripts/check-offline.mjs \\\n    --base http://localhost:5841/ [--out dir] [--modes map,walk]"
       },
       {
         "_type": "block",
-        "_key": "n22",
+        "_key": "n23",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "n22s0",
+            "_key": "n23s0",
             "text": "It needs a production build served over http, because the worker registers only in a production build.",
             "marks": []
           }
@@ -45113,111 +45120,14 @@
       },
       {
         "_type": "block",
-        "_key": "n23",
+        "_key": "n24",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "n23s0",
-            "text": "An offline pack for the whole city",
-            "marks": []
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "n24",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_type": "link",
-            "_key": "n24l0",
-            "href": "https://github.com/isatimur/braga-3d/commit/444954f"
-          },
-          {
-            "_type": "link",
-            "_key": "n24l1",
-            "href": "https://github.com/isatimur/braga-3d/commit/e05ceb5"
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
             "_key": "n24s0",
-            "text": "On 3 December, commits ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n24s1",
-            "text": "444954f",
-            "marks": [
-              "n24l0",
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n24s2",
-            "text": " and ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n24s3",
-            "text": "e05ceb5",
-            "marks": [
-              "n24l1",
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n24s4",
-            "text": " add a \"Download Braga for offline\" pack. ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n24s5",
-            "text": "scripts/pack-manifest.mjs",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n24s6",
-            "text": " writes ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n24s7",
-            "text": "pack-manifest.json",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n24s8",
-            "text": " at build time, with the path, size and a SHA-256 prefix for each file. A ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n24s9",
-            "text": ".gz",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n24s10",
-            "text": " file carries a fourth field, the hash of its unpacked bytes, because some hosts unpack it.",
+            "text": "An offline pack for the whole city",
             "marks": []
           }
         ]
@@ -45226,12 +45136,95 @@
         "_type": "block",
         "_key": "n25",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n25l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/444954f"
+          },
+          {
+            "_type": "link",
+            "_key": "n25l1",
+            "href": "https://github.com/isatimur/braga-3d/commit/e05ceb5"
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "n25s0",
-            "text": "The spec lists four packs: core 29.9 MB (166 files), ring 4.0 MB (620 tiles), photos 3.8 MB (small variants), and an optional photosFull at 58.9 MB.",
+            "text": "On 3 December, commits ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s1",
+            "text": "444954f",
+            "marks": [
+              "n25l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s2",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s3",
+            "text": "e05ceb5",
+            "marks": [
+              "n25l1",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s4",
+            "text": " add a \"Download Braga for offline\" pack. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s5",
+            "text": "scripts/pack-manifest.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s6",
+            "text": " writes ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s7",
+            "text": "pack-manifest.json",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s8",
+            "text": " at build time, with the path, size and a SHA-256 prefix for each file. A ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s9",
+            "text": ".gz",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s10",
+            "text": " file carries a fourth field, the hash of its unpacked bytes, because some hosts unpack it.",
             "marks": []
           }
         ]
@@ -45245,21 +45238,7 @@
           {
             "_type": "span",
             "_key": "n26s0",
-            "text": "The panel shows sizes before the start, progress, pause, resume, update of changed files only, and remove. It asks for ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n26s1",
-            "text": "navigator.storage.persist()",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n26s2",
-            "text": " on the tap. In the spec's words, \"nothing downloads without a tap\".",
+            "text": "The spec lists four packs: core 29.9 MB (166 files), ring 4.0 MB (620 tiles), photos 3.8 MB (small variants), and an optional photosFull at 58.9 MB.",
             "marks": []
           }
         ]
@@ -45273,13 +45252,13 @@
           {
             "_type": "span",
             "_key": "n27s0",
-            "text": "The pack mode of the check goes further. It makes one visit, downloads with a pause and a resume, deletes every cache except the pack and the shell cache, reloads offline in map and ",
+            "text": "The panel shows sizes before the start, progress, pause, resume, update of changed files only, and remove. It asks for ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n27s1",
-            "text": "#walk",
+            "text": "navigator.storage.persist()",
             "marks": [
               "code"
             ]
@@ -45287,21 +45266,7 @@
           {
             "_type": "span",
             "_key": "n27s2",
-            "text": ", and walks to a core place and a ring place that the first visit never loaded. The spec records 17,564 buildings, 0 tile errors and no page error. The spec's gates record ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n27s3",
-            "text": "npm test",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n27s4",
-            "text": " at 664 passes.",
+            "text": " on the tap. In the spec's words, \"nothing downloads without a tap\".",
             "marks": []
           }
         ]
@@ -45309,13 +45274,41 @@
       {
         "_type": "block",
         "_key": "n28",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "n28s0",
-            "text": "An iOS shell that reads the pack without a service worker",
+            "text": "The pack mode of the check goes further. It makes one visit, downloads with a pause and a resume, deletes every cache except the pack and the shell cache, reloads offline in map and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n28s1",
+            "text": "#walk",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n28s2",
+            "text": ", and walks to a core place and a ring place that the first visit never loaded. The spec records 17,564 buildings, 0 tile errors and no page error. The spec's gates record ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n28s3",
+            "text": "npm test",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n28s4",
+            "text": " at 664 passes.",
             "marks": []
           }
         ]
@@ -45323,90 +45316,13 @@
       {
         "_type": "block",
         "_key": "n29",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_type": "link",
-            "_key": "n29l0",
-            "href": "https://github.com/isatimur/braga-3d/commit/8b40be6"
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "n29s0",
-            "text": "The feat/offline-pack-app branch adds a phone build (",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n29s1",
-            "text": "npm run build:phone",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n29s2",
-            "text": ", which writes ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n29s3",
-            "text": "dist-phone/",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n29s4",
-            "text": "). A Capacitor 8.6.3 iOS shell loads that build. The shell started in a separate local repo with no remote. Commit ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n29s5",
-            "text": "8b40be6",
-            "marks": [
-              "n29l0",
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n29s6",
-            "text": " then moved it into braga-3d under ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n29s7",
-            "text": "app/",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n29s8",
-            "text": ", and the CI job ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n29s9",
-            "text": "ios-app",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n29s10",
-            "text": " builds it for the simulator.",
+            "text": "An iOS shell that reads the pack without a service worker",
             "marks": []
           }
         ]
@@ -45415,18 +45331,24 @@
         "_type": "block",
         "_key": "n30",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n30l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/8b40be6"
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "n30s0",
-            "text": "The Cache API takes only http(s) keys, so the shell stores the pack under ",
+            "text": "The feat/offline-pack-app branch adds a phone build (",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n30s1",
-            "text": "https://pack.braga.invalid/",
+            "text": "npm run build:phone",
             "marks": [
               "code"
             ]
@@ -45434,13 +45356,13 @@
           {
             "_type": "span",
             "_key": "n30s2",
-            "text": ". WKWebView has no service worker for ",
+            "text": ", which writes ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n30s3",
-            "text": "capacitor://",
+            "text": "dist-phone/",
             "marks": [
               "code"
             ]
@@ -45448,27 +45370,28 @@
           {
             "_type": "span",
             "_key": "n30s4",
-            "text": ". So ",
+            "text": "). A Capacitor 8.6.3 iOS shell loads that build. The shell started in a separate local repo with no remote. Commit ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n30s5",
-            "text": "src/pack-fetch.js",
+            "text": "8b40be6",
             "marks": [
+              "n30l0",
               "code"
             ]
           },
           {
             "_type": "span",
             "_key": "n30s6",
-            "text": " resolves each ring tile and photo itself: the bundle's file, then a ",
+            "text": " then moved it into braga-3d under ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n30s7",
-            "text": "blob:",
+            "text": "app/",
             "marks": [
               "code"
             ]
@@ -45476,7 +45399,21 @@
           {
             "_type": "span",
             "_key": "n30s8",
-            "text": " URL of the downloaded copy, then the public site, then the old URL.",
+            "text": ", and the CI job ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n30s9",
+            "text": "ios-app",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n30s10",
+            "text": " builds it for the simulator.",
             "marks": []
           }
         ]
@@ -45485,24 +45422,18 @@
         "_type": "block",
         "_key": "n31",
         "style": "normal",
-        "markDefs": [
-          {
-            "_type": "link",
-            "_key": "n31l0",
-            "href": "https://github.com/isatimur/braga-3d/commit/2f5c825"
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "n31s0",
-            "text": "The site sends ",
+            "text": "The Cache API takes only http(s) keys, so the shell stores the pack under ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n31s1",
-            "text": "Access-Control-Allow-Origin",
+            "text": "https://pack.braga.invalid/",
             "marks": [
               "code"
             ]
@@ -45510,13 +45441,13 @@
           {
             "_type": "span",
             "_key": "n31s2",
-            "text": " for the pack manifest, ",
+            "text": ". WKWebView has no service worker for ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n31s3",
-            "text": "/data",
+            "text": "capacitor://",
             "marks": [
               "code"
             ]
@@ -45524,13 +45455,13 @@
           {
             "_type": "span",
             "_key": "n31s4",
-            "text": ", ",
+            "text": ". So ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n31s5",
-            "text": "/assets",
+            "text": "src/pack-fetch.js",
             "marks": [
               "code"
             ]
@@ -45538,13 +45469,13 @@
           {
             "_type": "span",
             "_key": "n31s6",
-            "text": " and ",
+            "text": " resolves each ring tile and photo itself: the bundle's file, then a ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n31s7",
-            "text": "/cities",
+            "text": "blob:",
             "marks": [
               "code"
             ]
@@ -45552,22 +45483,7 @@
           {
             "_type": "span",
             "_key": "n31s8",
-            "text": ". Vercel rejects nested capture groups, so commit ",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n31s9",
-            "text": "2f5c825",
-            "marks": [
-              "n31l0",
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n31s10",
-            "text": " writes one CORS header rule per path. In the simulator, a first launch with the server unreachable shows the city and the walk at the Praça. With the server up, the panel downloads ring and photos (7.8 MB) and shows Done.",
+            "text": " URL of the downloaded copy, then the public site, then the old URL.",
             "marks": []
           }
         ]
@@ -45580,28 +45496,85 @@
           {
             "_type": "link",
             "_key": "n32l0",
-            "href": "/blog/braga-3d-boot-to-interactive-on-a-phone-profile"
+            "href": "https://github.com/isatimur/braga-3d/commit/2f5c825"
           }
         ],
         "children": [
           {
             "_type": "span",
             "_key": "n32s0",
-            "text": "The boot-time work from the same days has ",
+            "text": "The site sends ",
             "marks": []
           },
           {
             "_type": "span",
             "_key": "n32s1",
-            "text": "its own post",
+            "text": "Access-Control-Allow-Origin",
             "marks": [
-              "n32l0"
+              "code"
             ]
           },
           {
             "_type": "span",
             "_key": "n32s2",
-            "text": ".",
+            "text": " for the pack manifest, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n32s3",
+            "text": "/data",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n32s4",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n32s5",
+            "text": "/assets",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n32s6",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n32s7",
+            "text": "/cities",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n32s8",
+            "text": ". Vercel rejects nested capture groups, so commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n32s9",
+            "text": "2f5c825",
+            "marks": [
+              "n32l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n32s10",
+            "text": " writes one CORS header rule per path. In the simulator, a first launch with the server unreachable shows the city and the walk at the Praça. With the server up, the panel downloads ring and photos (7.8 MB) and shows Done.",
             "marks": []
           }
         ]
@@ -45609,13 +45582,33 @@
       {
         "_type": "block",
         "_key": "n33",
-        "style": "h2",
-        "markDefs": [],
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n33l0",
+            "href": "/blog/braga-3d-boot-to-interactive-on-a-phone-profile"
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "n33s0",
-            "text": "What is not measured",
+            "text": "The boot-time work from the same days has ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n33s1",
+            "text": "its own post",
+            "marks": [
+              "n33l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n33s2",
+            "text": ".",
             "marks": []
           }
         ]
@@ -45623,15 +45616,13 @@
       {
         "_type": "block",
         "_key": "n34",
-        "style": "normal",
-        "listItem": "bullet",
-        "level": 1,
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "n34s0",
-            "text": "An offline launch of the iOS shell after a pack download. The spec says: \"Not yet checked in the simulator\".",
+            "text": "What is not measured",
             "marks": []
           }
         ]
@@ -45647,21 +45638,7 @@
           {
             "_type": "span",
             "_key": "n35s0",
-            "text": "Android. The spec records no Android SDK at the default path (",
-            "marks": []
-          },
-          {
-            "_type": "span",
-            "_key": "n35s1",
-            "text": "~/Library/Android/sdk",
-            "marks": [
-              "code"
-            ]
-          },
-          {
-            "_type": "span",
-            "_key": "n35s2",
-            "text": ").",
+            "text": "An offline launch of the iOS shell after a pack download. The spec says: \"Not yet checked in the simulator\".",
             "marks": []
           }
         ]
@@ -45677,7 +45654,21 @@
           {
             "_type": "span",
             "_key": "n36s0",
-            "text": "A real phone. The spec records checks in a browser (with an iPhone profile) and in the iOS simulator; it records none on a real phone.",
+            "text": "Android. The spec records no Android SDK at the default path (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n36s1",
+            "text": "~/Library/Android/sdk",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n36s2",
+            "text": ").",
             "marks": []
           }
         ]
@@ -45693,7 +45684,7 @@
           {
             "_type": "span",
             "_key": "n37s0",
-            "text": "Time to the first frame offline without the extra online reload. The only offline figure, 13.7 s, is a bullet in the spec's network adaptation section, after one extra online reload. The spec does not say how many runs it took or when they ran.",
+            "text": "A real phone. The spec records checks in a browser (with an iPhone profile) and in the iOS simulator; it records none on a real phone.",
             "marks": []
           }
         ]
@@ -45709,7 +45700,7 @@
           {
             "_type": "span",
             "_key": "n38s0",
-            "text": "Whether a browser keeps the pack under storage pressure. The panel asks for persistent storage; none of the files behind this post records the result.",
+            "text": "Time to the first frame offline without the extra online reload. The only offline figure, 13.7 s, is a bullet in the spec's network adaptation section, after one extra online reload. The spec does not say how many runs it took or when they ran.",
             "marks": []
           }
         ]
@@ -45725,7 +45716,7 @@
           {
             "_type": "span",
             "_key": "n39s0",
-            "text": "The pack screenshots are gitignored and local, so a reader of the repo cannot view them.",
+            "text": "Whether a browser keeps the pack under storage pressure. The panel asks for persistent storage; none of the files behind this post records the result.",
             "marks": []
           }
         ]
@@ -45734,11 +45725,27 @@
         "_type": "block",
         "_key": "n40",
         "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "n40s0",
+            "text": "The pack screenshots are gitignored and local, so a reader of the repo cannot view them.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n41",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n41s0",
             "text": "How this post was made: an AI agent drafted it from the project files listed in the repo, a second agent reviewed it, and Timur merged it.",
             "marks": [
               "em"

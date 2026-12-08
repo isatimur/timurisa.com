@@ -61,6 +61,14 @@ function parseBody(text) {
       continue;
     }
     if (!line.trim()) { flushPara(); flushItem(); continue; }
+    // A diagram line: ![alt text](/explainers/<slug>.svg "caption"). The alt text is required.
+    if (line.startsWith('![')) {
+      const figure = line.match(/^!\[([^\]]+)\]\((\/explainers\/[\w.-]+\.svg)(?:\s+"([^"]*)")?\)\s*$/);
+      if (!figure) throw new Error(`Bad diagram line ${i + 1}: ${line.slice(0, 80)}`);
+      flushPara(); flushItem();
+      push({ _type: 'explainer', src: figure[2], alt: figure[1], ...(figure[3] ? { caption: figure[3] } : {}) });
+      continue;
+    }
     if (line.startsWith('## ') && !para.length) {
       flushItem();
       const key = `n${blocks.length}`;

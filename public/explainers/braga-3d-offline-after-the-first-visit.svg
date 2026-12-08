@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="t d">
+  <title id="t">First visit to offline reload</title>
+  <desc id="d">The page starts loading. The service worker installs late and misses those requests. When the worker takes control, the page posts the URLs it loaded, and the worker stores them in the static, data and photo caches. The shell cache is filled when the worker installs. An offline reload reads from the caches.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .cache { fill: #1b1b1b; stroke: #ff7a45; stroke-width: 1.5; }
+    .bar { fill: #241812; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 26px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .step { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .head { font: 700 17px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #b9b7ae; }
+    .mono { font: 700 16px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #f1efe8; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+    .dot { fill: #ff7a45; opacity: 0; animation: travel 8s ease-in-out infinite; }
+    @keyframes travel {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      3%   { opacity: 1; }
+      12%  { transform: translate(127px, 0); opacity: 1; }
+      15%  { transform: translate(127px, 0); opacity: 0; }
+      35%  { transform: translate(427px, 0); opacity: 0; }
+      38%  { transform: translate(427px, 0); opacity: 1; }
+      47%  { transform: translate(555px, 0); opacity: 1; }
+      50%  { transform: translate(555px, 0); opacity: 0; }
+      58%  { transform: translate(705px, 55px); opacity: 0; }
+      61%  { transform: translate(705px, 55px); opacity: 1; }
+      72%  { transform: translate(705px, 125px); opacity: 1; }
+      76%  { transform: translate(705px, 125px); opacity: 0; }
+      100% { transform: translate(705px, 125px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="560"/>
+  <text class="title" x="40" y="48">First visit to offline reload</text>
+
+  <rect class="box" x="40" y="100" width="300" height="110" rx="10"/>
+  <text class="step" x="58" y="128">1</text>
+  <text class="head" x="80" y="128">Page loads</text>
+  <text class="txt" x="58" y="156">The page starts loading and</text>
+  <text class="txt" x="58" y="176">fetches data.</text>
+
+  <rect class="box" x="467" y="100" width="300" height="110" rx="10"/>
+  <text class="step" x="485" y="128">2</text>
+  <text class="head" x="507" y="128">Worker installs late</text>
+  <text class="txt" x="485" y="156">It installs after the page began</text>
+  <text class="txt" x="485" y="176">to load, so it missed those requests.</text>
+
+  <rect class="box" x="895" y="100" width="300" height="110" rx="10"/>
+  <text class="step" x="913" y="128">3</text>
+  <text class="head" x="935" y="128">Worker takes control</text>
+  <text class="txt" x="913" y="152">The page posts the URLs it loaded,</text>
+  <text class="txt" x="913" y="172">read from the performance</text>
+  <text class="txt" x="913" y="192">resource entries.</text>
+
+  <path class="line" d="M340 155 H465" marker-end="url(#arrow)"/>
+  <path class="line" d="M767 155 H893" marker-end="url(#arrow)"/>
+
+  <text class="step" x="40" y="262">4</text>
+  <text class="head" x="62" y="262">The worker stores them in the static, data and photo caches</text>
+  <path class="line" d="M1045 210 V280"/>
+  <path class="line" d="M465 280 H1045"/>
+  <path class="line" d="M465 280 V298" marker-end="url(#arrow)"/>
+  <path class="line" d="M755 280 V298" marker-end="url(#arrow)"/>
+  <path class="line" d="M1045 280 V298" marker-end="url(#arrow)"/>
+
+  <rect class="cache" x="40" y="300" width="270" height="170" rx="10"/>
+  <text class="mono" x="58" y="330">braga-shell-v5</text>
+  <text class="txt" x="58" y="360">Page, manifest, icons.</text>
+  <text class="txt" x="58" y="380">Added when the worker installs.</text>
+  <text class="txt" x="58" y="404">Network first, with a 4 s</text>
+  <text class="txt" x="58" y="424">fallback to the cached shell.</text>
+
+  <rect class="cache" x="330" y="300" width="270" height="170" rx="10"/>
+  <text class="mono" x="348" y="330">braga-static-v1</text>
+  <text class="txt" x="348" y="360">Bundles named by content hash.</text>
+  <text class="txt" x="348" y="380">Cache first.</text>
+
+  <rect class="cache" x="620" y="300" width="270" height="170" rx="10"/>
+  <text class="mono" x="638" y="330">braga-data-v1</text>
+  <text class="txt" x="638" y="360">/data and /cities with ?v=:</text>
+  <text class="txt" x="638" y="380">cache first.</text>
+  <text class="txt" x="638" y="400">Without ?v=:</text>
+  <text class="txt" x="638" y="420">stale-while-revalidate.</text>
+  <text class="txt" x="638" y="444">/assets, /icons: cache first.</text>
+
+  <rect class="cache" x="910" y="300" width="270" height="170" rx="10"/>
+  <text class="mono" x="928" y="330">braga-photos-v1</text>
+  <text class="txt" x="928" y="360">Photos.</text>
+  <text class="txt" x="928" y="380">Cache first, newest 60 kept.</text>
+
+  <path class="line" d="M175 470 V508" marker-end="url(#arrow)"/>
+  <path class="line" d="M465 470 V508" marker-end="url(#arrow)"/>
+  <path class="line" d="M755 470 V508" marker-end="url(#arrow)"/>
+  <path class="line" d="M1045 470 V508" marker-end="url(#arrow)"/>
+
+  <rect class="bar" x="40" y="510" width="1140" height="40" rx="10"/>
+  <text class="step" x="58" y="536">5</text>
+  <text class="head" x="80" y="536">Offline reload reads from the caches.</text>
+
+  <circle class="dot" cx="340" cy="155" r="6"/>
+</svg>
