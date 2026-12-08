@@ -7,6 +7,8 @@ date: 2026-11-26T18:00:00.000Z
 
 What breaks when you walk at eye height through a 3D city map built to be seen from above? This post is for developers who build Three.js maps on terrain and OpenStreetMap (OSM) data. It follows four faults in the [porto-3d](https://github.com/isatimur/porto-3d) progress log. Each comes with its measured cause, fix commit, counts and open ends.
 
+![Four walk-mode faults in a table: each row shows the measure before its fix and after it, such as stacked samples falling from 27 of 60 to 1 of 60.](/explainers/porto-3d-walk-mode-street-level-faults-and-fixes.svg "The measure for each fault, before and after its fix, from the progress log.")
+
 ## Where walk mode came from
 
 porto-3d has 166 commits from 2 October to 26 November 2026. Walk mode arrived in [e2efaf7](https://github.com/isatimur/porto-3d/commit/e2efaf7) on 24 November, ported from braga-3d with a GLB walker and a `/play` page. [One engine, many cities](/blog/one-engine-many-cities) covers the shared engine.

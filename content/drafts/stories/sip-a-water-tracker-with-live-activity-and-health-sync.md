@@ -30,6 +30,8 @@ A small ledger remembers what Sip last wrote. For each drink, it stores a finger
 - A drink that is gone from the log gets deleted from Health by its sync identifier.
 - A drink older than 30 days leaves the ledger. The test says "history stays in Health".
 
+![Each drink is one Health sample: a new drink gets version 1, each change saves the next version, and a drink in the ledger that is gone from the log is deleted.](/explainers/sip-a-water-tracker-with-live-activity-and-health-sync.svg "How one drink's Health sample changes when the drink changes or leaves the log.")
+
 Two details came from things that can go wrong. First, a comment says turning Health off keeps the ledger: "HealthKit ignores a sync version that is not higher than the stored one, so restarting versions at 1 would silently drop updates." Second, drink times are whole seconds. The JSON log stores seconds, so "a sub-second time would not survive a save and reload, and an untouched drink would compare as changed."
 
 ## How tea and coffee count toward the goal

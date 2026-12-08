@@ -20,6 +20,8 @@ The file sorts an object's triangles or line segments by grid cell along a Morto
 
 Each frame, the culler takes the cells whose boxes touch the view, and for a shadow caster also the shadow camera's view. Consecutive visible cells form runs. The closest runs merge until at most `maxRuns` remain. Each run is one draw of a child "slot" that shares the object's buffers.
 
+![Five steps: the road cells are sorted once, each frame the cells in view form runs, the closest runs merge to at most maxRuns, and each run is drawn once.](/explainers/porto-3d-draw-only-the-road-cells-in-view.svg "The cell runs, from the one-time sort to one draw per run.")
+
 ```js
 export function cellRuns(object, { cell = 250, maxRuns = 3, gapShare = 0.06, pad = 0, min = 3000 } = {}) {
 ```

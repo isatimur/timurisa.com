@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-labelledby="t d">
+  <title id="t">A pin on a touch screen</title>
+  <desc id="d">A pin button is 28 px. On a coarse pointer, a ::before layer with inset -8px makes each pin answer taps across a 44 px circle around it. Pins closer than CLUSTER merge into a group. CLUSTER is COARSE ? 44 : 30, so on a coarse pointer pins group at 44 px and otherwise at 30 px.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .pin { fill: #241812; stroke: #ff7a45; stroke-width: 1.5; }
+    .area { fill: none; stroke: #ff7a45; stroke-width: 2; stroke-dasharray: 6 6; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .fig { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; text-anchor: middle; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .mid { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; text-anchor: middle; }
+    .mono { font: 700 15px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #f1efe8; }
+  </style>
+  <rect class="bg" width="760" height="460"/>
+  <text class="title" x="20" y="34">A pin on a touch screen</text>
+
+  <text class="fig" x="190" y="118">44 px touch area</text>
+  <circle class="area" cx="190" cy="250" r="110"/>
+  <circle class="pin" cx="190" cy="250" r="70"/>
+  <text class="head" x="190" y="248" text-anchor="middle">28 px</text>
+  <text class="mid" x="190" y="268">pin drawing</text>
+  <text class="mid" x="190" y="398">Coarse pointer only</text>
+
+  <rect class="box" x="380" y="70" width="360" height="100" rx="10"/>
+  <text class="head" x="400" y="96">The drawing</text>
+  <text class="txt" x="400" y="122">The pin button is 28 px.</text>
+  <text class="txt" x="400" y="146">Its drawing stays 28 px on a touch screen.</text>
+
+  <rect class="box" x="380" y="190" width="360" height="120" rx="10"/>
+  <text class="head" x="400" y="216">The touch area</text>
+  <text class="txt" x="400" y="242">On a coarse pointer, a ::before layer</text>
+  <text class="txt" x="400" y="262">with inset: -8px makes each pin answer</text>
+  <text class="txt" x="400" y="282">a 44 px circle around it.</text>
+
+  <rect class="box" x="380" y="330" width="360" height="110" rx="10"/>
+  <text class="head" x="400" y="356">The grouping distance</text>
+  <text class="mono" x="400" y="384">CLUSTER = COARSE ? 44 : 30</text>
+  <text class="txt" x="400" y="410">Pins closer than CLUSTER merge</text>
+  <text class="txt" x="400" y="430">into one group.</text>
+</svg>

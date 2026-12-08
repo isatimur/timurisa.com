@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Four walk-mode faults, measured before and after each fix</title>
+  <desc id="d">Four street-level faults in porto-3d walk mode, each shown with its measure before and after the fix. Long tasks over 200 ms fell from 6 and 6 to 0 and 1, and stacked samples on Mouzinho da Silveira fell from 27 of 60 to 1 of 60. Ground across Praça da Ribeira moved from 2.8 to 13.9 m to 3.9 to 4.8 m. Drawn ground over paving in the bridge-foot box fell from 1,105 of 28,297 on main to 44 of 29,883 on the branch.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .after { fill: #1b1b1b; stroke: #ff7a45; stroke-width: 1.5; }
+    .rule { stroke: #3a3a3a; stroke-width: 1; fill: none; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .step { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+  </style>
+  <rect class="bg" width="760" height="500"/>
+  <text class="title" x="20" y="34">Four faults: the measure before and after each fix</text>
+
+  <text class="head" x="20" y="72">What was measured</text>
+  <text class="head" x="286" y="72">Before</text>
+  <text class="step" x="526" y="72">After</text>
+
+  <rect class="box" x="270" y="84" width="220" height="340" rx="10"/>
+  <rect class="after" x="510" y="84" width="230" height="340" rx="10"/>
+  <path class="rule" d="M270 170 H490 M270 256 H490 M270 342 H490"/>
+  <path class="rule" d="M510 170 H740 M510 256 H740 M510 342 H740"/>
+
+  <text class="head" x="20" y="114">Walk froze</text>
+  <text class="txt" x="20" y="136">Long tasks over 200 ms</text>
+  <text class="head" x="286" y="116">6 and 6</text>
+  <text class="txt" x="286" y="138">in two 40 s runs</text>
+  <text class="head" x="526" y="116">0 and 1</text>
+  <text class="txt" x="526" y="138">in two 40 s runs</text>
+
+  <text class="head" x="20" y="200">Sloped streets</text>
+  <text class="txt" x="20" y="222">Stacked samples on</text>
+  <text class="txt" x="20" y="242">Mouzinho da Silveira</text>
+  <text class="head" x="286" y="202">27 of 60</text>
+  <text class="txt" x="286" y="224">stacked samples</text>
+  <text class="head" x="526" y="202">1 of 60</text>
+  <text class="txt" x="526" y="224">stacked samples</text>
+
+  <text class="head" x="20" y="286">Ribeira quay hump</text>
+  <text class="txt" x="20" y="308">Ground across the square</text>
+  <text class="head" x="286" y="288">2.8 to 13.9 m</text>
+  <text class="txt" x="286" y="310">before the quay terrace</text>
+  <text class="head" x="526" y="288">3.9 to 4.8 m</text>
+  <text class="txt" x="526" y="310">with the quay terrace</text>
+
+  <text class="head" x="20" y="372">Paving and ground</text>
+  <text class="txt" x="20" y="394">Drawn ground over paving</text>
+  <text class="txt" x="20" y="414">by more than 0.15 m</text>
+  <text class="head" x="286" y="374">1,105 of 28,297</text>
+  <text class="txt" x="286" y="396">samples, main</text>
+  <text class="head" x="526" y="374">44 of 29,883</text>
+  <text class="txt" x="526" y="396">samples, branch</text>
+
+  <text class="txt" x="20" y="452">The Praça da Ribeira row shows the hump only. The river start fix is in the post.</text>
+  <text class="txt" x="20" y="474">Paving counts come from the bridge-foot metric box, not the whole district.</text>
+</svg>

@@ -36,6 +36,8 @@ const CLUSTER = COARSE ? 44 : 30;
 
 Pins closer than `CLUSTER` on screen merge into a group. The code comment says that "pins group sooner there: two hit areas never overlap and a tap never lands on the neighbour".
 
+![A 28 px pin drawing sits inside a 44 px touch area on a coarse pointer, and pins closer than CLUSTER merge into a group.](/explainers/portugal-3d-phone-pass-44-px-targets.svg "The pin drawing stays 28 px while its touch area answers taps across 44 px.")
+
 The test hit-tests five points on each visible pin with `elementFromPoint`: the centre and 21 px left, right, up and down. The centre must land on that pin. No edge point may land on another pin.
 
 An edge point that hits no pin fails if it lands in the globe stage (`#stage`), unless the place panel or the zoom-out button covers it. Elements outside the stage, such as the bar, may cover an edge.

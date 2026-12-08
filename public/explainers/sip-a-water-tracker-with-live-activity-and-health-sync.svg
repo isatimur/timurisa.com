@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t d">
+  <title id="t">How a drink's Health sample changes</title>
+  <desc id="d">Each drink is one Dietary Water sample. A new drink gets sync version 1. Each change to its counted amount, time or kind saves the next version under the same sync identifier, so HealthKit replaces the old sample. A drink in Sip's ledger that is gone from the log is deleted from Health by that identifier. A drink older than 30 days leaves the ledger, and its history stays in Health.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .bar { fill: #241812; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+    .dot { fill: #ff7a45; opacity: 0; animation: travel 4s ease-in-out infinite; }
+    @keyframes travel {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      5%   { opacity: 1; }
+      30%  { transform: translate(56px, 0); opacity: 1; }
+      36%  { transform: translate(56px, 0); opacity: 0; }
+      100% { transform: translate(0, 0); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="470"/>
+  <text class="title" x="20" y="34">How a drink's Health sample changes</text>
+
+  <rect class="box" x="20" y="60" width="210" height="130" rx="10"/>
+  <text class="head" x="36" y="92">New drink</text>
+  <text class="txt" x="36" y="118">Gets sync version 1.</text>
+  <text class="txt" x="36" y="138">Saved as one Dietary</text>
+  <text class="txt" x="36" y="158">Water sample.</text>
+
+  <rect class="box" x="290" y="60" width="210" height="140" rx="10"/>
+  <text class="head" x="306" y="92">Each change</text>
+  <text class="txt" x="306" y="116">Counted amount, time or</text>
+  <text class="txt" x="306" y="134">kind: a change saves the</text>
+  <text class="txt" x="306" y="152">next version, same sync</text>
+  <text class="txt" x="306" y="170">identifier. HealthKit</text>
+  <text class="txt" x="306" y="188">replaces the old sample.</text>
+
+  <path class="line" d="M231 125 H288" marker-end="url(#arrow)"/>
+  <text class="txt" x="260" y="116" text-anchor="middle">changed</text>
+  <circle class="dot" cx="231" cy="125" r="5"/>
+
+  <path class="line" d="M125 190 V222 H190 V254" marker-end="url(#arrow)"/>
+  <path class="line" d="M395 200 V222 H330 V254" marker-end="url(#arrow)"/>
+  <text class="txt" x="260" y="244" text-anchor="middle">gone from the log</text>
+
+  <rect class="box" x="155" y="254" width="210" height="110" rx="10"/>
+  <text class="head" x="171" y="286">Deleted from Health</text>
+  <text class="txt" x="171" y="314">Only if it is in Sip's</text>
+  <text class="txt" x="171" y="332">ledger: removed by its</text>
+  <text class="txt" x="171" y="350">sync identifier.</text>
+
+  <rect class="bar" x="20" y="390" width="720" height="56" rx="10"/>
+  <text class="head" x="36" y="423">A drink older than 30 days leaves the ledger. History stays in Health.</text>
+</svg>
