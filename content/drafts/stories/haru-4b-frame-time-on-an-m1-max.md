@@ -41,6 +41,8 @@ print(f"{count} frames ({count * frame_samples / SAMPLE_RATE:.1f} s), {step_ms:.
 
 The `step_ms` value is the median time of every frame after the first one, which comes from `session.start()`. The test notes do not say that their figures quote this printed line.
 
+![Four steps: session.start() makes frame 0, session.step() times each later frame, the script takes the median and prints it in ms.](/explainers/haru-4b-frame-time-on-an-m1-max.svg "How the printed per-frame time is made, from frame 0 to the summary line.")
+
 ## The numbers on an M1 Max
 
 The test notes name the machine: a MacBook Pro with an M1 Max chip, 64 GB, macOS 26.6, MLX 0.32.4. On a 31 s recording, the run took:

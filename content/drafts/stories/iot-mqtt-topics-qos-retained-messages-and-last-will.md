@@ -37,6 +37,8 @@ A client can put a Will Message in its CONNECT packet. The server publishes it w
 
 MQTT 5.0 adds a Will Delay Interval, 0 by default. The server waits for the interval or for the session end. If the client reconnects first, the server does not send the will. 3.1.1 defines no such interval. With Will Retain set, the server publishes the will as a retained message.
 
+![A status topic gets offline from the will when a client drops without DISCONNECT, and a normal DISCONNECT deletes the will.](/explainers/iot-mqtt-topics-qos-retained-messages-and-last-will.svg "How a status topic gets its offline value.")
+
 Azure IoT Hub classic tells devices to use its telemetry topics as the will topic. It forwards the will as telemetry, marked with `iothub-MessageType` set to `Will`.
 
 ## Checklist: an online/offline status topic

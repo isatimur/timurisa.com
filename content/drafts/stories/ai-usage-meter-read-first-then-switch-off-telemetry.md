@@ -49,6 +49,8 @@ It does not set `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`. A test comment gives
 
 `plan` only reads. `apply` writes. Before each write, `apply` checks that the file did not change since the plan. If it did, the run stops with "changed since the plan was made. Nothing was written to it. Run again." If the file exists, it copies it to `<name>.aium-backup-<stamp>`. Then it writes the new text to a temporary file and renames that file into place.
 
+![Read first: aium privacy only reads, --disable shows a diff, and with --yes each file is checked, backed up if it exists, then replaced.](/explainers/ai-usage-meter-read-first-then-switch-off-telemetry.svg "Steps 2 to 5 run in this order, and a changed file stops the run.")
+
 The tests in `crates/core/tests/privacy_fix.rs` pin down more cases:
 
 - Other keys in Claude settings keep their order and values.

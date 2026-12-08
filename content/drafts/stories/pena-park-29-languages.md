@@ -23,6 +23,8 @@ Keys are stable paths, for example `chapter.<id>.title` or `fact.<id>.value`. Th
 
 `resolveLang` tries four sources in order: `?lang=` in the URL, then `localStorage.lang`, then the browser languages, then English. A source that names no known language falls through to the next one.
 
+![The app tries four language sources in order, uses the first known language, and falls back to English.](/explainers/pena-park-29-languages.svg "The order in which the app picks a language.")
+
 `matchLang` maps tags to the registry. `pt-BR` becomes `pt`. `zh-TW`, `zh-HK` and `zh-MO` become `zh-Hant`, and other `zh` becomes `zh-Hans`. `nb` and `nn` become `no`, and the old code `iw` becomes `he`.
 
 ## How English fills the gaps

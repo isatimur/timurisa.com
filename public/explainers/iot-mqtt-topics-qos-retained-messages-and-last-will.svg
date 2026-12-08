@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Status topic: how offline is published</title>
+  <desc id="d">A client sets a Will Message of offline on client1/status and publishes a retained online after it connects. When the connection ends with a normal DISCONNECT, the server deletes the will, so the topic keeps online unless the client published offline first. When the connection drops without DISCONNECT, for example after a missed keep-alive, the server publishes the will, and it is retained when Will Retain is on.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .step { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+    .dot { fill: #ff7a45; opacity: 0; animation: travel 6s ease-in-out infinite; }
+    @keyframes travel {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      5%   { opacity: 1; }
+      20%  { transform: translate(28px, 0); opacity: 1; }
+      26%  { transform: translate(28px, 0); opacity: 0; }
+      100% { transform: translate(28px, 0); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="440"/>
+  <text class="title" x="20" y="34">Status topic: how offline is published</text>
+
+  <rect class="box" x="20" y="60" width="220" height="120" rx="10"/>
+  <text class="step" x="36" y="86">1</text>
+  <text class="head" x="54" y="86">Set the will</text>
+  <text class="txt" x="36" y="112">Will payload: offline</text>
+  <text class="txt" x="36" y="132">Topic: client1/status</text>
+  <text class="txt" x="36" y="152">Will Retain: on</text>
+
+  <rect class="box" x="270" y="60" width="220" height="120" rx="10"/>
+  <text class="step" x="286" y="86">2</text>
+  <text class="head" x="304" y="86">Publish online</text>
+  <text class="txt" x="286" y="112">Retained online on the</text>
+  <text class="txt" x="286" y="132">same topic, after CONNECT.</text>
+
+  <path class="line" d="M240 120 H268" marker-end="url(#arrow)"/>
+  <path class="line" d="M380 180 V206"/>
+  <path class="line" d="M380 206 H195 V238" marker-end="url(#arrow)"/>
+  <path class="line" d="M380 206 H565 V238" marker-end="url(#arrow)"/>
+  <text class="txt" x="200" y="200">normal DISCONNECT</text>
+  <text class="txt" x="400" y="200">no DISCONNECT</text>
+
+  <rect class="box" x="20" y="240" width="350" height="170" rx="10"/>
+  <text class="head" x="36" y="266">Normal DISCONNECT</text>
+  <text class="txt" x="36" y="292">The server deletes the will. Not sent.</text>
+  <text class="txt" x="36" y="312">The topic keeps its last value, online,</text>
+  <text class="txt" x="36" y="332">unless the client published offline first</text>
+  <text class="txt" x="36" y="352">(checklist step 3).</text>
+
+  <rect class="box" x="390" y="240" width="350" height="170" rx="10"/>
+  <text class="head" x="406" y="266">No DISCONNECT</text>
+  <text class="txt" x="406" y="292">No normal DISCONNECT, for example a</text>
+  <text class="txt" x="406" y="312">missed keep-alive. The server publishes</text>
+  <text class="txt" x="406" y="332">the will: offline. With Will Retain on,</text>
+  <text class="txt" x="406" y="352">it is stored as a retained message.</text>
+  <text class="txt" x="406" y="372">MQTT 5.0 Will Delay Interval (default 0):</text>
+  <text class="txt" x="406" y="392">a reconnect first means no will is sent.</text>
+
+  <circle class="dot" cx="240" cy="120" r="6"/>
+</svg>

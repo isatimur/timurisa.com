@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="t d">
+  <title id="t">How the app picks a language</title>
+  <desc id="d">The app checks four sources in order: the ?lang= URL parameter, localStorage.lang, the browser languages, and then English. A source that names no known language falls through to the next one. The first source that names a known language sets the page language, and English is used when no source does.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .out { fill: #1b1b1b; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .step { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .mono { font: 700 15px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #f1efe8; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="420"/>
+  <text class="title" x="20" y="34">How the app picks a language</text>
+
+  <rect class="box" x="20" y="60" width="300" height="64" rx="10"/>
+  <text class="step" x="36" y="87">1</text>
+  <text class="mono" x="56" y="87">?lang=</text>
+  <text class="txt" x="36" y="110">in the URL, checked first</text>
+
+  <rect class="box" x="20" y="150" width="300" height="64" rx="10"/>
+  <text class="step" x="36" y="177">2</text>
+  <text class="mono" x="56" y="177">localStorage.lang</text>
+  <text class="txt" x="36" y="200">saved in the browser</text>
+
+  <rect class="box" x="20" y="240" width="300" height="64" rx="10"/>
+  <text class="step" x="36" y="267">3</text>
+  <text class="mono" x="56" y="267">navigator.languages</text>
+  <text class="txt" x="36" y="290">the browser languages</text>
+
+  <rect class="box" x="20" y="330" width="300" height="64" rx="10"/>
+  <text class="step" x="36" y="357">4</text>
+  <text class="head" x="56" y="357">English</text>
+  <text class="txt" x="36" y="380">used when no source matches</text>
+
+  <line class="line" x1="170" y1="124" x2="170" y2="150" marker-end="url(#arrow)"/>
+  <text class="txt" x="182" y="142">no known language: next</text>
+  <line class="line" x1="170" y1="214" x2="170" y2="240" marker-end="url(#arrow)"/>
+  <text class="txt" x="182" y="232">no known language: next</text>
+  <line class="line" x1="170" y1="304" x2="170" y2="330" marker-end="url(#arrow)"/>
+  <text class="txt" x="182" y="322">no known language: next</text>
+
+  <line class="line" x1="320" y1="92" x2="520" y2="92" marker-end="url(#arrow)"/>
+  <text class="txt" x="332" y="86">known: use it</text>
+  <line class="line" x1="320" y1="182" x2="520" y2="182" marker-end="url(#arrow)"/>
+  <text class="txt" x="332" y="176">known: use it</text>
+  <line class="line" x1="320" y1="272" x2="520" y2="272" marker-end="url(#arrow)"/>
+  <text class="txt" x="332" y="266">known: use it</text>
+  <line class="line" x1="320" y1="362" x2="520" y2="362" marker-end="url(#arrow)"/>
+  <text class="txt" x="332" y="356">no match: English</text>
+
+  <rect class="out" x="520" y="60" width="220" height="334" rx="10"/>
+  <text class="head" x="536" y="92">Language used</text>
+  <text class="txt" x="536" y="124">The first source that</text>
+  <text class="txt" x="536" y="146">names a known language</text>
+  <text class="txt" x="536" y="168">sets the page language.</text>
+  <text class="txt" x="536" y="200">matchLang maps each tag,</text>
+  <text class="txt" x="536" y="222">so pt-BR becomes pt.</text>
+</svg>
