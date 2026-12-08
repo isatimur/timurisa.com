@@ -29,7 +29,7 @@ import json
 import re
 import sys
 
-__version__ = "0.4.1"
+__version__ = "0.7.0"
 
 # (type, human-readable pattern, compiled regex) — case-insensitive.
 # Adding a rule? Give it a weight in _WEIGHTS and a corpus sample in tests/.
@@ -106,7 +106,7 @@ _RULES = [
                 r"|i'?ll be honest with you)\b", re.I)),
     ("emphasis_crutch", "emphasis crutch",
      re.compile(r"\b(let that sink in|make no mistake|this matters because|"
-                r"here'?s why (that|this) matters)\b", re.I)),
+                r"here'?s why (that|this) matters|read that again)\b", re.I)),
     ("metacommentary", "meta-commentary scaffolding",
      re.compile(r"\b(plot twist|spoiler( alert)?|let me walk you through|"
                 r"in this (section|post|article|chapter)[, ]+(we|i)'?ll|"
@@ -127,7 +127,9 @@ _RULES = [
                 r"happy to help|glad you asked|i'?d love to help|"
                 r"as an ai( language model)?|"
                 r"i hope (this (email|message) )?finds you well|"
-                r"i hope (you'?re|all is)( doing)? well)\b", re.I)),
+                r"i hope (you'?re|all is)( doing)? well|"
+                r"i hope this helps|would you like me to|"
+                r"let me know if you('?d| would) like me to)\b", re.I)),
     ("transformchain", "transformation chain",
      re.compile(r"\b(\w+) becomes? (\w+)[.,]\s+\2 becomes?\b", re.I)),
     ("correctivereveal", "corrective reveal / contrarian posturing",
@@ -141,6 +143,71 @@ _RULES = [
     ("hedgestack", "stacked hedges",
      re.compile(r"\b(might|may|could)\s+(possibly|potentially|perhaps)\b"
                 r"|\b(possibly|perhaps)\s+(might|could|may)\b", re.I)),
+    # --- harvested from blader/humanizer + conorbronsdon/avoid-ai-writing (MIT)
+    #     and Wikipedia:Signs of AI writing (paraphrased); see slop-catalogue.md ---
+    ("cutoff", "knowledge-cutoff disclaimer",
+     re.compile(r"\b(as of my (last|latest) (knowledge|training)( update| cutoff)?"
+                r"|my (knowledge|training) cutoff"
+                r"|(while|although) specific details (are|remain) (limited|scarce)"
+                r"|not widely documented|in the available sources"
+                r"|i (don'?t|do not) have (access to )?(real-time|current|live) "
+                r"(data|information))\b", re.I)),
+    ("chatartifact", "chat-interface leftover",
+     re.compile(r"utm_source=chatgpt\.com|\boaicite\b|:contentReference\["
+                r"|\bturn\d+(search|news|view|file)\d+\b"
+                r"|\[(your|insert) (name|company|title|date|role)[^\]]{0,30}\]", re.I)),
+    ("vagueattrib", "vague attribution",
+     re.compile(r"\b(some )?(experts|observers|critics|analysts|commentators)"
+                r" (argue|say|suggest|note|have noted|believe|agree|warn)\b"
+                r"|\bindustry (reports|experts|observers) (suggest|say|indicate|show)\b",
+                re.I)),
+    ("puffery", "significance puffery",
+     re.compile(r"\bplay(s|ed|ing)? an? (pivotal|crucial|vital|significant) role\b"
+                r"|\bpivotal (moment|turning point)\b"
+                r"|\b(left|leaves|leaving) an? (indelible|lasting) mark\b"
+                r"|\bsetting the stage for\b"
+                r"|\b(marks|marking|marked) a (pivotal|significant|major) "
+                r"(moment|shift|milestone|turning point)\b"
+                r"|\bunderscor(es|ing) the (importance|significance|need)\b"
+                r"|\b(highlighting|emphasizing) the (importance|significance)\b"
+                r"|\ban enduring legacy\b", re.I)),
+    ("outlook", "challenges-and-outlook template",
+     re.compile(r"\bdespite (these|its|such) challenges\b"
+                r"|\bthe future (looks|is) bright\b"
+                r"|\bexciting times (lie )?ahead\b"
+                r"|\bonly time will tell\b", re.I)),
+    ("brochure", "travel-brochure register",
+     re.compile(r"\bnestled (in|among|within|between)\b"
+                r"|\bbreathtaking (views?|scenery|vistas?|landscapes?)\b"
+                r"|\bmust-(visit|see|try)\b|\bhidden gem\b"
+                r"|\brich (cultural )?(heritage|history|tradition)\b"
+                r"|\bvibrant (community|culture|city|neighbou?rhood|atmosphere)\b",
+                re.I)),
+    # --- harvested from upstream PRs (all MIT): avoid-ai-writing #520/#562,
+    #     humanizer #338/#343, stop-slop #66; see slop-catalogue.md ---
+    ("tradeoff", "tradeoff-free promise",
+     re.compile(r"\bwithout (sacrificing|compromising)( on)?( the| your| its)? "
+                r"(quality|performance|security|flexibility|speed|control|accuracy"
+                r"|reliability)(?=[.,;:!?)]|\s+(and|or)\b|$)", re.I)),
+    ("reframe", "less-like / more-like reframe",
+     re.compile(r"\bless (like|about) [^.,;:!?\"]{1,40}? (and )?more (like|as|about)\b",
+                re.I)),
+    ("ingtail", "trailing significance participle",
+     re.compile(r",\s+(highlighting|underscoring|underlining|emphasizing|reflecting"
+                r"|showcasing|symbolizing|signaling|demonstrating|illustrating)\s+"
+                r"(?!on\b|about\b|that\b|how\b|no\b)[^,.;:]{0,30}?"
+                r"\b(commitment|importance|significance|influence|legacy|dedication)\b",
+                re.I)),
+    ("fauxinsight", "faux-insight setup",
+     re.compile(r"\b(what nobody (tells you|talks about)|nobody talks about"
+                r"|the part (everyone|nobody) (misses|talks about))\b", re.I)),
+    ("fillerframe", "importance frame around a truism",
+     re.compile(r"\b(is|are) an? (important|essential|key|integral|crucial|vital"
+                r"|critical|fundamental) (part|aspect|component|element) of\b", re.I)),
+    ("thepart", "staged 'the part' reveal",
+     re.compile(r"\bthe (hard|useful|tricky|interesting|surprising|best) part (is|was) "
+                r"(that|how)\b|\bthe part (worth (sharing|noting)|that (matters|counts))\b",
+                re.I)),
 ]
 
 # Aggressive, opt-in rules for `--profile stop-slop`: stop-slop bans these
@@ -172,6 +239,10 @@ _WEIGHTS = {
     "neglisting": 12, "transformchain": 14, "forcedcohesion": 12, "hedgestack": 12,
     "copula": 10, "transition": 10, "notonly": 10, "intensifier_filler": 10,
     "empower": 8, "triadic": 8, "bizjargon": 8, "intensifier_degree": 6,
+    "cutoff": 20, "chatartifact": 20, "vagueattrib": 12, "puffery": 12,
+    "outlook": 14, "brochure": 10,
+    "tradeoff": 10, "reframe": 6, "ingtail": 10, "fauxinsight": 14, "thepart": 6,
+    "fillerframe": 10,
 }
 
 
@@ -383,6 +454,18 @@ _SELFTEST = (
     "You can't have one without the other.\n"  # 23 forcedcohesion
     "The library boasts a clean API.\n"  # 24 copula
     "This might possibly be a memory leak.\n"  # 25 hedgestack
+    "As of my last knowledge update, the API was stable.\n"  # 26 cutoff
+    "Source: example.com/?utm_source=chatgpt.com\n"  # 27 chatartifact
+    "Experts argue the migration was rushed.\n"  # 28 vagueattrib
+    "The release played a pivotal role in adoption.\n"  # 29 puffery
+    "Despite these challenges, the project continues to grow.\n"  # 30 outlook
+    "The cafe is nestled in the heart of the old town.\n"  # 31 brochure
+    "Ship faster without sacrificing quality.\n"  # 32 tradeoff
+    "It feels less like a tool and more like a teammate.\n"  # 33 reframe
+    "The fund grew, underscoring the importance of saving.\n"  # 34 ingtail
+    "What nobody tells you is that the queue is the product.\n"  # 35 fauxinsight
+    "The useful part is that it runs offline.\n"  # 36 thepart
+    "Logging is an essential part of operations.\n"  # 37 fillerframe
 )
 # absolute line numbers in _SELFTEST that must produce NO hit
 _CLEAN_LINES = {11, 13}
@@ -397,7 +480,9 @@ def _selftest():
                 "empower", "throatclear", "emphasis_crutch", "metacommentary",
                 "binarycontrast", "bizjargon", "neglisting", "assistantvoice",
                 "transformchain", "correctivereveal", "forcedcohesion",
-                "copula", "hedgestack"}
+                "copula", "hedgestack", "cutoff", "chatartifact",
+                "vagueattrib", "puffery", "outlook", "brochure", "tradeoff",
+                "reframe", "ingtail", "fauxinsight", "thepart", "fillerframe"}
     missing = expected - types
     clean_line_hits = [h for h in hits if h["line"] in _CLEAN_LINES]
     # the degree-only line (12) must NOT contain a stronger tell than degree
@@ -425,9 +510,42 @@ def _selftest():
     return 0 if ok else 1
 
 
+def _human(out, scored):
+    """Terminal-friendly report. JSON stays the default for pipes and scripts."""
+    lines = []
+    if scored:
+        o = out["overall"]
+        lines.append(f"overall: {o['slop_band']} ({o['slop_score']}/100, "
+                     f"{o['total_hits']} tells in {o['paragraph_count']} paragraphs)")
+        for p in out["paragraphs"]:
+            lines.append(f"  line {p['line_start']:>4}  {p['slop_band']:<8} "
+                         f"{p['slop_score']:>3}/100  "
+                         + ", ".join(f"{k}({v})" for k, v in sorted(p["by_type"].items())))
+        lines.append("A high band means few surface tells, not good writing.")
+    else:
+        if not out:
+            return "no surface tells found (this does not prove the prose has a point)"
+        for h in out:
+            lines.append(f"  line {h['line']:>4}  {h['type']:<20} {h['span']}")
+        lines.append(f"{len(out)} candidate tells. Candidates, not verdicts.")
+    return "\n".join(lines)
+
+
+_USAGE = """usage: de-slop [FILE|-] [--score] [--json] [--profile stop-slop]
+       de-slop --selftest | --version
+Reads FILE, or stdin when FILE is missing or '-'. Prints a readable report on a
+terminal and JSON when piped (force JSON with --json)."""
+
+
 def main(argv=None):
     if argv is None:
         argv = sys.argv
+    if "-h" in argv or "--help" in argv:
+        print(_USAGE)
+        return 0
+    if "--version" in argv:
+        print(f"de-slop {__version__}")
+        return 0
     if "--selftest" in argv:
         return _selftest()
     want_score = "--score" in argv
@@ -439,11 +557,18 @@ def main(argv=None):
     if profile != "default":
         args = [a for a in args if a != profile]
     if args:
-        text = open(args[0], encoding="utf-8").read()
+        with open(args[0], encoding="utf-8") as fh:
+            text = fh.read()
     else:
+        if sys.stdin.isatty():
+            print(_USAGE, file=sys.stderr)
+            print("\n(waiting for text on stdin; Ctrl-D to finish)", file=sys.stderr)
         text = sys.stdin.read()
     out = score(text, profile) if want_score else flag(text, profile)
-    print(json.dumps(out, indent=2, ensure_ascii=False))
+    if sys.stdout.isatty() and "--json" not in argv:
+        print(_human(out, want_score))
+    else:
+        print(json.dumps(out, indent=2, ensure_ascii=False))
     return 0
 
 

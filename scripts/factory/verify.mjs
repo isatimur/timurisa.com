@@ -74,6 +74,24 @@ const slugs = archive.map((p) => p.slug.current)
   if (!bad) passed.push('no raw markdown in post bodies')
 }
 
+// 3c. Diagram blocks point at a real SVG file and carry alt text
+{
+  let bad = 0
+  for (const p of archive)
+    for (const b of p.body || []) {
+      if (b._type !== 'explainer') continue
+      if (!b.alt || b.alt.trim().length < 20) {
+        bad++
+        fail('explainer', `${p.slug.current}: diagram ${b.src} needs alt text of at least 20 characters`)
+      }
+      if (!/^\/explainers\/[\w.-]+\.svg$/.test(b.src || '') || !fs.existsSync(path.join(root, 'public', b.src || ''))) {
+        bad++
+        fail('explainer', `${p.slug.current}: diagram file missing: ${b.src}`)
+      }
+    }
+  if (!bad) passed.push('diagram blocks resolve')
+}
+
 // 4. Banned terms and secrets in drafts and archive
 {
   const patterns = fs

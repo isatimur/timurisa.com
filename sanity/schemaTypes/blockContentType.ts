@@ -57,6 +57,18 @@ export const blockContentType = defineType({
         ],
       },
     }),
+    // A diagram stored as an SVG file under /public/explainers.
+    defineArrayMember({
+      type: 'object',
+      name: 'explainer',
+      title: 'Explainer diagram',
+      icon: ImageIcon,
+      fields: [
+        {name: 'src', type: 'string', title: 'SVG path', description: 'For example /explainers/my-post.svg'},
+        {name: 'alt', type: 'string', title: 'Alternative text'},
+        {name: 'caption', type: 'string', title: 'Caption'},
+      ],
+    }),
     // You can add additional types here. Note that you can't use
     // primitive types such as 'string' and 'number' in the same array
     // as a block type.

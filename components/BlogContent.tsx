@@ -29,6 +29,14 @@ export interface CodeBlock {
   filename?: string;
 }
 
+// Define the structure of the diagram block
+export interface ExplainerBlock {
+  _type: 'explainer';
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 // Define the structure of the block content
 export type ContentBlock = TypedObject;
 
@@ -75,6 +83,19 @@ const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
           </figure>
         );
       },
+      // A diagram stored as an SVG file in /public/explainers. An <img> never runs scripts in the SVG.
+      explainer: ({ value }: { value: ExplainerBlock }) => (
+        <figure className="my-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={value.src}
+            alt={value.alt}
+            loading="lazy"
+            className="w-full h-auto rounded-lg border border-cyan-500/10"
+          />
+          {value.caption && <figcaption className="text-center text-sm mt-2 text-slate-500">{value.caption}</figcaption>}
+        </figure>
+      ),
       code: ({ value }: { value: CodeBlock }) => (
         <div className="my-4">
           {value.filename && (

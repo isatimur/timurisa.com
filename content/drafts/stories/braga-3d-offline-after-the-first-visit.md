@@ -32,6 +32,8 @@ A comment in `public/sw.js` names the problem: "the worker installs after the pa
 
 Commit [`d00317a`](https://github.com/isatimur/braga-3d/commit/d00317a) on 2 December adds a first-visit precache and an offline reload check. When the worker takes control, the page posts the URLs it loaded, read from the performance resource entries, and the worker stores them. The same commit prunes static files of older builds and caps the photo cache.
 
+![Diagram of the first visit: the page loads, the worker installs late, the page posts the URLs it loaded, and the worker stores them in the static, data and photo caches; an offline reload reads from the four caches](/explainers/braga-3d-offline-after-the-first-visit.svg "From the first visit to an offline reload. The cache rules are the ones in public/sw.js.")
+
 Commit [`79e53b9`](https://github.com/isatimur/braga-3d/commit/79e53b9) adds core data first, a tile cap and a second precache pass. The cap in `public/sw-core.js` is 700 tiles, "about 16 KB each: ~11 MB at the cap".
 
 The network adaptation section of the spec has a table, then a "Read this honestly" list. A bullet in that list describes an offline visit. Its steps are a cold load, "then one online reload so the worker fills its caches", then offline.
