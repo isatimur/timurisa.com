@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650" width="760" height="650" role="img" aria-labelledby="t d">
+  <title id="t">How the road layer draws only the cells in view</title>
+  <desc id="d">porto-3d sorts the triangles or segments of a road object by grid cell, once, after ready, when cellRuns accepts the object. Each frame, the cells whose boxes touch the view form runs of consecutive cells, and the closest runs merge until at most maxRuns remain, and a small gap (gapShare) also merges runs. Each run is drawn once; an object that is not sorted draws whole.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .mono { font: 700 15px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #f1efe8; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+    .tie { stroke: #3a3a3a; stroke-width: 1.5; fill: none; }
+    .dot { fill: #ff7a45; opacity: 0; animation: travel 8s ease-in-out infinite; }
+    @keyframes travel {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      4%   { opacity: 1; }
+      92%  { transform: translate(0, 354px); opacity: 1; }
+      100% { transform: translate(0, 354px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="650"/>
+  <text class="title" x="20" y="34">How the road layer draws only the cells in view</text>
+
+  <circle class="dot" cx="130" cy="165" r="5"/>
+
+  <rect class="box" x="20" y="56" width="220" height="100" rx="10"/>
+  <text class="head" x="36" y="84">1. Sort once, in place</text>
+  <text class="txt" x="36" y="106">Sort triangles or segments</text>
+  <text class="txt" x="36" y="124">by grid cell along a</text>
+  <text class="txt" x="36" y="142">Morton curve.</text>
+
+  <rect class="box" x="20" y="174" width="220" height="100" rx="10"/>
+  <text class="head" x="36" y="202">2. Find cells in view</text>
+  <text class="txt" x="36" y="224">Keep cells whose box</text>
+  <text class="txt" x="36" y="242">touches the view.</text>
+
+  <rect class="box" x="20" y="292" width="220" height="100" rx="10"/>
+  <text class="head" x="36" y="320">3. Join cells into runs</text>
+  <text class="txt" x="36" y="342">Consecutive visible cells</text>
+  <text class="txt" x="36" y="360">form one run.</text>
+
+  <rect class="box" x="20" y="410" width="220" height="100" rx="10"/>
+  <text class="head" x="36" y="438">4. Merge runs</text>
+  <text class="txt" x="36" y="460">Merge the closest runs</text>
+  <text class="txt" x="36" y="478">to at most maxRuns, and</text>
+  <text class="txt" x="36" y="496">across a small gap.</text>
+
+  <rect class="box" x="20" y="528" width="220" height="100" rx="10"/>
+  <text class="head" x="36" y="556">5. Draw each run once</text>
+  <text class="txt" x="36" y="578">One draw per run, a child</text>
+  <text class="txt" x="36" y="596">slot that shares the</text>
+  <text class="txt" x="36" y="614">object's buffers.</text>
+
+  <path class="line" d="M130 156 V174" marker-end="url(#arrow)"/>
+  <path class="line" d="M130 274 V292" marker-end="url(#arrow)"/>
+  <path class="line" d="M130 392 V410" marker-end="url(#arrow)"/>
+  <path class="line" d="M130 510 V528" marker-end="url(#arrow)"/>
+
+  <path class="tie" d="M242 106 H262"/>
+  <text class="txt" x="270" y="104">Runs after ready. Until sorted,</text>
+  <text class="txt" x="270" y="122">an object draws whole.</text>
+
+  <path class="tie" d="M242 224 H262"/>
+  <text class="txt" x="270" y="222">A shadow caster also uses the</text>
+  <text class="txt" x="270" y="240">shadow camera's view.</text>
+
+  <path class="tie" d="M242 460 H262"/>
+  <text class="txt" x="270" y="458">Defaults: maxRuns = 3,</text>
+  <text class="txt" x="270" y="476">gapShare = 0.06.</text>
+
+  <path class="tie" d="M242 578 H262"/>
+  <text class="txt" x="270" y="576">Whole city in view: one run,</text>
+  <text class="txt" x="270" y="594">one draw, as before.</text>
+</svg>

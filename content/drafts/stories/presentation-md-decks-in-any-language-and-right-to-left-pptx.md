@@ -46,6 +46,8 @@ Commit `633450b` made these changes:
 
 The export tests check this in the slide XML. For `he`, `fa` and `fa-IR` they expect the language tag, `rtl="1"`, and `algn="r"` where the theme said left.
 
+![One field, meta.lang, sets the deck language in the HTML export and in PPTX text, tables and charts, and the PPTX script fonts follow it.](/explainers/presentation-md-decks-in-any-language-and-right-to-left-pptx.svg "How the one meta.lang field reaches the HTML and PPTX output.")
+
 ## Four things that broke, and the fixes
 
 **Word counts were wrong.** The word-count gates counted Cyrillic, Arabic and other non-Latin words as zero. CJK text without spaces counted as one word per paragraph. Commit `633450b` counts them. The changelog says English counts are unchanged.

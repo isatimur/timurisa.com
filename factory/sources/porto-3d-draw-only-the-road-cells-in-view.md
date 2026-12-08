@@ -97,6 +97,11 @@ Pick note: the first unchecked backlog item (`what-claude-code-hooks-stopped-in-
   Source: ~/Dev/porto-3d/perf/BASELINE.md (line 212)
 - The factory writer ran no commands. Every figure comes from the repo files above.
 
+## Merge rule beyond maxRuns (used in the diagram only)
+
+- The merge loop in `cellRuns` joins the two runs with the smallest gap while there are more than `maxRuns` runs, or while that gap is at most `gapShare` (default 0.06) of the object's primitives: "a draw call costs more than a small gap of primitives". The post shows the `gapShare = 0.06` default in the signature but does not explain the rule.
+  Source: ~/Dev/porto-3d/src/cell-runs.js (lines 306 to 321)
+
 ## Source mismatch noted, not used in the post
 
 - The comment above `sortByCell` in `src/cell-runs.js` (lines 38 to 39) says the sort runs "while the road layer is built (on the critical path)". BASELINE line 213 and commit 580d308 say the sort runs after `ready`. The post follows BASELINE and the commit.

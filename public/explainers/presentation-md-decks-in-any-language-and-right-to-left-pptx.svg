@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" role="img" aria-labelledby="t d">
+  <title id="t">One field, meta.lang, sets HTML and PPTX language</title>
+  <desc id="d">The deck sets one meta.lang field, a BCP 47 tag that defaults to en. The HTML export sets the html lang and dir attributes, so Arabic, Hebrew, Persian and Urdu render right to left, and it adds Noto fallback fonts. The PPTX export carries the language on text runs, tables and charts, mirrors alignment in right-to-left decks, and sets the ea or cs font slot for scripts that need an Office font.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .field { fill: #241812; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .mono { font: 700 15px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #f1efe8; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+    .dot { fill: #ff7a45; opacity: 0; animation: travel 8s ease-in-out infinite; }
+    @keyframes travel {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      4%   { opacity: 1; }
+      30%  { transform: translate(0, 46px); opacity: 1; }
+      36%  { transform: translate(0, 46px); opacity: 0; }
+      100% { transform: translate(0, 46px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="490"/>
+  <text class="title" x="20" y="34">One field, meta.lang, sets HTML and PPTX language</text>
+
+  <rect class="field" x="20" y="58" width="720" height="66" rx="10"/>
+  <text class="mono" x="36" y="96">meta.lang</text>
+  <text class="txt" x="200" y="96">The deck language. A BCP 47 tag, default en.</text>
+
+  <path class="line" d="M380 124 V146"/>
+  <path class="line" d="M130 146 H380"/>
+  <path class="line" d="M130 146 V166" marker-end="url(#arrow)"/>
+  <path class="line" d="M380 146 V166" marker-end="url(#arrow)"/>
+  <path class="line" d="M490 300 H518" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="20" y="170" width="220" height="260" rx="10"/>
+  <text class="head" x="36" y="198">HTML page</text>
+  <text class="txt" x="36" y="226">Sets &lt;html lang dir&gt;.</text>
+  <text class="txt" x="36" y="246">Arabic, Hebrew, Persian,</text>
+  <text class="txt" x="36" y="266">and Urdu run right to left.</text>
+  <text class="txt" x="36" y="286">Non-Latin scripts get Noto</text>
+  <text class="txt" x="36" y="306">fallback fonts in the theme</text>
+  <text class="txt" x="36" y="326">font stack.</text>
+
+  <rect class="box" x="270" y="170" width="220" height="260" rx="10"/>
+  <text class="head" x="286" y="198">PPTX output</text>
+  <text class="txt" x="286" y="226">Text runs carry the deck</text>
+  <text class="txt" x="286" y="246">language. Tables and</text>
+  <text class="txt" x="286" y="266">charts carry it too.</text>
+  <text class="txt" x="286" y="290">RTL decks: RTL paragraphs</text>
+  <text class="txt" x="286" y="310">and mirrored alignment.</text>
+
+  <rect class="box" x="520" y="170" width="220" height="260" rx="10"/>
+  <text class="head" x="536" y="198">PPTX script font slots</text>
+  <text class="txt" x="536" y="226">For scripts that need an</text>
+  <text class="txt" x="536" y="246">Office font, the ea or cs</text>
+  <text class="txt" x="536" y="266">slot gets that font. The</text>
+  <text class="txt" x="536" y="286">Latin slot keeps the</text>
+  <text class="txt" x="536" y="306">theme font.</text>
+  <text class="txt" x="536" y="330">Some mappings:</text>
+  <text class="txt" x="536" y="350">ar, he, fa-IR: cs Arial</text>
+  <text class="txt" x="536" y="370">ja: ea Yu Gothic</text>
+  <text class="txt" x="536" y="390">ko: ea Malgun Gothic</text>
+  <text class="txt" x="536" y="410">en, de, ru, pt-BR: null</text>
+
+  <text class="txt" x="20" y="464">The Studio interface language is a separate setting.</text>
+
+  <circle class="dot" cx="380" cy="124" r="6"/>
+</svg>
