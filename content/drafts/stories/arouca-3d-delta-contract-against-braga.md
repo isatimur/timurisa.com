@@ -49,6 +49,8 @@ The progress log lists three faults in the first draft of the check and marks th
 - 62 files exist only in Braga.
 - 15 files are identical to Braga.
 
+![The delta contract sorts the files of the arouca-3d fork and braga-3d into four groups, with the counts for each.](/explainers/arouca-3d-delta-contract-against-braga.svg "The four groups in the delta contract, with file counts.")
+
 Two of the six ported Layers files, `src/layers.js` and `src/load-status.js`, are in the identical group. The other four differ. `src/layer-defs.js` differs by 74 lines, and the contract lists it as a file "where Braga is clearly ahead".
 
 The contract's overview calls the repo "a single-city fork of the Braga 3D engine". Ten lines later it says: "The fork was not cut from Braga. It was cut from porto-3d at `4996c26`." Porto names remain in the fork, for example the storage keys `porto-fx` and `porto-time`.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-labelledby="t d">
+  <title id="t">What the delta contract counts</title>
+  <desc id="d">The delta contract sorts the files of the arouca-3d fork and braga-3d into four groups. 89 files exist only in the fork, 88 shared files differ, and 62 files exist only in Braga. 15 files are identical to Braga.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+  </style>
+  <rect class="bg" width="760" height="370"/>
+  <text class="title" x="20" y="34">What the delta contract counts</text>
+
+  <rect class="box" x="20" y="60" width="340" height="130" rx="10"/>
+  <text class="title" x="36" y="100">89 files</text>
+  <text class="head" x="36" y="128">Only in the fork</text>
+  <text class="txt" x="36" y="156">The fork has them. Braga does not.</text>
+
+  <rect class="box" x="400" y="60" width="340" height="130" rx="10"/>
+  <text class="title" x="416" y="100">88 files</text>
+  <text class="head" x="416" y="128">Shared, and different</text>
+  <text class="txt" x="416" y="156">Both repos have them. The contents differ.</text>
+
+  <rect class="box" x="20" y="210" width="340" height="130" rx="10"/>
+  <text class="title" x="36" y="250">62 files</text>
+  <text class="head" x="36" y="278">Only in Braga</text>
+  <text class="txt" x="36" y="306">Braga has them. The fork does not.</text>
+
+  <rect class="box" x="400" y="210" width="340" height="130" rx="10"/>
+  <text class="title" x="416" y="250">15 files</text>
+  <text class="head" x="416" y="278">Identical to Braga</text>
+  <text class="txt" x="416" y="306">Both repos have them. The contents match.</text>
+</svg>

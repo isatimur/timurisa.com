@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t d">
+  <title id="t">Only yt-dlp's words earn a no-captions verdict</title>
+  <desc id="d">A failed fetch raises TranscriptFetchBlocked and writes no note, and the talk stays queued. The script records a talk as unavailable only when yt-dlp says in words that it has no subtitles, and that verdict is permanent. The check reads stderr on a non-zero exit, so it has never fired.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .cache { fill: #1b1b1b; stroke: #ff7a45; stroke-width: 1.5; }
+    .bar { fill: #241812; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .step { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .mono { font: 700 15px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #f1efe8; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+    .dot { fill: #ff7a45; opacity: 0; animation: travel 8s ease-in-out infinite; }
+    @keyframes travel {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      4%   { opacity: 1; }
+      14%  { transform: translate(28px, 0); opacity: 1; }
+      18%  { transform: translate(28px, 0); opacity: 0; }
+      100% { transform: translate(28px, 0); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="470"/>
+  <text class="title" x="20" y="34">Only yt-dlp's words earn a no-captions verdict</text>
+
+  <rect class="box" x="20" y="70" width="220" height="130" rx="10"/>
+  <text class="step" x="36" y="96">1</text>
+  <text class="head" x="54" y="96">Fetch fails</text>
+  <text class="txt" x="36" y="124">yt-dlp exits non-zero,</text>
+  <text class="txt" x="36" y="144">for example on a rate limit.</text>
+  <text class="txt" x="36" y="170">No subtitle file at exit 0</text>
+  <text class="txt" x="36" y="188">goes straight to blocked.</text>
+
+  <rect class="box" x="270" y="70" width="220" height="130" rx="10"/>
+  <text class="step" x="286" y="96">2</text>
+  <text class="head" x="304" y="96">Check the words</text>
+  <text class="txt" x="286" y="124">Does yt-dlp say in words</text>
+  <text class="txt" x="286" y="144">that it has no subtitles?</text>
+
+  <rect class="cache" x="520" y="54" width="220" height="110" rx="10"/>
+  <text class="head" x="536" y="80">If yes: unavailable</text>
+  <text class="txt" x="536" y="106">A permanent verdict.</text>
+  <text class="txt" x="536" y="126">Never retried.</text>
+
+  <rect class="box" x="520" y="196" width="220" height="136" rx="10"/>
+  <text class="head" x="536" y="222">If no: blocked</text>
+  <text class="mono" x="536" y="248">TranscriptFetchBlocked</text>
+  <text class="txt" x="536" y="274">No note is written.</text>
+  <text class="txt" x="536" y="294">The talk stays queued</text>
+  <text class="txt" x="536" y="314">for another attempt.</text>
+
+  <path class="line" d="M240 135 H268" marker-end="url(#arrow)"/>
+  <path class="line" d="M490 120 H505 V109 H518" marker-end="url(#arrow)"/>
+  <path class="line" d="M490 150 H505 V264 H518" marker-end="url(#arrow)"/>
+
+  <rect class="bar" x="20" y="352" width="720" height="96" rx="10"/>
+  <text class="head" x="36" y="380">Known limit: the check has never fired.</text>
+  <text class="txt" x="36" y="406">yt-dlp prints the no-subtitles phrase on stdout and exits 0.</text>
+  <text class="txt" x="36" y="426">The check reads stderr, and only on a non-zero exit.</text>
+
+  <circle class="dot" cx="240" cy="135" r="6"/>
+</svg>
