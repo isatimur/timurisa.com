@@ -84,18 +84,22 @@ const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
         );
       },
       // A diagram stored as an SVG file in /public/explainers. An <img> never runs scripts in the SVG.
-      explainer: ({ value }: { value: ExplainerBlock }) => (
-        <figure className="my-8">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={value.src}
-            alt={value.alt}
-            loading="lazy"
-            className="w-full h-auto rounded-lg border border-cyan-500/10"
-          />
-          {value.caption && <figcaption className="text-center text-sm mt-2 text-slate-500">{value.caption}</figcaption>}
-        </figure>
-      ),
+      explainer: ({ value }: { value: ExplainerBlock }) => {
+        // Studio edits bypass the gate, so accept only a local SVG path.
+        if (!value?.src || !/^\/explainers\/[\w.-]+\.svg$/.test(value.src)) return null;
+        return (
+          <figure className="my-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={value.src}
+              alt={value.alt || ''}
+              loading="lazy"
+              className="w-full h-auto rounded-lg border border-cyan-500/10"
+            />
+            {value.caption && <figcaption className="text-center text-sm mt-2 text-slate-500">{value.caption}</figcaption>}
+          </figure>
+        );
+      },
       code: ({ value }: { value: CodeBlock }) => (
         <div className="my-4">
           {value.filename && (

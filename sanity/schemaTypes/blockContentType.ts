@@ -64,8 +64,19 @@ export const blockContentType = defineType({
       title: 'Explainer diagram',
       icon: ImageIcon,
       fields: [
-        {name: 'src', type: 'string', title: 'SVG path', description: 'For example /explainers/my-post.svg'},
-        {name: 'alt', type: 'string', title: 'Alternative text'},
+        {
+          name: 'src',
+          type: 'string',
+          title: 'SVG path',
+          description: 'For example /explainers/my-post.svg',
+          validation: (rule) => rule.required().regex(/^\/explainers\/[\w.-]+\.svg$/),
+        },
+        {
+          name: 'alt',
+          type: 'string',
+          title: 'Alternative text',
+          validation: (rule) => rule.required().min(20),
+        },
         {name: 'caption', type: 'string', title: 'Caption'},
       ],
     }),
