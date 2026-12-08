@@ -98,6 +98,8 @@ The Worker speaks "Stateless Streamable HTTP: one JSON-RPC request in, one JSON 
 
 A second route, `POST /api/tools/<tool>`, is the "REST door for the native app". It calls the same `callTool` function, so the checks inside the tools apply on both routes. The REST route takes only the bearer `MCP_TOKEN`, not the path secret. A check error there returns status 400, and other errors return 500.
 
+![Both the MCP route and the REST route call the same tools, so the query and update_row checks apply on each route.](/explainers/life-mcp-a-tracker-agents-can-write-to.svg "Two routes reach one set of tool checks.")
+
 ## What is not measured
 
 - The repo has no tests. The `test` script prints "Error: no test specified". A `typecheck` script exists, but no file shows its result.

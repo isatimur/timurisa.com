@@ -30,7 +30,7 @@ Topic choice note: the first unchecked backlog item (`what-claude-code-hooks-sto
   Source: ~/Dev/haru/haru_mlx/README.md
 - The script prints a summary line (line 87), then the transcript with `print(text)` (line 88). The post shows the summary line's format string.
   Source: ~/Dev/haru/haru_mlx/haru_mlx/run_inference.py
-- The script prints the line format shown; `step_ms` is the median of `frame.seconds` over frames after the first (`frames[1:]`); the first frame comes from `session.start()`. No source gives a reason for skipping it, so the post states no reason.
+- The script prints the line format shown; `step_ms` is `1000 * float(np.median(...))` of `frame.seconds` over frames after the first (`frames[1:]`), so the median in seconds is multiplied by 1000 to give ms; the first frame comes from `session.start()`. No source gives a reason for skipping it, so the post states no reason.
   Source: ~/Dev/haru/haru_mlx/haru_mlx/run_inference.py
 - `frame.seconds` (session.py) runs from `started` at the top of `step()`, before user-audio encoding (`codec.feed`), through the backbone, audio head and codec decode in `_emit`. No file shows that the blog's 34.2 ms "model step" covers the same span, so the post says the files do not show it; the post states the two figures (31 ms and 34.2 ms), says each is about a quarter of 133 ms, and says the files do not show whether they cover the same work. It does not tell the reader to compare them.
   Source: ~/Dev/haru/haru_mlx/haru_mlx/session.py

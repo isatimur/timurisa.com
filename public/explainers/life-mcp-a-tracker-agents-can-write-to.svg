@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Two doors, one set of checks</title>
+  <desc id="d">The MCP route and the REST route both call the same callTool function, so the checks inside each tool apply on both routes. The query tool runs one read-only SELECT, with a 5 second limit and at most 500 rows, and update_row changes only the fixed columns for each table. The query guard does not check table names, so a SELECT can read any table the database user can read.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .wrap { fill: #1b1b1b; stroke: #ff7a45; stroke-width: 1.5; }
+    .bar { fill: #241812; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .mono { font: 700 15px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #f1efe8; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="500"/>
+  <text class="title" x="20" y="34">Two doors, one set of checks</text>
+
+  <rect class="box" x="20" y="56" width="350" height="122" rx="10"/>
+  <text class="head" x="36" y="82">MCP route: /mcp</text>
+  <text class="txt" x="36" y="108">Bearer MCP_TOKEN, or the /mcp/&lt;secret&gt; path.</text>
+  <text class="txt" x="36" y="130">A ToolError goes back as text, isError: true.</text>
+  <text class="txt" x="36" y="152">Other errors: The database call failed.</text>
+
+  <rect class="box" x="390" y="56" width="350" height="122" rx="10"/>
+  <text class="head" x="406" y="82">REST route: /api/tools/&lt;tool&gt;</text>
+  <text class="txt" x="406" y="108">Bearer MCP_TOKEN only, no path secret.</text>
+  <text class="txt" x="406" y="130">A ToolError returns 400.</text>
+  <text class="txt" x="406" y="152">Other errors return 500.</text>
+
+  <path class="line" d="M185 178 V214" marker-end="url(#arrow)"/>
+  <path class="line" d="M565 178 V214" marker-end="url(#arrow)"/>
+
+  <rect class="wrap" x="20" y="214" width="720" height="196" rx="10"/>
+  <text class="head" x="36" y="240">callTool: the checks inside each tool</text>
+
+  <rect class="box" x="36" y="254" width="330" height="138" rx="10"/>
+  <text class="mono" x="52" y="282">query</text>
+  <text class="txt" x="52" y="306">Starts with select or with.</text>
+  <text class="txt" x="52" y="328">A ';' inside the text is refused.</text>
+  <text class="txt" x="52" y="350">Runs in a READ ONLY transaction, 5 s.</text>
+  <text class="txt" x="52" y="372">Reply holds at most 500 rows.</text>
+
+  <rect class="box" x="394" y="254" width="330" height="138" rx="10"/>
+  <text class="mono" x="410" y="282">update_row</text>
+  <text class="txt" x="410" y="306">Changes only fixed columns, per table.</text>
+  <text class="txt" x="410" y="328">Other names: a Cannot change error.</text>
+  <text class="txt" x="410" y="350">id may be a digit string.</text>
+  <text class="txt" x="410" y="372">Changes one row, found by id.</text>
+
+  <rect class="bar" x="20" y="428" width="720" height="56" rx="10"/>
+  <text class="head" x="36" y="452">The query guard does not check table names.</text>
+  <text class="txt" x="36" y="474">A SELECT can read any table the database user can read.</text>
+</svg>
