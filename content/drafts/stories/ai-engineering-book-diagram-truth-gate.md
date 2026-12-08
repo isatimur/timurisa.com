@@ -54,6 +54,8 @@ A structural problem is a row with another theme's chapter label, a bar in anoth
 
 The default tolerance is `0.05`. The help text says why it is not zero: "a gate that failed on every new note would be routed around within a week."
 
+![The --check verdict runs four checks in order, and a structural problem, an unreadable headline count or lag above tolerance fails the gate.](/explainers/ai-engineering-book-diagram-truth-gate.svg "How the verdict decides: four checks, run in order, and the first return decides.")
+
 ## The near-tie that would have cried wolf
 
 On 18 November 2026, the same day as the fix above, [1846b5b](https://github.com/isatimur/ai-engineering-book-lab/commit/1846b5b) changed the ranking rule: "diagrams: the truth gate would have cried wolf on a near-tie". The docstring of `structural_problems` says the first version "compared change labels, and so called any row swap structural". *Evals & Reliability* and *Agent Architecture* sat four notes apart. The test comment gives 838 and 834.

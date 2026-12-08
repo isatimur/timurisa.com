@@ -65,6 +65,8 @@ Pick note: the first unchecked backlog item reads `~/.claude/projects`, which is
   Source: ~/Dev/LifeOS/knowledge-bases/ai-engineer-book/diagrams/README.md (lines 261-262); _update_corpus_counts.py (lines 388-397)
 - The `verdict` code block and its three rules.
   Source: ~/Dev/LifeOS/knowledge-bases/ai-engineer-book/diagrams/_update_corpus_counts.py (lines 318-343)
+- The function has two pass paths, used by the diagram: it returns `True, "in sync"` when the temp copies would not change (line 337), and it ends with `True, "<N>% behind, within tolerance <T>%"` when the lag is within tolerance (line 343). The post's excerpt stops before that last line.
+  Source: ~/Dev/LifeOS/knowledge-bases/ai-engineer-book/diagrams/_update_corpus_counts.py (lines 337, 343)
 - Structural problems: wrong chapter label, wrong act colour, theme missing from or extra on the chart, ranking out of order.
   Source: ~/Dev/LifeOS/knowledge-bases/ai-engineer-book/diagrams/_update_corpus_counts.py (lines 270-307); README.md (lines 239-243)
 - A wrong chapter label, a wrong colour, or a missing or extra theme fails at any tolerance. The docstring says "a mislabelled or miscoloured row counts at any tolerance".

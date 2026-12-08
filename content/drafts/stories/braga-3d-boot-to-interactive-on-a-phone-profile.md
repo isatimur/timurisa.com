@@ -13,6 +13,8 @@ The target in the spec (`docs/specs/mobile-app-v1.md`) is "interactive at most 8
 
 Stages 0 and 1, in an [earlier post](/blog/braga-3d-phone-gpu-memory-stages-0-and-1), worked on GPU memory. Stage 1 did not move boot time: interactive was 16.9 s before and after.
 
+![Three stages of boot work took the phone map from 15.3 to 16.0 s to a median of 8.2 s, short of the 8 s target.](/explainers/braga-3d-boot-to-interactive-on-a-phone-profile.svg "Time to interactive at 4x CPU after each stage of boot work.")
+
 ## Stage 1, part 2: fit the landmarks at build time, build the near city first
 
 The main change is precomputed fits ([fbf4178](https://github.com/isatimur/braga-3d/commit/fbf4178), 2026-12-01). A build step fits every landmark in Node and writes `data/landmark-fits.json` with a hash of its inputs. The app uses the file only when the hashes match. Otherwise it fits at boot.

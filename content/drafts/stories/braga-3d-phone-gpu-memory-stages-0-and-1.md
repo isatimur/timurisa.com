@@ -49,6 +49,8 @@ The [commit bb0a573](https://github.com/isatimur/braga-3d/commit/bb0a573) moved 
 
 The [commit 64bbdd4](https://github.com/isatimur/braga-3d/commit/64bbdd4) frees the build arrays that closures kept alive in roads, walls, buildings and calçada. Heap after garbage collection went from 347 to 166 MB.
 
+![Stage 0 and Stage 1 changes that cut phone GPU memory from 359 MB to 203 to 212 MB. Stage 0 shows the GPU figure for each step, and Stage 1 shows three of its five changes under one result.](/explainers/braga-3d-phone-gpu-memory-stages-0-and-1.svg "Two stages of phone GPU memory work on the braga-3d probe. One GPU result covers all five Stage 1 changes.")
+
 The Stage 1 base is a fresh run of the Stage 0 build, logged in `base1.log`. Its numbers differ from the Stage 0 run: GPU low end 282 against 276 MB, heap max 510 against 466 MB, interactive 16.9 against 16.7 s.
 
 Stage 0 code (the Stage 1 base run, `base1.log`) against the code after Stage 1:

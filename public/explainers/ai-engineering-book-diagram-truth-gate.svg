@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 692" width="760" height="692" role="img" aria-labelledby="t d">
+  <title id="t">How the verdict decides</title>
+  <desc id="d">The --check verdict runs four checks in order. Structural problems fail first, such as a wrong label or colour, a missing or extra theme, or a ranking out of order. If the temp copies would not change, the gate passes as in sync. Otherwise it fails when the headline count cannot be read, or when the lag is above the tolerance, which is 5% by default. If the lag is within the tolerance, the gate passes.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .cache { fill: #1b1b1b; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .step { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="692"/>
+  <text class="title" x="20" y="34">How the verdict decides</text>
+
+  <rect class="box" x="20" y="66" width="340" height="100" rx="10"/>
+  <text class="step" x="36" y="96">1</text>
+  <text class="head" x="54" y="96">Structural problems?</text>
+  <text class="txt" x="36" y="122">Wrong label or colour,</text>
+  <text class="txt" x="36" y="140">a missing or extra theme,</text>
+  <text class="txt" x="36" y="158">or a ranking out of order.</text>
+  <rect class="cache" x="410" y="66" width="330" height="100" rx="10"/>
+  <text class="step" x="426" y="96">Fail</text>
+  <text class="txt" x="426" y="122">Message gives the count of</text>
+  <text class="txt" x="426" y="140">structural problem(s).</text>
+  <path class="line" d="M360 116 H406" marker-end="url(#arrow)"/>
+  <text class="txt" x="364" y="110">yes</text>
+  <path class="line" d="M190 166 V190" marker-end="url(#arrow)"/>
+  <text class="txt" x="200" y="184">no</text>
+
+  <rect class="box" x="20" y="192" width="340" height="100" rx="10"/>
+  <text class="step" x="36" y="222">2</text>
+  <text class="head" x="54" y="222">Would the copies change?</text>
+  <text class="txt" x="36" y="248">The check edits temp copies,</text>
+  <text class="txt" x="36" y="266">and writes nothing to the repo.</text>
+  <rect class="cache" x="410" y="192" width="330" height="100" rx="10"/>
+  <text class="step" x="426" y="222">Pass</text>
+  <text class="txt" x="426" y="248">Message reads: in sync.</text>
+  <path class="line" d="M360 242 H406" marker-end="url(#arrow)"/>
+  <text class="txt" x="364" y="236">no</text>
+  <path class="line" d="M190 292 V316" marker-end="url(#arrow)"/>
+  <text class="txt" x="200" y="310">yes</text>
+
+  <rect class="box" x="20" y="318" width="340" height="100" rx="10"/>
+  <text class="step" x="36" y="348">3</text>
+  <text class="head" x="54" y="348">Headline count unreadable?</text>
+  <text class="txt" x="36" y="374">The count printed in the</text>
+  <text class="txt" x="36" y="392">headline could not be read.</text>
+  <rect class="cache" x="410" y="318" width="330" height="100" rx="10"/>
+  <text class="step" x="426" y="348">Fail</text>
+  <text class="txt" x="426" y="374">Message: headline count</text>
+  <text class="txt" x="426" y="392">unreadable.</text>
+  <path class="line" d="M360 368 H406" marker-end="url(#arrow)"/>
+  <text class="txt" x="364" y="362">yes</text>
+  <path class="line" d="M190 418 V442" marker-end="url(#arrow)"/>
+  <text class="txt" x="200" y="436">no</text>
+
+  <rect class="box" x="20" y="444" width="340" height="100" rx="10"/>
+  <text class="step" x="36" y="474">4</text>
+  <text class="head" x="54" y="474">Behind by more than tolerance?</text>
+  <text class="txt" x="36" y="500">Lag as a share of the total.</text>
+  <text class="txt" x="36" y="518">Default tolerance is 5%.</text>
+  <rect class="cache" x="410" y="444" width="330" height="100" rx="10"/>
+  <text class="step" x="426" y="474">Fail</text>
+  <text class="txt" x="426" y="500">Message shows the % behind</text>
+  <text class="txt" x="426" y="518">and the tolerance.</text>
+  <path class="line" d="M360 494 H406" marker-end="url(#arrow)"/>
+  <text class="txt" x="364" y="488">yes</text>
+  <path class="line" d="M190 544 V600 H406" marker-end="url(#arrow)"/>
+  <text class="txt" x="200" y="584">no</text>
+  <rect class="cache" x="410" y="560" width="330" height="80" rx="10"/>
+  <text class="step" x="426" y="590">Pass</text>
+  <text class="txt" x="426" y="612">Message shows the % behind,</text>
+  <text class="txt" x="426" y="630">within the tolerance.</text>
+
+  <text class="txt" x="20" y="672">Checks run in order. The first return decides.</text>
+</svg>

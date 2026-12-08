@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" height="550" role="img" aria-labelledby="t d">
+  <title id="t">Phone GPU memory in two stages</title>
+  <desc id="d">GPU memory on a phone profile started at 359 MB. Stage 0 put phones on class S, loaded mission models only when the walker was near, and used longer wall pieces, which brought GPU memory to 276 to 289 MB. Stage 1 used compact vertex formats, freed CPU copies of geometry after upload, and released build arrays that closures kept alive, which brought GPU memory to 203 to 212 MB. These are three of the five Stage 1 changes, and the one GPU result covers all five.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .bar { fill: #241812; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .accent { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .mono { font: 700 15px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; fill: #f1efe8; }
+  </style>
+  <rect class="bg" width="760" height="550"/>
+  <text class="title" x="20" y="34">Phone GPU memory in two stages</text>
+  <text class="txt" x="20" y="60">Start: 359 MB of GPU memory on the auto class M profile.</text>
+
+  <text class="accent" x="36" y="92">Stage 0: phone profile</text>
+  <rect class="box" x="20" y="106" width="350" height="110" rx="10"/>
+  <text class="head" x="36" y="132">Class S on phones</text>
+  <text class="txt" x="36" y="156">No sun shadow pass. No MSAA.</text>
+  <text class="txt" x="36" y="176">Anisotropy 2.</text>
+  <text class="txt" x="36" y="196">GPU 325 to 337 MB, from 359.</text>
+
+  <rect class="box" x="20" y="230" width="350" height="110" rx="10"/>
+  <text class="head" x="36" y="256">Lazy mission models, 16 m walls</text>
+  <text class="txt" x="36" y="280">Characters load within 80 m.</text>
+  <text class="txt" x="36" y="300">Wall pieces 16 m, not 8 m.</text>
+  <text class="txt" x="36" y="320">GPU 276 to 289 MB, target not met.</text>
+
+  <text class="accent" x="406" y="92">Stage 1: three of five changes</text>
+  <rect class="box" x="390" y="106" width="350" height="100" rx="10"/>
+  <text class="head" x="406" y="132">Compact vertex formats</text>
+  <text class="txt" x="406" y="156">Int8 normals, Uint8 colours, Int16 ids.</text>
+  <text class="txt" x="406" y="176">Phones only. Commit <tspan class="mono">bb0a573</tspan>.</text>
+
+  <rect class="box" x="390" y="220" width="350" height="100" rx="10"/>
+  <text class="head" x="406" y="246">Free CPU copy after upload</text>
+  <text class="txt" x="406" y="270">Buildings, walls, schools. Commit bb0a573.</text>
+  <text class="txt" x="406" y="290">176 arrays freed (counter: c8444cb).</text>
+
+  <rect class="box" x="390" y="334" width="350" height="110" rx="10"/>
+  <text class="head" x="406" y="360">Release closure-held arrays</text>
+  <text class="txt" x="406" y="384">Roads, walls, buildings, calçada.</text>
+  <text class="txt" x="406" y="404">JS heap after GC: 347 to 166 MB.</text>
+  <text class="txt" x="406" y="424">Commit <tspan class="mono">64bbdd4</tspan>.</text>
+
+  <rect class="bar" x="20" y="462" width="720" height="68" rx="10"/>
+  <text class="head" x="36" y="490">Result: GPU 203 to 212 MB after Stage 1, from 359 MB.</text>
+  <text class="txt" x="36" y="514">One GPU result covers all five Stage 1 changes. The split per change is not measured.</text>
+</svg>

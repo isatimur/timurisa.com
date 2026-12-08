@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-labelledby="t d">
+  <title id="t">Boot to interactive on a phone, three stages</title>
+  <desc id="d">On an iPhone profile at 4x CPU, the map took 15.3 to 16.0 s to become interactive. Stage 1 part 2 moved it to 10.2 and 12.6 s, Stage 2 to a median of 8.2 s, and Stage 3 to a median of 8.3 s against 8.85 s on main, on a busier Mac. For Stage 3, the spec says to read the gap to main, not the raw numbers.</desc>
+  <style>
+    .bg { fill: #111111; }
+    .box { fill: #1b1b1b; stroke: #3a3a3a; stroke-width: 1.5; }
+    .bar { fill: #241812; stroke: #ff7a45; stroke-width: 1.5; }
+    .title { font: 700 22px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .step { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
+    .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+    .res { font: 700 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
+    .line { stroke: #ff7a45; stroke-width: 2; fill: none; }
+    .dot { fill: #ff7a45; opacity: 0; animation: travel 8s ease-in-out infinite; }
+    @keyframes travel {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      5%   { opacity: 1; }
+      20%  { transform: translate(28px, 0); opacity: 1; }
+      30%  { transform: translate(28px, 0); opacity: 0; }
+      40%  { transform: translate(250px, 0); opacity: 0; }
+      45%  { opacity: 1; }
+      60%  { transform: translate(278px, 0); opacity: 1; }
+      65%  { transform: translate(278px, 0); opacity: 0; }
+      100% { transform: translate(278px, 0); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff7a45"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="410"/>
+  <text class="title" x="20" y="34">Boot to interactive on a phone</text>
+  <text class="txt" x="20" y="62">Start: 15.3 to 16.0 s at 4x CPU. Target: 8 s.</text>
+
+  <rect class="box" x="20" y="90" width="220" height="230" rx="10"/>
+  <text class="step" x="36" y="116">1</text>
+  <text class="head" x="54" y="116">Stage 1, part 2</text>
+  <text class="txt" x="36" y="146">1 Dec. Landmark fits are</text>
+  <text class="txt" x="36" y="166">precomputed at build time.</text>
+  <text class="txt" x="36" y="186">The near city builds first.</text>
+  <text class="res" x="36" y="212">Result: 10.2 s and 12.6 s.</text>
+  <text class="txt" x="36" y="232">Before: 15.3 to 16.0 s.</text>
+  <text class="txt" x="36" y="258">Cost: far models pop in</text>
+  <text class="txt" x="36" y="278">for about 6 s after frame 1.</text>
+
+  <rect class="box" x="270" y="90" width="220" height="230" rx="10"/>
+  <text class="step" x="286" y="116">2</text>
+  <text class="head" x="304" y="116">Stage 2</text>
+  <text class="txt" x="286" y="146">2 Dec. Ground AO near first,</text>
+  <text class="txt" x="286" y="166">stone textures in a worker,</text>
+  <text class="txt" x="286" y="186">far road detail after</text>
+  <text class="txt" x="286" y="206">the first frame.</text>
+  <text class="res" x="286" y="232">Median 8.2 s (7.9 to 8.4 s).</text>
+  <text class="txt" x="286" y="252">Main: 10.1 to 10.2 s.</text>
+  <text class="txt" x="286" y="278">Target missed by about 0.2 s.</text>
+
+  <rect class="box" x="520" y="90" width="220" height="230" rx="10"/>
+  <text class="step" x="536" y="116">3</text>
+  <text class="head" x="554" y="116">Stage 3</text>
+  <text class="txt" x="536" y="146">Precomputed tunnel cuttings,</text>
+  <text class="txt" x="536" y="166">coarse far ground.</text>
+  <text class="txt" x="536" y="186">Cuttings about 0.3 s, ground</text>
+  <text class="txt" x="536" y="206">about 0.2 s.</text>
+  <text class="res" x="536" y="232">Median 8.3 s.</text>
+  <text class="txt" x="536" y="252">Main 8.85 s, busier Mac.</text>
+  <text class="txt" x="536" y="278">Cost: ground beyond 2.5 km</text>
+  <text class="txt" x="536" y="298">is a stand-in at first.</text>
+
+  <path class="line" d="M240 205 H268" marker-end="url(#arrow)"/>
+  <path class="line" d="M490 205 H518" marker-end="url(#arrow)"/>
+
+  <rect class="bar" x="20" y="346" width="720" height="44" rx="10"/>
+  <text class="head" x="36" y="374">Stage 3: read the gap to main, not the raw numbers.</text>
+
+  <circle class="dot" cx="240" cy="205" r="6"/>
+</svg>

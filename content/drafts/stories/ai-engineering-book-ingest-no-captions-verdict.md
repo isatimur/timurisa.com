@@ -15,6 +15,8 @@ The ingest fetches captions with `yt-dlp` and writes one note per talk into `01_
 
 The code calls `unavailable` "a permanent verdict". The fixes below change when the script may give it, and how the script behaves when a fetch fails.
 
+![A failed fetch leaves the talk queued unless yt-dlp says in words that it has no subtitles, the only path to a permanent unavailable verdict.](/explainers/ai-engineering-book-ingest-no-captions-verdict.svg "Only yt-dlp's own words can turn a failed fetch into a permanent no-captions verdict.")
+
 ## 10 October: a rate limit recorded as "no captions"
 
 The docstring of `TranscriptFetchBlocked` records the loss on 2026-10-10. On 2026-10-10, 16 of 18 talks became transcript-less notes "while YouTube returned HTTP 429 — captions existed for every one of them."
