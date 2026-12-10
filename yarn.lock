@@ -3516,7 +3516,7 @@
   resolved "https://registry.yarnpkg.com/@sanity/generate-help-url/-/generate-help-url-4.0.0.tgz#3bf023b66254e4169bccd6ba5166195f120791dc"
   integrity sha512-Ooa4xkLT3TLaX+mw/13fq3IeGdnAkx4rbpVASvRVixzBBvvcL6jPqj50fjlCd+EhgB5GRXBCNNAy/hWXwjZEUA==
 
-"@sanity/icons@^3.7.4", "@sanity/icons@^3.8.0":
+"@sanity/icons@^3.8.0":
   version "3.8.0"
   resolved "https://registry.npmjs.org/@sanity/icons/-/icons-3.8.0.tgz"
   integrity sha512-LXa8eoE6U2e46L/9Pk6VU1aOWNxEqEG1osTb2YWItPIAa8MyXkICRwdNRWwW3kr5gmf+Sh2ZmfKol/Q+oGKSqw==
@@ -3831,22 +3831,6 @@
     react-compiler-runtime "1.0.0"
     react-refractor "^2.2.0"
     use-effect-event "^2.0.4"
-
-"@sanity/ui@^3.0.3":
-  version "3.4.5"
-  resolved "https://registry.npmjs.org/@sanity/ui/-/ui-3.4.5.tgz"
-  integrity sha512-7pRKwlvSmr5Zpi5UN3I3KQhKeNCYfWST0xe8g/TzUzpuLO1vf1s//UZHkzqmXu4qumMAuPZRQwy99BooWTcKCg==
-  dependencies:
-    "@floating-ui/react-dom" "^2.1.9"
-    "@juggle/resize-observer" "^3.4.0"
-    "@sanity/color" "^3.0.8"
-    "@sanity/icons" "^5.2.1"
-    csstype "^3.2.3"
-    motion "^12.42.2"
-    react-compiler-runtime "1.0.0"
-    react-is "^19.2.8"
-    react-refractor "^4.0.0"
-    use-effect-event "^2.0.3"
 
 "@sanity/ui@^4.4.11", "@sanity/ui@^4.4.14":
   version "4.4.14"
@@ -7769,7 +7753,7 @@ motion-utils@^12.39.0:
   resolved "https://registry.npmjs.org/motion-utils/-/motion-utils-12.39.0.tgz"
   integrity sha512-8nadJAJjTtqRkmRF36FoJTrywK9nnFmnPwnSMyxaOCU7GDjN9RTMJIxx9De8ErM+vpPhMccr/6fo5WciyQLnMQ==
 
-motion@^12.42.2, motion@^12.43.0:
+motion@^12.43.0:
   version "12.43.0"
   resolved "https://registry.npmjs.org/motion/-/motion-12.43.0.tgz"
   integrity sha512-BQgQbSa9Hn3/mtbib0MK53y6JSANa+YKUKlaYnWzAVDH424RYQ5LVpV3pNiWH00BA2z4ojsSdMzqT7g2FQwjuQ==
@@ -8482,19 +8466,12 @@ react-i18next@^17.1.13:
     html-parse-stringify "^4.0.1"
     use-sync-external-store "^1.6.0"
 
-react-infinite-scroll-component@6.1.0:
-  version "6.1.0"
-  resolved "https://registry.npmjs.org/react-infinite-scroll-component/-/react-infinite-scroll-component-6.1.0.tgz"
-  integrity sha512-SQu5nCqy8DxQWpnUVLx7V7b7LcA37aM7tvoWjTLZp1dk6EJibM5/4EJKzOnl07/BsM1Y40sKLuqjCwwH/xV0TQ==
-  dependencies:
-    throttle-debounce "^2.1.0"
-
 react-is@^16.13.1:
   version "16.13.1"
   resolved "https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz"
   integrity sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==
 
-react-is@^19.2.8, react-is@^19.3.1:
+react-is@^19.3.1:
   version "19.3.1"
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-19.3.1.tgz#81f7f7e431fc9b5bd9781b0a9f19997f08dee51b"
   integrity sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==
@@ -8504,10 +8481,10 @@ react-parallax-tilt@^1.7.365:
   resolved "https://registry.yarnpkg.com/react-parallax-tilt/-/react-parallax-tilt-1.7.365.tgz#1f701cffb5089b20bfb6ecf0fcb85828ac66bb82"
   integrity sha512-dAcHm42vM5lpULKTbjKH0CTj6XbcVap0c9An+jQ10C+QLAarWiGuc3SusH/vHj5pz8uqqFj8vx59XQjjBsbHlg==
 
-react-photo-album@2.4.1:
-  version "2.4.1"
-  resolved "https://registry.npmjs.org/react-photo-album/-/react-photo-album-2.4.1.tgz"
-  integrity sha512-dzqP5QbYAugA0uZTl3qsVldckzDXYDkDOvA8CpACl51hSEfhJmCfwhbnI4WBHnETQHv48nnNQ1jhrulst8njLA==
+react-photo-album@^3.6.0:
+  version "3.6.2"
+  resolved "https://registry.yarnpkg.com/react-photo-album/-/react-photo-album-3.6.2.tgz#a695b3392ed0c905ac90ae20e39248022158cadb"
+  integrity sha512-ZEOzeCH5d2DuSrhRbDcueZop9k7FVaEwxcxX7k6B1oN1kMK2g9aRppBJoJKMISMbebwzqlE25RaM3vX0qcJOQA==
 
 react-refractor@^2.2.0:
   version "2.2.0"
@@ -8865,17 +8842,14 @@ safe-regex-test@^1.0.3:
   resolved "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz"
   integrity sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==
 
-sanity-plugin-asset-source-unsplash@^3.0.1:
-  version "3.1.0"
-  resolved "https://registry.npmjs.org/sanity-plugin-asset-source-unsplash/-/sanity-plugin-asset-source-unsplash-3.1.0.tgz"
-  integrity sha512-TBjXMBw5YQwdVDFR/7PRQs+ae0q9kZAUMpZTxBWFfL+x6dsK6mgNzF7o88MUeRKFtYQ4dE94Yj/XIYsQOMcchg==
+sanity-plugin-asset-source-unsplash@^8.0.0:
+  version "8.0.0"
+  resolved "https://registry.yarnpkg.com/sanity-plugin-asset-source-unsplash/-/sanity-plugin-asset-source-unsplash-8.0.0.tgz#f3290e5038856fac1e9a9a58b2e4757cd8a417a1"
+  integrity sha512-ivROxIvlN6JyQbHcY6Q2iOQPZn7XHJl1ivGBQKBxRZjYytAPn9DR/ViQodxzgsBnwllhPwZsxBw8hT9H8hGXhg==
   dependencies:
-    "@sanity/icons" "^3.7.4"
-    "@sanity/incompatible-plugin" "^1.0.5"
-    "@sanity/ui" "^3.0.3"
-    react-infinite-scroll-component "6.1.0"
-    react-photo-album "2.4.1"
-    rxjs "^7.8.2"
+    "@sanity/icons" "^5.4.0"
+    "@sanity/ui" "^4.4.14"
+    react-photo-album "^3.6.0"
 
 sanity-plugin-markdown@^5.0.0:
   version "5.1.3"
@@ -9507,11 +9481,6 @@ three@^0.187.0:
   resolved "https://registry.npmjs.org/three/-/three-0.187.0.tgz"
   integrity sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==
 
-throttle-debounce@^2.1.0:
-  version "2.3.0"
-  resolved "https://registry.npmjs.org/throttle-debounce/-/throttle-debounce-2.3.0.tgz"
-  integrity sha512-H7oLPV0P7+jgvrk+6mwwwBDmxTaxnu9HMXmloNLXwnNO0ZxZ31Orah2n8lU1eMPvsaowP2CX+USCgyovXfdOFQ==
-
 through2@^2.0.3:
   version "2.0.5"
   resolved "https://registry.npmjs.org/through2/-/through2-2.0.5.tgz"
@@ -9852,7 +9821,7 @@ use-device-pixel-ratio@^1.1.2:
   resolved "https://registry.yarnpkg.com/use-device-pixel-ratio/-/use-device-pixel-ratio-1.1.2.tgz#e936b99d4037ff1028ac1ac2b5b2ef02ac55f91d"
   integrity sha512-nFxV0HwLdRUt20kvIgqHYZe6PK/v4mU1X8/eLsT1ti5ck0l2ob0HDRziaJPx+YWzBo6dMm4cTac3mcyk68Gh+A==
 
-use-effect-event@^2.0.3, use-effect-event@^2.0.4:
+use-effect-event@^2.0.4:
   version "2.0.4"
   resolved "https://registry.npmjs.org/use-effect-event/-/use-effect-event-2.0.4.tgz"
   integrity sha512-il5ezAwTIxg1dr+eXP+1SS1EpXe6IFy1oADvGxmiCNGCDX1X+ygERRDOFoCyzc+r6ktqag3VITmrw1ZPfoig1g==
