@@ -45859,5 +45859,1198 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "archive-braga-3d-placement-rules-for-festival-props",
+    "title": "Braga 3D festival props: rules 16 to 20, and the props that moved when a rule failed",
+    "slug": {
+      "current": "braga-3d-placement-rules-for-festival-props"
+    },
+    "authorName": "Timur Isachenko",
+    "publishedAt": "2026-12-09T09:30:00.000Z",
+    "_updatedAt": "2026-12-09T09:30:00.000Z",
+    "excerpt": "From 30 November to 3 December 2026, the Christmas dressing of the braga-3d map gained level bases and five rules: carriageway, tree trunk, building, two-anchor props, and green ground. Here is what each rule tests, which props moved because a rule failed, the two waivers, and what the rules do not test.",
+    "categories": [
+      "Product engineering",
+      "Three.js"
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "n0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n0l0",
+            "href": "https://github.com/isatimur/braga-3d"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n0s0",
+            "text": "How do you stop a hand-placed prop from standing on a road, in a tree, or inside a building in a 3D city? This post is for developers who place authored objects on top of map data. It follows ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s1",
+            "text": "braga-3d",
+            "marks": [
+              "n0l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s2",
+            "text": ", a Three.js map of Braga, from 30 November to 3 December 2026. The answer in this repo is a list of numbered rules in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s3",
+            "text": "src/dressing-check.js",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s4",
+            "text": ". You get each rule, the props that moved because a rule failed, the two waivers, and what the rules do not test.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n1s0",
+            "text": "The dressing: procedural props at offsets from a site",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n2",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n2l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/b7c1fd7"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n2s0",
+            "text": "Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s1",
+            "text": "b7c1fd7",
+            "marks": [
+              "n2l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s2",
+            "text": " on 30 November put the Natal dressing behind ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s3",
+            "text": "?play3=dress",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s4",
+            "text": ". The spec says the set ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s5",
+            "text": "natal",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s6",
+            "text": " in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n2s7",
+            "text": "data/dressing.json",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n2s8",
+            "text": " \"draws Braga é Natal in walk mode\", and that the props are procedural.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n3s0",
+            "text": "A row in the data places a prop with ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s1",
+            "text": "dx",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s2",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s3",
+            "text": "dz",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s4",
+            "text": " from its site. A solid prop is one with ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s5",
+            "text": "solid_r",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s6",
+            "text": " (a circle) or ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s7",
+            "text": "solid_wd",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s8",
+            "text": " (a rectangle).",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n4",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n4s0",
+            "text": "1 December: a level base under each big prop",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n5l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/758675d"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n5s0",
+            "text": "The subject of commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n5s1",
+            "text": "758675d",
+            "marks": [
+              "n5l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n5s2",
+            "text": " is \"Dressing: stand big props on a level base over their whole footprint\". The code reads the ground height at the centre of the footprint and at points round its outline.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n6",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n6l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/40b6197"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n6s0",
+            "text": "A comment in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n6s1",
+            "text": "src/dressing-core.js",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s2",
+            "text": " gives the rule: \"The base stands at the highest point, so no ground pokes through it, and its skirt reaches the lowest point, so nothing hangs in the air.\" Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n6s3",
+            "text": "40b6197",
+            "marks": [
+              "n6l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s4",
+            "text": " added the level-base contract to ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n6s5",
+            "text": "check-hud",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s6",
+            "text": " dress-natal and moved the wheel to flatter ground.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n7",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n7s0",
+            "text": "Rules 16 to 18: carriageway, tree trunk, building",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n8l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/66f6860"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n8s0",
+            "text": "Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n8s1",
+            "text": "66f6860",
+            "marks": [
+              "n8l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n8s2",
+            "text": ", also on 1 December, added three rules for a solid prop:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n9",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n9s0",
+            "text": "16: no part of the footprint lies on a carriageway.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n10",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n10s0",
+            "text": "17: no street tree trunk within the footprint plus ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s1",
+            "text": "TREE_GAP_M",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s2",
+            "text": " (0.5 m).",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n11",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n11s0",
+            "text": "18: the footprint overlaps no building or landmark outline.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n12s0",
+            "text": "scripts/dressing-world.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n12s1",
+            "text": " loads the world the rules test against: the road mask, the trunks that the landmark models and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n12s2",
+            "text": "data/streetscape.json",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n12s3",
+            "text": " hold, and the outlines of buildings, monuments and walls.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n13s0",
+            "text": "The progress log records the result: \"Props that broke a rule moved.\" The rink moved from the Campo da Vinha carriageway to the Praça do Município. The carousel and the wheel stepped \"off the avenue road and a lime trunk\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n14s0",
+            "text": "The old rink spot stays in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n14s1",
+            "text": "scripts/dressing.test.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n14s2",
+            "text": " as a fixture. The test puts the rink back there and asserts violations of rules 16, 17 and 20.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n15",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n15s0",
+            "text": "2 December: rule 19 and a pavilion in the way",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n16l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/cd24f11"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n16s0",
+            "text": "Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s1",
+            "text": "cd24f11",
+            "marks": [
+              "n16l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s2",
+            "text": " added two-anchor props, such as the market gate. The spec for rule 19 allows the second anchor (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s3",
+            "text": "dx2",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s4",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s5",
+            "text": "dz2",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s6",
+            "text": ") on the kinds ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s7",
+            "text": "festao",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s8",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s9",
+            "text": "portico-mercado",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s10",
+            "text": " only, at 4 to 20 m from the first. The ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s11",
+            "text": "TWO_ANCHOR",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s12",
+            "text": " list in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s13",
+            "text": "src/dressing-kit-kinds.js",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s14",
+            "text": " now also holds ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s15",
+            "text": "tunel-luz",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s16",
+            "text": ", and the rule 19 check reads that list.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n17s0",
+            "text": "The spec records a rule 18 failure for the new rows. It names a pavilion (OSM building ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n17s1",
+            "text": "osm#7304",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n17s2",
+            "text": ") on the promenade: \"Chalets and poles between 16 and 36 m east of the gate failed rule 18 on it, so the stalls and strings start after it\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n18",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n18s0",
+            "text": "Rule 20: large props stand on paving",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n19l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/0fad1eb"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n19s0",
+            "text": "The spec says rule 20 was \"added after the v2a screenshots\", and gives the cause: \"The reviewer saw the carousel on a garden bed among trees.\" Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n19s1",
+            "text": "0fad1eb",
+            "marks": [
+              "n19l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n19s2",
+            "text": " added the rule.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n20s0",
+            "text": "Seven large kinds, among them the carousel, the wheel and the rink, keep at most 10 % of the footprint on an OSM grass, garden, park or flowerbed area. The code samples the footprint on a 0.5 m lattice. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n20s1",
+            "text": "placementViolations",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s2",
+            "text": " builds the id and the reason, and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n20s3",
+            "text": "dressingErrors",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s4",
+            "text": " prints them in this form:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n21",
+        "language": "text",
+        "code": "[20] <site> prop <n> (<kind>): <p> % of the footprint on an OSM grass, garden or park area (limit 10 %)"
+      },
+      {
+        "_type": "block",
+        "_key": "n22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n22s0",
+            "text": "The spec counts the hits: \"Before the fix five rows hit the rule: the carousel, both gate anchors, the house and the wheel.\" The carousel moved from (14, 39) to (17, 61). The gate moved from ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s1",
+            "text": "dz",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s2",
+            "text": " 49 to ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s3",
+            "text": "dz",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s4",
+            "text": " 61.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n23",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n23l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/478282e"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n23s0",
+            "text": "A ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s1",
+            "text": "claim: true",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s2",
+            "text": " row \"names a real thing at a real place\", so it may stay on green ground with a non-empty ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s3",
+            "text": "green_ok",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s4",
+            "text": " reason. The spec says the wheel and the old house spot carry one. Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s5",
+            "text": "478282e",
+            "marks": [
+              "n23l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s6",
+            "text": " extended the waiver to ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s7",
+            "text": "claim: false",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s8",
+            "text": " rows of three kinds: the nativity scene, the Pai Natal house and the reindeer.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n24s0",
+            "text": "3 December: a waiver for the tree on the fountain",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n25s0",
+            "text": "The spec lists an ask of the owner from 2 December: \"The tree stands where the fountain is; the stage covers it\". Rule 18 tests landmark outlines, and the Praça outline has a water part.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n26",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n26l0",
+            "href": "https://github.com/isatimur/braga-3d/commit/9efabc5"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n26s0",
+            "text": "Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n26s1",
+            "text": "9efabc5",
+            "marks": [
+              "n26l0",
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n26s2",
+            "text": " waives the basin. The spec names the field: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n26s3",
+            "text": "over_fountain",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n26s4",
+            "text": ", a reason string that skips the water part of the outline, for the tree and its stage only.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n27l0",
+            "href": "/blog/braga-3d-phone-gpu-memory-stages-0-and-1"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n27s0",
+            "text": "The phone memory work from 1 December has ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n27s1",
+            "text": "its own post",
+            "marks": [
+              "n27l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n27s2",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n28",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n28s0",
+            "text": "What the rules do not test, and what is not measured",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n29",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n29s0",
+            "text": "Scattered trees of parks and woods. The header of ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n29s1",
+            "text": "scripts/dressing-world.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n29s2",
+            "text": " says they \"are in no file and are not tested here\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n30",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n30s0",
+            "text": "A run without the world. An assertion with the message \"no world, no placement rules\" in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n30s1",
+            "text": "scripts/dressing.test.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n30s2",
+            "text": " shows that ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n30s3",
+            "text": "dressingErrors",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n30s4",
+            "text": " reports no rule 16 to 18 error when no world is passed.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n31",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n31s0",
+            "text": "Test results. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n31s1",
+            "text": "scripts/dressing.test.mjs",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n31s2",
+            "text": " asserts 0 violations for the real data. The writer of this post ran no command, so this post reports no pass count.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n32",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n32s0",
+            "text": "The real places. The spec makes new and moved rows ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n32s1",
+            "text": "claim: false",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n32s2",
+            "text": ", and adds: \"The owner may overrule at ship-look.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n33",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n33s0",
+            "text": "How this post was made: an AI agent drafted it from the project files listed in the repo, a second agent reviewed it, and Timur merged it.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
