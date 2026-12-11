@@ -29,6 +29,13 @@
   font-weight: 460;
   text-wrap: balance;
 }
+.site-shell h2,
+.site-shell h3 {
+  text-wrap: balance;
+}
+.site-shell p {
+  text-wrap: pretty;
+}
 .page-intro h1 span {
   color: var(--accent);
 }
@@ -89,11 +96,16 @@
   background: transparent;
   transition:
     color 0.2s,
-    background 0.2s;
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.15s ease-out;
 }
 .filter-list button:hover {
   border-color: var(--muted);
   color: var(--paper);
+}
+.filter-list button:active {
+  transform: scale(0.96);
 }
 .filter-list button[aria-pressed="true"] {
   background: var(--paper);
