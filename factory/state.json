@@ -16,8 +16,9 @@
     "braga-3d-phone-gpu-memory-stages-0-and-1",
     "braga-3d-boot-to-interactive-on-a-phone-profile",
     "braga-3d-offline-after-the-first-visit",
-    "braga-3d-placement-rules-for-festival-props"
+    "braga-3d-placement-rules-for-festival-props",
+    "ai-usage-meter-keychain-prompts-and-notarization"
   ],
-  "lastRun": "2026-12-09T09:41:11.297683",
+  "lastRun": "2026-12-16T09:34:38.400745",
   "lastSourceScan": "2026-12-06T09:30:00Z"
 }
