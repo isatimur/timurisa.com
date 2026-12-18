@@ -62,7 +62,7 @@ Writing rules for posts and digests live in `factory/WRITING-STANDARD.md`, with 
 
 ## Skill improve
 
-A weekly lane that changes the owner's skills, not the site. `scripts/factory/skill-improve.sh` runs Sundays 11:00 via `com.timurisa.skill-improve.plist`, one hour after the weekly habits review.
+A weekly lane that changes the owner's skills, not the site. `scripts/factory/skill-improve.sh` runs Sundays 11:00 via `com.timurisa.skill-improve.plist`, one hour after the weekly habits review. It runs from its own worktree, `~/.factory/timurisa-main`, set to `origin/main` before each run, so only merged code changes skills.
 
 1. The skill-doctor collector samples 10 Claude Code sessions from the last 7 days. Transcripts stay in `~/.factory-work/skill-improve`.
 2. A Sonnet agent with no shell and no web scores each session on the skill-doctor rubrics. It writes drafts only to `proposals/` and `report.json` in the work folder. Prompt: `factory/prompts/skill-improve.md`, read from `origin/main`.
