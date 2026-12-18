@@ -59,3 +59,19 @@ A weekly lane, separate from posts. `scripts/factory/news-run.sh` runs Fridays 1
 5. A PR opens for one-tap merge. The site shows it at `/news`, with an Atom feed at `/news/feed.xml`.
 
 Writing rules for posts and digests live in `factory/WRITING-STANDARD.md`, with sources.
+
+## Skill improve
+
+A weekly lane that changes the owner's skills, not the site. `scripts/factory/skill-improve.sh` runs Sundays 11:00 via `com.timurisa.skill-improve.plist`, one hour after the weekly habits review.
+
+1. The skill-doctor collector samples 10 Claude Code sessions from the last 7 days. Transcripts stay in `~/.factory-work/skill-improve`.
+2. A Sonnet agent with no shell and no web scores each session on the skill-doctor rubrics. It writes drafts only to `proposals/` and `report.json` in the work folder. Prompt: `factory/prompts/skill-improve.md`, read from `origin/main`.
+3. `apply_skill_edits.py` applies at most 3 drafts. It skips a draft when:
+   - the skill is new, or installed as a symlink or a git clone (an update would undo the edit);
+   - the draft has no evidence, breaks the frontmatter, or renames the skill;
+   - the draft changes more than 80 lines, or ends outside 60–150% of the old size;
+   - an added line holds a link, a shell command, a secrets path, a permission bypass, or "ignore previous instructions". Transcripts can carry injected text, so these need a human.
+4. The original files go to `~/.factory/skill-improve/<date>/`. Undo: `cp -R ~/.factory/skill-improve/<date>/. ~/.claude/skills/`.
+5. The owner gets a Telegram message with the grade, each edit in one line, the undo command and the report path. The HTML report stays in `~/.factory/reports`.
+
+Test the gate with `python3 -m unittest scripts/factory/test_apply_skill_edits.py`. Dry run: `scripts/factory/skill-improve.sh --dry` (drafts and grades, applies nothing, sends nothing).
