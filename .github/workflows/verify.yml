@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Skill edit gate
+        run: |
+          python3 -m unittest scripts/factory/test_apply_skill_edits.py
+          bash -n scripts/factory/skill-improve.sh
       - run: npm ci
       - name: Factory gate
         env:
