@@ -22,16 +22,7 @@ BASE_REF="${FACTORY_BASE:-origin/main}"
 TODAY=$(date +%Y-%m-%d)
 WEEK=$(date +%G-W%V)
 
-notify() {
-  local text="$1"
-  [ "$DRY" = 1 ] && { echo "[dry] would notify: $text"; return 0; }
-  [ -f "$TG_DIR/.env" ] || { echo "no telegram config; message: $text"; return 0; }
-  local token chat
-  token=$(grep '^TELEGRAM_BOT_TOKEN=' "$TG_DIR/.env" | cut -d= -f2-)
-  chat=$(python3 -c "import json;print(json.load(open('$TG_DIR/access.json'))['allowFrom'][0])")
-  printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" |
-    curl -s -K - --data-urlencode "chat_id=$chat" --data-urlencode "text=$text" -o /dev/null || echo "telegram send failed"
-}
+. "$(cd "$(dirname "$0")" && pwd)/notify.sh"
 escalate() { echo "ESCALATE: $1"; notify "timurisa news digest needs you: $1 (log: $LOG)"; exit 1; }
 
 if [ "$DRY" = 0 ] && [ -f "$HOME/.factory/last-news" ] && [ "$(cat "$HOME/.factory/last-news")" = "$WEEK" ]; then
