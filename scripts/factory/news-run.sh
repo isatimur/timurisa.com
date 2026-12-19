@@ -23,6 +23,7 @@ TODAY=$(date +%Y-%m-%d)
 WEEK=$(date +%G-W%V)
 
 . "$(cd "$(dirname "$0")" && pwd)/notify.sh"
+. "$(cd "$(dirname "$0")" && pwd)/deps.sh"
 escalate() { echo "ESCALATE: $1"; notify "timurisa news digest needs you: $1 (log: $LOG)"; exit 1; }
 
 if [ "$DRY" = 0 ] && [ -f "$HOME/.factory/last-news" ] && [ "$(cat "$HOME/.factory/last-news")" = "$WEEK" ]; then
@@ -36,7 +37,7 @@ cd "$WORK"
 git reset -q --hard; git clean -fdq -e node_modules -e .env.local
 BRANCH="factory/news-$TODAY"
 git checkout -q -B "$BRANCH" "$BASE_REF"
-if [ ! -d node_modules ]; then cp -Rc "$HOME_REPO/node_modules" node_modules; fi
+sync_deps
 rm -f .env.local
 
 [ ! -f "content/news/$TODAY.json" ] || escalate "content/news/$TODAY.json already exists"
