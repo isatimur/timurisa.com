@@ -23,17 +23,7 @@ REWRITE_ROUNDS=4
 TG_DIR="$HOME/.claude/channels/telegram"
 BASE_REF="${FACTORY_BASE:-origin/main}"
 
-notify() {
-  # Telegram message to the paired chat. The token never reaches logs or argv.
-  local text="$1"
-  [ "$DRY" = 1 ] && { echo "[dry] would notify: $text"; return 0; }
-  [ -f "$TG_DIR/.env" ] || { echo "no telegram config; message: $text"; return 0; }
-  local token chat
-  token=$(grep '^TELEGRAM_BOT_TOKEN=' "$TG_DIR/.env" | cut -d= -f2-)
-  chat=$(python3 -c "import json;print(json.load(open('$TG_DIR/access.json'))['allowFrom'][0])")
-  printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" |
-    curl -s -K - --data-urlencode "chat_id=$chat" --data-urlencode "text=$text" -o /dev/null || echo "telegram send failed"
-}
+. "$(cd "$(dirname "$0")" && pwd)/notify.sh"
 escalate() { echo "ESCALATE: $1"; notify "timurisa factory needs you: $1 (log: $LOG)"; exit 1; }
 
 # One run per day (a dry run does not count).
