@@ -47052,5 +47052,994 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "archive-ai-usage-meter-keychain-prompts-and-notarization",
+    "title": "Keychain prompts and a blocked notarization in ai-usage-meter releases 0.1.1 to 0.1.7",
+    "slug": {
+      "current": "ai-usage-meter-keychain-prompts-and-notarization"
+    },
+    "authorName": "Timur Isachenko",
+    "publishedAt": "2026-12-13T09:30:00.000Z",
+    "_updatedAt": "2026-12-13T09:30:00.000Z",
+    "excerpt": "Between 2026-11-23 and 2026-11-26, ai-usage-meter went from release 0.1.1 to 0.1.7. The changelog records several fixes in that window. This post follows three of them: a login hidden in a second Keychain item, a debug entitlement that made Apple refuse notarization, and repeated Keychain prompts after the Claude login expired. Here is what each fix changed and what the tests cover.",
+    "categories": [
+      "Developer workflow",
+      "AI engineering"
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "n0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n0l0",
+            "href": "https://github.com/isatimur/ai-usage-meter"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n0s0",
+            "text": "Why did a macOS menu-bar app ask for Keychain access again and again, and why did Apple refuse to notarize one of its builds? This post is for developers who ship a signed macOS app that reads a Keychain item another tool owns. It follows ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s1",
+            "text": "ai-usage-meter",
+            "marks": [
+              "n0l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s2",
+            "text": " from release 0.1.1 to 0.1.7. You get three faults that the changelog records, the code and build checks that fixed them, and the parts that no test covers.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n1",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n1l0",
+            "href": "/blog/ai-usage-meter-read-first-then-switch-off-telemetry"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n1s0",
+            "text": "To show Claude plan limits, the app reads the \"Claude Code-credentials\" Keychain item. An earlier post covers its ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n1s1",
+            "text": "privacy switches",
+            "marks": [
+              "n1l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n1s2",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n2",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n2s0",
+            "text": "The release timeline from the commits",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n3s0",
+            "text": "The public repo has 26 commits, from 2026-11-22 to 2026-12-02. 25 of them are from November.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n4s0",
+            "text": "The release tags are ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s1",
+            "text": "v0.1.0",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s2",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s3",
+            "text": "v0.1.1",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s4",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s5",
+            "text": "v0.1.2",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s6",
+            "text": ", and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s7",
+            "text": "v0.1.4",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s8",
+            "text": " to ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s9",
+            "text": "v0.1.7",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s10",
+            "text": ". There is no ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s11",
+            "text": "v0.1.3",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s12",
+            "text": " tag. The changelog says 0.1.3 was \"Not released. Apple rejected the build because of the debug entitlement.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n5s0",
+            "text": "The commits for this story, oldest first:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n6",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n6l0",
+            "href": "https://github.com/isatimur/ai-usage-meter/commit/b435e9f"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n6s0",
+            "text": "b435e9f",
+            "marks": [
+              "n6l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n6s1",
+            "text": ", 2026-11-23: find the Claude login when the Keychain holds two items; add Swift tests.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n7",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n7l0",
+            "href": "https://github.com/isatimur/ai-usage-meter/commit/17dfa4e"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n7s0",
+            "text": "17dfa4e",
+            "marks": [
+              "n7l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s1",
+            "text": ", 2026-11-23: release 0.1.3.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n8",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n8l0",
+            "href": "https://github.com/isatimur/ai-usage-meter/commit/8dce911"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n8s0",
+            "text": "8dce911",
+            "marks": [
+              "n8l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n8s1",
+            "text": ", 2026-11-24: drop the debug entitlement so Apple can notarize; release 0.1.4.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n9",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n9l0",
+            "href": "https://github.com/isatimur/ai-usage-meter/commit/18019d3"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n9s0",
+            "text": "18019d3",
+            "marks": [
+              "n9l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n9s1",
+            "text": ", 2026-11-26: stop repeated Keychain prompts when the Claude login has expired; release 0.1.7.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n10s0",
+            "text": "Fault 1: two Keychain items, and macOS returned the one with no login",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n11s0",
+            "text": "The 0.1.1 entry says Claude plan limits disappeared \"when Claude Code left two items in the Keychain and macOS returned the one with no login.\" The fix: \"The app now tries every item, newest first.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n12s0",
+            "text": "In ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n12s1",
+            "text": "app/Sources/Credentials.swift",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n12s2",
+            "text": ", the app first lists the attributes of every item under the service name. A code comment says: \"Listing attributes never asks for a password.\" It sorts the items by modification date, newest first. Then it reads each item until one holds ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n12s3",
+            "text": "claudeAiOauth.accessToken",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n12s4",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n13s0",
+            "text": "The same commit added Swift unit tests for this choice.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n14",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n14s0",
+            "text": "Fault 2: a debug entitlement that blocked notarization",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n15",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n15s0",
+            "text": "The 0.1.4 entry says earlier builds \"were signed with a debug entitlement (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n15s1",
+            "text": "get-task-allow",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n15s2",
+            "text": "). Apple refuses to notarize that.\" The 0.1.0 entry had listed a \"signed and notarized DMG through the release workflow\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n16s0",
+            "text": "The fix sits in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s1",
+            "text": "scripts/build-app.sh",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s2",
+            "text": ". Both signing paths pass ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s3",
+            "text": "CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s4",
+            "text": " to ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s5",
+            "text": "xcodebuild",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s6",
+            "text": ". After the build, the script calls ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n16s7",
+            "text": "scripts/check-entitlements.sh",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n16s8",
+            "text": ", which runs this check:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n17",
+        "language": "sh",
+        "code": "ENT=\"$(codesign -d --entitlements - \"$APP\" 2>&1)\"\nif echo \"$ENT\" | grep -q \"com.apple.security.get-task-allow\"; then\n  echo \"error: $APP is signed with com.apple.security.get-task-allow (a debug entitlement).\" >&2\n  exit 1\nfi"
+      },
+      {
+        "_type": "block",
+        "_key": "n18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n18l0",
+            "href": "https://github.com/isatimur/ai-usage-meter/commit/ee39506"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n18s0",
+            "text": "From 0.1.4, the changelog says, \"the release build is now notarized by Apple and the ticket is stapled.\" With a signing identity and a notary profile set, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n18s1",
+            "text": "scripts/package.sh",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n18s2",
+            "text": " runs ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n18s3",
+            "text": "xcrun notarytool submit --wait",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n18s4",
+            "text": ", then ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n18s5",
+            "text": "xcrun stapler staple",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n18s6",
+            "text": ". One day earlier, commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n18s7",
+            "text": "ee39506",
+            "marks": [
+              "n18l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n18s8",
+            "text": " changed the release workflow. Without notary credentials, it now ships a DMG that is signed but not notarized, and the release note says so.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n19s0",
+            "text": "The build script also explains a related prompt. \"An ad-hoc signature changes on every build, so macOS forgets 'Always Allow' for the Keychain each time.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n20",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n20s0",
+            "text": "Fault 3: repeated prompts after the Claude login expired",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n21",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n21s0",
+            "text": "The 0.1.7 entry says: \"When the Claude login had expired, the app read the Keychain on every 5-minute poll and found the same expired token each time.\" A code comment gives the reason: \"Claude Code refreshes the item only while it runs.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n22s0",
+            "text": "The fix is a small ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s1",
+            "text": "TokenCache",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s2",
+            "text": " in memory. When the API reports an expired login, the app keeps the old token and shows \"login expired\". It reads the Keychain again only after ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s3",
+            "text": "holdOff",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s4",
+            "text": ", which is ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s5",
+            "text": "30 * 60",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s6",
+            "text": " seconds. If that read returns the same expired token, a new wait starts.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n23s0",
+            "text": "0.1.7 also stores the account name of the item that held the login. The next read tries that item first. The code comment says this means \"one macOS prompt, not one per item.\"",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n24",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n24s0",
+            "text": "The current code also waits 60 minutes after the user denies the prompt, before it asks again. A code comment says the wait ends when the user asks again: \"switch toggled, Refresh pressed\".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n25s0",
+            "text": "0.1.7 added a trace of each Keychain read to the macOS log, with no token and no account name. Read it with:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "n26",
+        "language": "sh",
+        "code": "/usr/bin/log show --last 1h --predicate 'subsystem == \"app.aiusagemeter.AIUsageMeter\"'"
+      },
+      {
+        "_type": "block",
+        "_key": "n27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n27l0",
+            "href": "https://github.com/isatimur/ai-usage-meter/commit/6cbd5f3"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n27s0",
+            "text": "The full path matters. Commit ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n27s1",
+            "text": "6cbd5f3",
+            "marks": [
+              "n27l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n27s2",
+            "text": " changed the docs because zsh shadows ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n27s3",
+            "text": "log",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n27s4",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n28",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n28s0",
+            "text": "What the tests cover",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n29s0",
+            "text": "app/Tests/CredentialsTests.swift",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n29s1",
+            "text": " tests the item choice and the token cache with fake reads. One test stores a token, marks it expired, and checks that the cache still serves it at 5 minutes and returns nothing at 31 minutes. Another checks that the same expired token starts a new wait.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n30",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n30s0",
+            "text": "Two build checks sit next to these tests. Since 0.1.2, CI also runs the Swift tests as x86_64. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n30s1",
+            "text": "build-app.sh",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n30s2",
+            "text": " runs ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n30s3",
+            "text": "check-entitlements.sh",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n30s4",
+            "text": " on the built app after each build.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n31",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n31s0",
+            "text": "What is not measured",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n32",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n32s0",
+            "text": "The repo gives no count of Keychain prompts before or after 0.1.7.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n33",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n33s0",
+            "text": "The test file contains no test that calls the real Keychain or shows the macOS prompt.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n34",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n34s0",
+            "text": "The repo holds no Apple rejection log for 0.1.3. The only record is the changelog line.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n35",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n35s0",
+            "text": "Nobody ran the tests or the build for this post. The facts come from the repo files and the commit list.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n36s0",
+            "text": "How this post was made: an AI agent drafted it from the listed sources (the project files and the git history), a second agent reviewed it, and Timur merged it.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
