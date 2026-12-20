@@ -24,6 +24,7 @@ TG_DIR="$HOME/.claude/channels/telegram"
 BASE_REF="${FACTORY_BASE:-origin/main}"
 
 . "$(cd "$(dirname "$0")" && pwd)/notify.sh"
+. "$(cd "$(dirname "$0")" && pwd)/deps.sh"
 escalate() { echo "ESCALATE: $1"; notify "timurisa factory needs you: $1 (log: $LOG)"; exit 1; }
 
 # One run per day (a dry run does not count).
@@ -35,13 +36,19 @@ fi
 # Own worktree, so the owner's checkout is never touched.
 cd "$HOME_REPO"
 git fetch -q origin main
+WAITING=$(gh pr list --state open --label factory --json url --jq '[.[].url] | join(" ")' || true)
+if [ "$DRY" = 0 ] && [ -n "$WAITING" ]; then
+  echo "$TODAY" > "$HOME/.factory/last-run"
+  echo "post PRs wait for review: $WAITING"
+  notify "timurisa factory paused: review or close $WAITING first. One post at a time."
+  exit 0
+fi
 if [ ! -d "$WORK" ]; then git worktree add -q --detach "$WORK" origin/main; fi
 cd "$WORK"
 git reset -q --hard; git clean -fdq -e node_modules -e .env.local
 BRANCH="factory/$(date +%Y-%m-%d-%H%M)"
 git checkout -q -B "$BRANCH" "$BASE_REF"
-# A private clone of node_modules (APFS copy-on-write), so nothing links back to the owner's checkout.
-if [ ! -d node_modules ]; then cp -Rc "$HOME_REPO/node_modules" node_modules; fi
+sync_deps
 rm -f .env.local   # secrets stay out of the agents' directory; copied in only for the build
 
 # Git facts for each source repo, computed here so no agent needs a shell. Ignored by git.
