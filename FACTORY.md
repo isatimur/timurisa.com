@@ -47,6 +47,7 @@ Only these. Read `factory/sources.txt` for the list. Anything else is off limits
 ## Files
 
 - `scripts/factory/verify.mjs` is the gate. `scripts/factory/run.sh` is the runner. `factory/launchd/` holds the schedule.
+- Each launchd job runs its script from its own worktree under `~/.factory/scripts-<job>`, set to `origin/main` before each run. The owner's checkout can be on any branch; the jobs still run merged code. `HOME_REPO` stays `~/Dev/timurisa.com`, for `.env.local` and the git repository.
 - `.github/workflows/verify.yml` runs the gate on every PR. `.github/workflows/dependabot-automerge.yml` handles maintenance.
 - `factory/state.json` holds run state. `factory/backlog.md` holds topics.
 
