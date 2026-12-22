@@ -47052,5 +47052,1403 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "archive-ai-phone-agent-twilio-gpt-live-bridge-and-campaign-queue",
+    "title": "How I let an AI agent place real phone calls: Twilio, GPT-Live and a retry queue",
+    "slug": {
+      "current": "ai-phone-agent-twilio-gpt-live-bridge-and-campaign-queue"
+    },
+    "authorName": "Timur Isachenko",
+    "publishedAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z",
+    "excerpt": "The call path from laptop to phone, the goodbye-word hang-up, a scenario file, a campaign queue with retries and a probably-blocked rule, consent rules, what is tested, and three steps to turn it on.",
+    "categories": [
+      "AI agents",
+      "Voice",
+      "Python"
+    ],
+    "body": [
+      {
+        "_type": "block",
+        "_key": "n0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "n0l0",
+            "href": "/explainers/ai-phone-agent/"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n0s0",
+            "text": "How do you let an AI agent place a real phone call, and keep it from calling the wrong people? This post is for developers who want to build the same thing. It shows the call path, one trick for hanging up, the scenario file, the retry queue, the consent rules, and what the tests cover. It describes my own project, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s1",
+            "text": "call-agent",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s2",
+            "text": ". There is also an ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n0s3",
+            "text": "interactive explainer",
+            "marks": [
+              "n0l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n0s4",
+            "text": " of the call.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n1s0",
+            "text": "How one call flows",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n2s0",
+            "text": "The path has five parts: my laptop, Twilio, a tunnel, a Python bridge, and the GPT-Live model. Then the audio comes back the same way.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n3s0",
+            "text": "call.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s1",
+            "text": " asks Twilio to dial the target. It sends inline TwiML with a ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s2",
+            "text": "<Connect><Stream>",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s3",
+            "text": " element. The stream URL points at the tunnel and carries two parameters: the scenario name and a secret token. Twilio streams the call audio as G.711 μ-law at 8 kHz over a WebSocket to ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s4",
+            "text": "realtime_server.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s5",
+            "text": ". The server listens on 127.0.0.1:8765 and refuses a stream without the token. A ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n3s6",
+            "text": "cloudflared",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n3s7",
+            "text": " tunnel makes it reachable from Twilio.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n4s0",
+            "text": "gpt-live-1.1",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s1",
+            "text": " does not run on the Realtime API. The API answers \"not supported in realtime mode\". The model has its own Live API at ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s2",
+            "text": "wss://api.openai.com/v1/live/sessions",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s3",
+            "text": ". It accepts Twilio's 8 kHz μ-law audio directly (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s4",
+            "text": "audio/pcmu",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s5",
+            "text": ", 8000 Hz), so the bridge converts nothing. The server picks the bridge by model name: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s6",
+            "text": "gpt-live-*",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s7",
+            "text": " uses ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s8",
+            "text": "LiveCall",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s9",
+            "text": ", any other model uses the Realtime ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s10",
+            "text": "Call",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s11",
+            "text": ". The model handles interruptions itself, so the server sends no ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n4s12",
+            "text": "clear",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n4s13",
+            "text": " to Twilio.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n5s0",
+            "text": "The server ends a call after 300 seconds. After the call it writes a result file with the transcript and a summary. The summary is written in Russian by ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n5s1",
+            "text": "gpt-5.4-mini",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n5s2",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n6",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n6s0",
+            "text": "The hang-up trick",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n7s0",
+            "text": "GPT-Live has no hang-up tool. The Realtime bridge has one, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n7s1",
+            "text": "end_call",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n7s2",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n8s0",
+            "text": "For GPT-Live, the prompt tells the agent to end the call with one goodbye word: \"Adeus\", \"Goodbye\" or \"До свидания\". The server reads the agent's transcript. When it sees the goodbye word and then 1.5 seconds of quiet, it sends Twilio a mark and waits for the audio to play. Then it hangs up through the Twilio REST API. A fallback timer, 10 seconds by default, hangs up if the mark never comes back.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n9s0",
+            "text": "The scenario file",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n10s0",
+            "text": "A scenario is one JSON file in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s1",
+            "text": "voice-caller/scenarios/",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s2",
+            "text": ". The fields are ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s3",
+            "text": "name",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s4",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s5",
+            "text": "language",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s6",
+            "text": " (",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s7",
+            "text": "pt-PT",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s8",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s9",
+            "text": "en",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s10",
+            "text": " or ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s11",
+            "text": "ru",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s12",
+            "text": "), ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s13",
+            "text": "first_message",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s14",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s15",
+            "text": "system_prompt",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s16",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s17",
+            "text": "summary_fields",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s18",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n10s19",
+            "text": "targets",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n10s20",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n11s0",
+            "text": "lord_chitchat.json",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n11s1",
+            "text": " is a friendly chat scenario in which the agent calls me. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n11s2",
+            "text": "casino_feedback.json",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n11s3",
+            "text": " is a customer feedback call. Its prompt says:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n12",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n12s0",
+            "text": "The agent says at the start that it is an AI.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n13",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n13s0",
+            "text": "It offers no bonus, free play, credit or other incentive to gamble.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n14",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n14s0",
+            "text": "If the person mentions a gambling problem, it names the SICAD Linha Vida (1414), says it will mark the person for no more calls, and ends the call.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n15",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n15s0",
+            "text": "It asks for no card, bank or ID data.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n16",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n16s0",
+            "text": "The campaign queue",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n17s0",
+            "text": "A campaign is one scenario, a list of people to call, and a retry policy. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n17s1",
+            "text": "campaigns.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n17s2",
+            "text": " keeps the state in SQLite, and its ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n17s3",
+            "text": "decide()",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n17s4",
+            "text": " function holds the retry rules. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n17s5",
+            "text": "campaign_worker.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n17s6",
+            "text": " places the calls through Twilio. ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n17s7",
+            "text": "campaign_server.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n17s8",
+            "text": " gives an HTTP API with an admin page and a read-only portal page. The portal shows no phone numbers and no transcripts.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n18s0",
+            "text": "The default policy is three attempts, waits of 30, 240 and 1440 minutes, Monday to Friday from 10:00 to 19:00 in Europe/Lisbon, and one call at a time. A retry that falls outside the window moves to the next window start.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n19s0",
+            "text": "These rules set the task status:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n20",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n20s0",
+            "text": "no-answer",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s1",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n20s2",
+            "text": "failed",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s3",
+            "text": ", and a ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n20s4",
+            "text": "completed",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n20s5",
+            "text": " call under 10 seconds wait for the next retry.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n21",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n21s0",
+            "text": "Some Twilio error codes (21211, 21214, 21217, 13223, 13224) give ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n21s1",
+            "text": "invalid_number",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n21s2",
+            "text": " at once.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n22",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n22s0",
+            "text": "When the attempts run out, the task is ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n22s1",
+            "text": "unreachable",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n22s2",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n23",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n23s0",
+            "text": "A summary or transcript that says \"do not call\" gives ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n23s1",
+            "text": "opted_out",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n23s2",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n24s0",
+            "text": "The probably-blocked rule",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n25s0",
+            "text": "One family phone returned ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s1",
+            "text": "busy",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s2",
+            "text": " five times, from two countries. The cause looked like a block or Do Not Disturb. So the queue has a rule. By default, ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s3",
+            "text": "busy",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s4",
+            "text": " three times in a row (the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s5",
+            "text": "busy_streak_limit",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s6",
+            "text": " setting), across at least two distinct hours, ends in ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n25s7",
+            "text": "probably_blocked",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n25s8",
+            "text": ". The task gets no more retries, and a person checks the number.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n26",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n26s0",
+            "text": "Consent rules",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n27s0",
+            "text": "A scenario with ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n27s1",
+            "text": "\"consent_required\": true",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n27s2",
+            "text": " calls only the targets marked ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n27s3",
+            "text": "\"consent\": true",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n27s4",
+            "text": ". The others become ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n27s5",
+            "text": "skipped_no_consent",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n27s6",
+            "text": ". In Portugal, automated marketing calls need the person's prior consent (Lei 41/2004). For a casino feedback campaign, the README says to remove self-excluded players, using the SRIJ list, before any call.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n28",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n28s0",
+            "text": "The README lists two items as not checked: the rules on AI disclosure and call recording in Portugal and the EU.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n29",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n29s0",
+            "text": "What worked, and what did not",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n30",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n30s0",
+            "text": "On 18 and 19 December I called family phones, in Russian and in English. The agent talked and hung up by itself.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n31s0",
+            "text": "Three limits came up. Calls to +1 numbers (US and Canada) fail with Twilio error 21216, because this account needs a Business profile. A US Twilio number cannot call US numbers from this account either. And a phone with Do Not Disturb answers ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n31s1",
+            "text": "busy",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n31s2",
+            "text": " at once.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n32",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n32s0",
+            "text": "What is tested and what is not",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n33",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n33s0",
+            "text": "The campaign code has 59 tests. The bridge has 3. All of them use fakes for Twilio and OpenAI, and they place no calls. On 19 December I also ran the real ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n33s1",
+            "text": "gpt-live-1.1",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n33s2",
+            "text": " against a fake Twilio stream. The greeting came word for word, the agent understood a pt-PT answer, said \"Adeus\", and the bridge hung up.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n34",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n34s0",
+            "text": "The campaign queue has not run a real customer campaign. I have not measured call cost per minute.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n35",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n35s0",
+            "text": "Turn it on in three steps",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n36s0",
+            "text": "Load your secrets first: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n36s1",
+            "text": "set -a; source ~/.config/call-agent.env; set +a",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n36s2",
+            "text": ". The file needs ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n36s3",
+            "text": "OPENAI_API_KEY",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n36s4",
+            "text": ", ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n36s5",
+            "text": "REALTIME_STREAM_TOKEN",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n36s6",
+            "text": " and the Twilio credentials.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n37",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n37s0",
+            "text": "Start the bridge: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n37s1",
+            "text": "python3 realtime_server.py",
+            "marks": [
+              "code"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n38",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n38s0",
+            "text": "Start the tunnel: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n38s1",
+            "text": "cloudflared tunnel --url http://127.0.0.1:8765",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n38s2",
+            "text": ". Copy the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n38s3",
+            "text": "https://….trycloudflare.com",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n38s4",
+            "text": " address.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n39",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n39s0",
+            "text": "Place a test call to your own phone: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n39s1",
+            "text": "REALTIME_PUBLIC_URL=wss://<that host> python3 -I call.py ../voice-caller/scenarios/dishwasher.json --engine openai --to <your number> --anytime",
+            "marks": [
+              "code"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n40",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n40s0",
+            "text": "For a campaign, keep the bridge and the tunnel running. Add ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n40s1",
+            "text": "CAMPAIGN_ADMIN_TOKEN",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n40s2",
+            "text": " to the env file, and set ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n40s3",
+            "text": "CALLER_ID",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n40s4",
+            "text": ", the number the worker dials from. Then run ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n40s5",
+            "text": "python3 -I campaign_server.py",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n40s6",
+            "text": " with the same ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "n40s7",
+            "text": "REALTIME_PUBLIC_URL",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "n40s8",
+            "text": ". It listens on port 8766.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "n41",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "n41s0",
+            "text": "How this post was made: an AI agent drafted it from the project files listed in the repo, a second agent reviewed it, and Timur merged it.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
