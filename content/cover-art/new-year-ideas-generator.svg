@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="#1e211e" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 330 L130 300 L310 300 L350 330Z"/>
+    <path d="M90 330 H350 V520 H90Z"/>
+    <path d="M150 390 H290 V440 H150Z" fill="#141615"/>
+  </g>
+  <g fill="#f0eee7" stroke="#353833" stroke-width="2" stroke-linejoin="round">
+    <path d="M140 308 L158 232 L206 242 L190 316Z"/>
+    <path d="M232 316 L240 224 L292 228 L284 316Z"/>
+  </g>
+  <g id="picked" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M178 316 L196 110 L318 124 L300 316Z" fill="#ff7b42" stroke="#ff7b42" stroke-width="2.5" transform="rotate(-6 240 220)"/>
+    <g fill="none" stroke="#141615" stroke-width="3">
+      <path d="M214 168 H290" transform="rotate(-6 240 220)"/>
+      <path d="M212 196 H278" transform="rotate(-6 240 220)"/>
+      <path d="M212 224 H270" transform="rotate(-6 240 220)"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round">
+    <path d="M110 150 V176 M97 163 H123"/>
+    <path d="M360 190 V210 M350 200 H370"/>
+    <path d="M350 80 V100 M340 90 H360"/>
+  </g>
+  <text x="220" y="425" font-size="14" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">NEW YEAR</text>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="#1e211e" stroke="#a7aaa2">
+    <circle cx="220" cy="560" r="10"/>
+    <path d="M210 560 L196 550 V570Z"/>
+    <path d="M230 560 L244 550 V570Z"/>
+  </g>
+</svg>

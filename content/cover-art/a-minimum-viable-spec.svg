@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="76" width="380" height="418" rx="12" fill="#1e211e" stroke="#a7aaa2"/>
+    <g stroke="#353833">
+      <path d="M50 124 H390 M50 170 H390 M50 216 H390 M50 262 H390 M50 308 H390 M50 354 H390 M50 400 H390 M50 446 H390"/>
+    </g>
+    <rect x="42" y="266" width="356" height="38" rx="6" fill="#141615" stroke="#ff7b42"/>
+    <rect x="42" y="358" width="356" height="38" rx="6" fill="#141615" stroke="#ff7b42"/>
+    <rect x="42" y="404" width="356" height="38" rx="6" fill="#141615" stroke="#ff7b42"/>
+  </g>
+  <g font-size="14" fill="#a7aaa2">
+    <text x="58" y="108">id</text>
+    <text x="58" y="154">priority</text>
+    <text x="58" y="200">area</text>
+    <text x="58" y="246">title</text>
+    <text x="58" y="338">status</text>
+    <text x="58" y="476">notes</text>
+  </g>
+  <g font-size="14" fill="#f0eee7" font-weight="600">
+    <text x="58" y="290">user-visible behaviour</text>
+    <text x="58" y="382">verification steps</text>
+    <text x="58" y="428">evidence</text>
+  </g>
+  <text x="30" y="540" font-size="12" letter-spacing="3" fill="#a7aaa2">NINE FIELDS</text>
+</svg>

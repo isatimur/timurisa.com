@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="50" y="70" width="340" height="270" rx="8" fill="#1e211e" stroke="#a7aaa2"/>
+    <g fill="none" stroke="#353833" stroke-width="2">
+      <path d="M50 110 H390 M50 150 H390 M50 190 H390 M50 230 H390 M50 270 H390 M50 310 H390"/>
+      <path d="M90 70 V340 M130 70 V340 M170 70 V340 M210 70 V340 M250 70 V340 M290 70 V340 M330 70 V340 M370 70 V340"/>
+    </g>
+    <g fill="none" stroke="#f0eee7" stroke-dasharray="6 6">
+      <path d="M130 240 L220 192 L310 240 L220 288Z"/>
+      <path d="M130 240 V190 L220 142 L310 190 V240"/>
+      <path d="M220 192 V142 M220 288 V238"/>
+    </g>
+    <g fill="none" stroke="#a7aaa2">
+      <path d="M72 326 H112 M72 318 V334 M112 318 V334"/>
+    </g>
+    <g fill="none" stroke="#a7aaa2" stroke-dasharray="4 9">
+      <path d="M220 350 V400"/>
+    </g>
+    <g fill="none" stroke="#ff7b42">
+      <path d="M220 400 V420 M212 412 L220 420 L228 412"/>
+    </g>
+    <path d="M130 500 L220 452 L310 500 L220 548Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <path d="M130 500 V550 L220 590 V548Z" fill="#1e211e" stroke="#ff7b42"/>
+    <path d="M220 548 V590 L310 550 V500Z" fill="#141615" stroke="#ff7b42"/>
+  </g>
+</svg>

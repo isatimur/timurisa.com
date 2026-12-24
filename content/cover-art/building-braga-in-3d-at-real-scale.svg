@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+    <path d="M220 330 L410 425 L220 520 L30 425Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M30 425 L220 520 L220 536 L30 441Z" fill="#141615" stroke="#353833"/>
+    <path d="M220 520 L410 425 L410 441 L220 536Z" fill="#141615" stroke="#353833"/>
+    <path d="M220 358 L330 413 L220 468 L110 413Z" fill="none" stroke="#ff7b42" stroke-dasharray="8 8"/>
+    <g id="tower">
+      <path d="M220 413 L330 413 M220 468 L330 413" stroke="none"/>
+      <path d="M170 438 L220 463 L220 223 L170 198Z" fill="#353833" stroke="#a7aaa2"/>
+      <path d="M220 463 L270 438 L270 198 L220 223Z" fill="#1e211e" stroke="#a7aaa2"/>
+      <path d="M220 173 L270 198 L220 223 L170 198Z" fill="#a7aaa2" stroke="#f0eee7"/>
+      <path d="M190 260 L200 265 M190 290 L200 295 M190 320 L200 325" stroke="#141615"/>
+    </g>
+    <g fill="none" stroke="#a7aaa2" stroke-width="2">
+      <path d="M300 463 V173 M292 463 H308 M292 173 H308"/>
+    </g>
+    <circle cx="220" cy="140" r="8" fill="#ff7b42" stroke="none"/>
+    <path d="M220 148 V173" stroke="#ff7b42"/>
+  </g>
+  <path d="M62 372 L106 410" stroke="#ff7b42" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <text x="30" y="362" font-size="14" font-weight="600" fill="#f0eee7">97%</text>
+  <text x="30" y="90" font-size="12" letter-spacing="2" fill="#a7aaa2">REAL SCALE</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 130 V250 M220 250 L90 400 M220 250 L350 400" stroke="#a7aaa2" stroke-dasharray="3 9"/>
+    <path d="M90 400 V470 M350 400 V470" stroke="#353833"/>
+    <rect x="160" y="70" width="120" height="70" rx="12" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M182 92 H258 M182 106 H240 M182 120 H258" stroke="#f0eee7"/>
+    <circle cx="220" cy="250" r="42" fill="#1e211e" stroke="#ff7b42"/>
+    <circle cx="220" cy="250" r="14" fill="#ff7b42" stroke="none"/>
+    <rect x="40" y="360" width="100" height="80" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M68 412 H112 Q122 412 122 402 Q122 392 112 392 Q110 378 96 378 Q84 378 82 390 Q70 390 70 400 Q70 412 68 412Z" stroke="#a7aaa2"/>
+    <rect x="300" y="360" width="100" height="80" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="346" cy="396" r="16" stroke="#a7aaa2"/>
+    <path d="M358 408 L376 426" stroke="#a7aaa2"/>
+    <text x="90" y="500" font-size="12" letter-spacing="2" fill="#a7aaa2" text-anchor="middle">WEATHER</text>
+    <text x="350" y="500" font-size="12" letter-spacing="2" fill="#a7aaa2" text-anchor="middle">SEARCH</text>
+  </g>
+</svg>

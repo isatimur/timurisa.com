@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#1e211e" stroke="#353833">
+      <rect x="60" y="60" width="34" height="26" rx="4"/>
+      <rect x="116" y="76" width="34" height="26" rx="4"/>
+      <rect x="172" y="56" width="34" height="26" rx="4"/>
+      <rect x="228" y="80" width="34" height="26" rx="4"/>
+      <rect x="284" y="62" width="34" height="26" rx="4"/>
+      <rect x="340" y="78" width="34" height="26" rx="4"/>
+      <rect x="88" y="128" width="34" height="26" rx="4"/>
+      <rect x="260" y="132" width="34" height="26" rx="4"/>
+      <rect x="150" y="140" width="34" height="26" rx="4"/>
+      <rect x="316" y="136" width="34" height="26" rx="4"/>
+    </g>
+    <path d="M60 200 H380 L250 330 V400 H190 V330Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M100 224 H340" stroke="#353833"/>
+    <rect x="203" y="238" width="34" height="26" rx="4" fill="#141615" stroke="#ff7b42"/>
+    <path d="M220 400 V450" stroke="#ff7b42" stroke-dasharray="2 8"/>
+    <circle cx="220" cy="494" r="24" fill="#1e211e" stroke="#f0eee7"/>
+    <path d="M172 580 Q172 532 220 532 Q268 532 268 580" fill="#1e211e" stroke="#f0eee7"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g id="public-explainer">
+      <rect x="40" y="80" width="330" height="140" rx="12" fill="#1e211e" stroke="#a7aaa2"/>
+      <circle cx="82" cy="150" r="22" stroke="#a7aaa2"/>
+      <path d="M82 138 V152 M82 160 V162" stroke="#a7aaa2"/>
+      <path d="M126 130 H340 M126 150 H320 M126 170 H300" stroke="#353833"/>
+      <path d="M340 100 V210" stroke="none"/>
+    </g>
+    <path d="M200 236 V252 M200 236 L192 244 M200 236 L208 244" stroke="#a7aaa2"/>
+    <path d="M240 252 V236 M240 252 L232 244 M240 252 L248 244" stroke="#ff7b42"/>
+    <g id="matter-note">
+      <rect x="70" y="270" width="330" height="170" rx="12" fill="#141615" stroke="#ff7b42"/>
+      <path d="M96 304 H260 M96 328 H340 M96 352 H320 M96 376 H280" stroke="#f0eee7"/>
+      <circle cx="346" cy="398" r="20" stroke="#ff7b42"/>
+      <path d="M337 398 L344 405 L356 391" stroke="#ff7b42"/>
+    </g>
+    <g id="source-types">
+      <path d="M60 500 H380" stroke="#353833"/>
+      <rect x="30" y="520" width="110" height="50" rx="6" stroke="#a7aaa2"/>
+      <rect x="165" y="520" width="110" height="50" rx="6" stroke="#a7aaa2"/>
+      <rect x="300" y="520" width="110" height="50" rx="6" stroke="#a7aaa2"/>
+      <path d="M85 500 V520 M220 500 V520 M355 500 V520" stroke="#353833"/>
+    </g>
+  </g>
+  <g font-size="12" letter-spacing="1.5">
+    <text x="390" y="72" text-anchor="end" fill="#a7aaa2">PUBLIC EXPLAINER</text>
+    <text x="70" y="264" fill="#ff7b42">MATTER NOTE</text>
+    <text x="85" y="551" text-anchor="middle" fill="#a7aaa2">SOURCE</text>
+    <text x="220" y="551" text-anchor="middle" fill="#a7aaa2">ACCESS</text>
+    <text x="355" y="551" text-anchor="middle" fill="#a7aaa2" font-size="12" letter-spacing="0.5">PROVENANCE</text>
+  </g>
+</svg>

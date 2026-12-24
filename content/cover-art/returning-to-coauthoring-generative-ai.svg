@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <g id="book-left">
+      <rect x="40" y="260" width="150" height="230" rx="6" fill="#1e211e" stroke="#a7aaa2"/>
+      <rect x="40" y="260" width="22" height="230" rx="6" fill="#353833" stroke="#a7aaa2"/>
+      <path d="M82 310 H170 M82 326 H150" stroke="#a7aaa2"/>
+      <text x="82" y="400" font-size="14" font-weight="600" fill="#f0eee7">APACHE</text>
+      <text x="82" y="420" font-size="14" font-weight="600" fill="#f0eee7">IGNITE</text>
+    </g>
+    <g id="book-right">
+      <rect x="250" y="260" width="150" height="230" rx="6" fill="#1e211e" stroke="#a7aaa2"/>
+      <rect x="250" y="260" width="22" height="230" rx="6" fill="#353833" stroke="#a7aaa2"/>
+      <path d="M292 310 H380 M292 326 H360" stroke="#a7aaa2"/>
+      <text x="292" y="400" font-size="14" font-weight="600" fill="#f0eee7">GENERATIVE</text>
+      <text x="292" y="420" font-size="14" font-weight="600" fill="#f0eee7">AI</text>
+    </g>
+    <g id="bridge" fill="none" stroke="#ff7b42" stroke-width="3">
+      <path d="M115 240 Q220 100 325 240"/>
+      <path d="M323 224 L325 240 L310 234"/>
+    </g>
+  </g>
+  <text x="220" y="154" font-size="12" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">SEVEN YEARS</text>
+</svg>

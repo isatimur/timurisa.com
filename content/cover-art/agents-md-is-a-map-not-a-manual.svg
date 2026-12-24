@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <g id="map">
+      <path d="M40 120 L150 90 L290 120 L400 90 L400 270 L290 300 L150 270 L40 300Z" fill="#1e211e" stroke="#a7aaa2"/>
+      <path d="M150 90 V270 M290 120 V300" stroke="#a7aaa2" fill="none"/>
+      <path d="M60 220 Q100 170 130 200 M170 240 Q220 180 260 230 M310 160 Q350 130 380 170" stroke="#353833" fill="none"/>
+    </g>
+    <g id="pin">
+      <path d="M220 214 V160" stroke="#ff7b42" fill="none"/>
+      <circle cx="220" cy="148" r="12" fill="#ff7b42" stroke="none"/>
+    </g>
+    <text x="220" y="334" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle" fill="#ff7b42" stroke="none">AGENTS.md</text>
+    <g id="routes" stroke="#a7aaa2" stroke-dasharray="6 8" fill="none">
+      <path d="M220 214 Q120 300 85 440"/>
+      <path d="M220 214 V440"/>
+      <path d="M220 214 Q320 300 355 440"/>
+    </g>
+    <g id="files" fill="#1e211e" stroke="#a7aaa2">
+      <path d="M30 440 H128 L140 452 V540 H30Z"/>
+      <path d="M170 440 H258 L270 452 V540 H170Z"/>
+      <path d="M310 440 H398 L410 452 V540 H310Z"/>
+    </g>
+    <g stroke="#353833" fill="none">
+      <path d="M44 480 H116 M44 498 H100"/>
+      <path d="M184 480 H256 M184 498 H240"/>
+      <path d="M324 480 H396 M324 498 H380"/>
+    </g>
+  </g>
+  <g font-size="12" font-weight="600" fill="#f0eee7" letter-spacing="1">
+    <text x="44" y="528">README.md</text>
+    <text x="184" y="528">PLAN.md</text>
+    <text x="324" y="528">docs/</text>
+  </g>
+</svg>
