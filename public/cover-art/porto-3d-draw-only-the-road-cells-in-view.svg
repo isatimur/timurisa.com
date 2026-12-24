@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.34,1.56,.64,1) backwards,bob 5s ease-in-out infinite}svg>:nth-child(1){animation-delay:60ms,-410ms;animation-duration:.8s,5.3s}svg>:nth-child(2){animation-delay:120ms,-820ms;animation-duration:.8s,6.0s}svg>:nth-child(3){animation-delay:180ms,-1230ms;animation-duration:.8s,4.6s}svg>:nth-child(4){animation-delay:240ms,-1640ms;animation-duration:.8s,5.3s}svg>:nth-child(5){animation-delay:300ms,-2050ms;animation-duration:.8s,6.0s}svg>:nth-child(6){animation-delay:360ms,-2460ms;animation-duration:.8s,4.6s}svg>:nth-child(7){animation-delay:420ms,-2870ms;animation-duration:.8s,5.3s}svg>:nth-child(8){animation-delay:480ms,-3280ms;animation-duration:.8s,6.0s}svg>:nth-child(9){animation-delay:540ms,-3690ms;animation-duration:.8s,4.6s}svg>:nth-child(10){animation-delay:600ms,-4100ms;animation-duration:.8s,5.3s}svg>:nth-child(11){animation-delay:660ms,-4510ms;animation-duration:.8s,6.0s}svg>:nth-child(12){animation-delay:720ms,-4920ms;animation-duration:.8s,4.6s}svg>:nth-child(13){animation-delay:780ms,-5330ms;animation-duration:.8s,5.3s}svg>:nth-child(14){animation-delay:840ms,-5740ms;animation-duration:.8s,6.0s}svg>:nth-child(15){animation-delay:900ms,-6150ms;animation-duration:.8s,4.6s}svg>:nth-child(16){animation-delay:960ms,-6560ms;animation-duration:.8s,5.3s}svg>:nth-child(17){animation-delay:1020ms,-6970ms;animation-duration:.8s,6.0s}svg>:nth-child(18){animation-delay:1080ms,-7380ms;animation-duration:.8s,4.6s}svg>:nth-child(19){animation-delay:1140ms,-7790ms;animation-duration:.8s,5.3s}svg>:nth-child(20){animation-delay:1200ms,-8200ms;animation-duration:.8s,6.0s}svg>:nth-child(21){animation-delay:1260ms,-8610ms;animation-duration:.8s,4.6s}svg>:nth-child(22){animation-delay:1320ms,-9020ms;animation-duration:.8s,5.3s}svg>:nth-child(23){animation-delay:1380ms,-9430ms;animation-duration:.8s,6.0s}svg>:nth-child(24){animation-delay:1440ms,-9840ms;animation-duration:.8s,4.6s}[fill="#ff7b42"],[stroke="#ff7b42"]{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}[stroke-dasharray]{animation:march 1.6s linear infinite}@keyframes pop{from{opacity:0;scale:.82;rotate:-3deg}}@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:.9deg}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.07;filter:drop-shadow(0 0 7px rgba(255,123,66,.6))}}@keyframes march{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <g stroke="none" fill="#353833">
+    <rect x="100" y="90" width="240" height="96"/>
+    <rect x="100" y="186" width="240" height="48"/>
+    <rect x="148" y="186" width="144" height="192"/>
+    <rect x="196" y="378" width="48" height="96"/>
+  </g>
+  <g fill="none" stroke="#141615" stroke-width="2" stroke-linecap="round">
+    <path d="M52 138 H388 M52 186 H388 M52 234 H388 M52 282 H388 M52 330 H388 M52 378 H388 M52 426 H388"/>
+    <path d="M100 90 V474 M148 90 V474 M196 90 V474 M244 90 V474 M292 90 V474 M340 90 V474"/>
+  </g>
+  <g fill="none" stroke="#353833" stroke-width="2" stroke-linecap="round">
+    <rect x="52" y="90" width="336" height="384"/>
+    <path d="M52 138 H100 M340 138 H388 M52 186 H100 M340 186 H388 M52 234 H148 M292 234 H388 M52 282 H148 M292 282 H388 M52 330 H148 M292 330 H388 M52 378 H148 M292 378 H388 M52 426 H196 M244 426 H388"/>
+    <path d="M52 90 V474 M388 90 V474 M148 378 V474 M292 378 V474 M100 90 V186 M340 90 V186 M196 474 V378"/>
+  </g>
+  <g fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round">
+    <path d="M52 210 Q150 270 230 200 T388 250"/>
+    <path d="M180 90 Q210 250 232 474"/>
+  </g>
+  <g fill="none" stroke="#ff7b42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 540 L82 90 M220 540 L358 90"/>
+    <circle cx="220" cy="552" r="14" fill="#1e211e"/>
+    <path d="M206 552 H234" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.34,1.56,.64,1) backwards,bob 5s ease-in-out infinite}svg>:nth-child(1){animation-delay:60ms,-410ms;animation-duration:.8s,5.3s}svg>:nth-child(2){animation-delay:120ms,-820ms;animation-duration:.8s,6.0s}svg>:nth-child(3){animation-delay:180ms,-1230ms;animation-duration:.8s,4.6s}svg>:nth-child(4){animation-delay:240ms,-1640ms;animation-duration:.8s,5.3s}svg>:nth-child(5){animation-delay:300ms,-2050ms;animation-duration:.8s,6.0s}svg>:nth-child(6){animation-delay:360ms,-2460ms;animation-duration:.8s,4.6s}svg>:nth-child(7){animation-delay:420ms,-2870ms;animation-duration:.8s,5.3s}svg>:nth-child(8){animation-delay:480ms,-3280ms;animation-duration:.8s,6.0s}svg>:nth-child(9){animation-delay:540ms,-3690ms;animation-duration:.8s,4.6s}svg>:nth-child(10){animation-delay:600ms,-4100ms;animation-duration:.8s,5.3s}svg>:nth-child(11){animation-delay:660ms,-4510ms;animation-duration:.8s,6.0s}svg>:nth-child(12){animation-delay:720ms,-4920ms;animation-duration:.8s,4.6s}svg>:nth-child(13){animation-delay:780ms,-5330ms;animation-duration:.8s,5.3s}svg>:nth-child(14){animation-delay:840ms,-5740ms;animation-duration:.8s,6.0s}svg>:nth-child(15){animation-delay:900ms,-6150ms;animation-duration:.8s,4.6s}svg>:nth-child(16){animation-delay:960ms,-6560ms;animation-duration:.8s,5.3s}svg>:nth-child(17){animation-delay:1020ms,-6970ms;animation-duration:.8s,6.0s}svg>:nth-child(18){animation-delay:1080ms,-7380ms;animation-duration:.8s,4.6s}svg>:nth-child(19){animation-delay:1140ms,-7790ms;animation-duration:.8s,5.3s}svg>:nth-child(20){animation-delay:1200ms,-8200ms;animation-duration:.8s,6.0s}svg>:nth-child(21){animation-delay:1260ms,-8610ms;animation-duration:.8s,4.6s}svg>:nth-child(22){animation-delay:1320ms,-9020ms;animation-duration:.8s,5.3s}svg>:nth-child(23){animation-delay:1380ms,-9430ms;animation-duration:.8s,6.0s}svg>:nth-child(24){animation-delay:1440ms,-9840ms;animation-duration:.8s,4.6s}[fill="#ff7b42"],[stroke="#ff7b42"]{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}[stroke-dasharray]{animation:march 1.6s linear infinite}@keyframes pop{from{opacity:0;scale:.82;rotate:-3deg}}@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:.9deg}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.07;filter:drop-shadow(0 0 7px rgba(255,123,66,.6))}}@keyframes march{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <g id="ground" stroke-linejoin="round">
+    <path d="M20 300 L220 400 L220 412 L20 312Z" fill="#1e211e" stroke="#656b5d" stroke-width="1.5"/>
+    <path d="M220 400 L420 300 L420 312 L220 412Z" fill="#181b17" stroke="#656b5d" stroke-width="1.5"/>
+    <path d="M220 200 L420 300 L220 400 L20 300Z" fill="#232821" stroke="#656b5d" stroke-width="1.5"/>
+  </g>
+  <g id="green-ground">
+    <path d="M100 260 L300 360 L220 400 L20 300Z" fill="#c8d9b9" fill-opacity="0.16"/>
+  </g>
+  <g id="carriageway">
+    <path d="M140 240 L340 340 L300 360 L100 260Z" fill="#141615" stroke="#353833" stroke-width="1.5"/>
+    <path d="M120 250 L320 350" stroke="#a7aaa2" stroke-width="2" stroke-dasharray="12 10"/>
+  </g>
+  <g id="building-tall" stroke="#141615" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M176 242 L256 282 L256 192 L176 152Z" fill="#656b5d"/>
+    <path d="M310 255 L256 282 L256 192 L310 165Z" fill="#495140"/>
+    <path d="M230 125 L310 165 L256 192 L176 152Z" fill="#a7aaa2"/>
+    <g fill="#141615" stroke="none">
+      <path d="M192 195 L208 203 L208 188 L192 180Z"/>
+      <path d="M224 211 L240 219 L240 204 L224 196Z"/>
+      <path d="M192 230 L208 238 L208 223 L192 215Z"/>
+      <path d="M224 246 L240 254 L240 239 L224 231Z"/>
+    </g>
+  </g>
+  <g id="building-low" stroke="#141615" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M284 292 L344 322 L344 272 L284 242Z" fill="#656b5d"/>
+    <path d="M388 300 L344 322 L344 272 L388 250Z" fill="#495140"/>
+    <path d="M328 220 L388 250 L344 272 L284 242Z" fill="#a7aaa2"/>
+  </g>
+  <g id="light-string">
+    <path d="M256 192 Q262 232 284 242" fill="none" stroke="#a7aaa2" stroke-width="1.5"/>
+    <circle cx="260" cy="210" r="3.5" fill="#ff7b42"/>
+    <circle cx="266" cy="224.5" r="3.5" fill="#f0eee7"/>
+    <circle cx="274" cy="235" r="3.5" fill="#ff7b42"/>
+  </g>
+  <g id="street-tree">
+    <path d="M96 290 V262" stroke="#656b5d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="96" cy="246" r="22" fill="#495140" stroke="#c8d9b9" stroke-width="2"/>
+  </g>
+  <g id="prop-old-place" fill="none" stroke="#ff7b42" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round">
+    <path d="M240 258 L262 308 L218 308Z"/>
+  </g>
+  <g id="move-arrow" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M236 316 Q228 338 204 340"/>
+    <path d="M213 333 L204 340 L214 346"/>
+  </g>
+  <g id="prop-new-place">
+    <path d="M164 352 h8 v8 h-8Z" fill="#656b5d"/>
+    <path d="M168 318 L196 352 L140 352Z" fill="#ff7b42"/>
+    <path d="M168 300 L190 332 L146 332Z" fill="#ff7b42"/>
+    <path d="M168 284 L184 312 L152 312Z" fill="#ff7b42"/>
+    <circle cx="168" cy="280" r="4.5" fill="#f0eee7"/>
+  </g>
+  <g id="rules">
+    <text x="220" y="468" text-anchor="middle" font-size="13" letter-spacing="3" fill="#ff7b42">RULES</text>
+    <path d="M60 510 H380" stroke="#353833" stroke-width="2"/>
+    <g fill="#141615" stroke="#656b5d" stroke-width="2">
+      <circle cx="60" cy="510" r="24"/>
+      <circle cx="140" cy="510" r="24"/>
+      <circle cx="220" cy="510" r="24"/>
+      <circle cx="300" cy="510" r="24"/>
+      <circle cx="380" cy="510" r="24"/>
+    </g>
+    <g font-size="18" font-weight="600" fill="#f0eee7" text-anchor="middle">
+      <text x="60" y="516">16</text>
+      <text x="140" y="516">17</text>
+      <text x="220" y="516">18</text>
+      <text x="300" y="516">19</text>
+      <text x="380" y="516">20</text>
+    </g>
+  </g>
+</svg>

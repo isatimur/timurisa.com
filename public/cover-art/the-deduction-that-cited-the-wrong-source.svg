@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.34,1.56,.64,1) backwards,bob 5s ease-in-out infinite}svg>:nth-child(1){animation-delay:60ms,-410ms;animation-duration:.8s,5.3s}svg>:nth-child(2){animation-delay:120ms,-820ms;animation-duration:.8s,6.0s}svg>:nth-child(3){animation-delay:180ms,-1230ms;animation-duration:.8s,4.6s}svg>:nth-child(4){animation-delay:240ms,-1640ms;animation-duration:.8s,5.3s}svg>:nth-child(5){animation-delay:300ms,-2050ms;animation-duration:.8s,6.0s}svg>:nth-child(6){animation-delay:360ms,-2460ms;animation-duration:.8s,4.6s}svg>:nth-child(7){animation-delay:420ms,-2870ms;animation-duration:.8s,5.3s}svg>:nth-child(8){animation-delay:480ms,-3280ms;animation-duration:.8s,6.0s}svg>:nth-child(9){animation-delay:540ms,-3690ms;animation-duration:.8s,4.6s}svg>:nth-child(10){animation-delay:600ms,-4100ms;animation-duration:.8s,5.3s}svg>:nth-child(11){animation-delay:660ms,-4510ms;animation-duration:.8s,6.0s}svg>:nth-child(12){animation-delay:720ms,-4920ms;animation-duration:.8s,4.6s}svg>:nth-child(13){animation-delay:780ms,-5330ms;animation-duration:.8s,5.3s}svg>:nth-child(14){animation-delay:840ms,-5740ms;animation-duration:.8s,6.0s}svg>:nth-child(15){animation-delay:900ms,-6150ms;animation-duration:.8s,4.6s}svg>:nth-child(16){animation-delay:960ms,-6560ms;animation-duration:.8s,5.3s}svg>:nth-child(17){animation-delay:1020ms,-6970ms;animation-duration:.8s,6.0s}svg>:nth-child(18){animation-delay:1080ms,-7380ms;animation-duration:.8s,4.6s}svg>:nth-child(19){animation-delay:1140ms,-7790ms;animation-duration:.8s,5.3s}svg>:nth-child(20){animation-delay:1200ms,-8200ms;animation-duration:.8s,6.0s}svg>:nth-child(21){animation-delay:1260ms,-8610ms;animation-duration:.8s,4.6s}svg>:nth-child(22){animation-delay:1320ms,-9020ms;animation-duration:.8s,5.3s}svg>:nth-child(23){animation-delay:1380ms,-9430ms;animation-duration:.8s,6.0s}svg>:nth-child(24){animation-delay:1440ms,-9840ms;animation-duration:.8s,4.6s}[fill="#ff7b42"],[stroke="#ff7b42"]{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}[stroke-dasharray]{animation:march 1.6s linear infinite}@keyframes pop{from{opacity:0;scale:.82;rotate:-3deg}}@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:.9deg}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.07;filter:drop-shadow(0 0 7px rgba(255,123,66,.6))}}@keyframes march{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g id="public-explainer">
+      <rect x="40" y="80" width="330" height="140" rx="12" fill="#1e211e" stroke="#a7aaa2"/>
+      <circle cx="82" cy="150" r="22" stroke="#a7aaa2"/>
+      <path d="M82 138 V152 M82 160 V162" stroke="#a7aaa2"/>
+      <path d="M126 130 H340 M126 150 H320 M126 170 H300" stroke="#353833"/>
+      <path d="M340 100 V210" stroke="none"/>
+    </g>
+    <path d="M200 236 V252 M200 236 L192 244 M200 236 L208 244" stroke="#a7aaa2"/>
+    <path d="M240 252 V236 M240 252 L232 244 M240 252 L248 244" stroke="#ff7b42"/>
+    <g id="matter-note">
+      <rect x="70" y="270" width="330" height="170" rx="12" fill="#141615" stroke="#ff7b42"/>
+      <path d="M96 304 H260 M96 328 H340 M96 352 H320 M96 376 H280" stroke="#f0eee7"/>
+      <circle cx="346" cy="398" r="20" stroke="#ff7b42"/>
+      <path d="M337 398 L344 405 L356 391" stroke="#ff7b42"/>
+    </g>
+    <g id="source-types">
+      <path d="M60 500 H380" stroke="#353833"/>
+      <rect x="30" y="520" width="110" height="50" rx="6" stroke="#a7aaa2"/>
+      <rect x="165" y="520" width="110" height="50" rx="6" stroke="#a7aaa2"/>
+      <rect x="300" y="520" width="110" height="50" rx="6" stroke="#a7aaa2"/>
+      <path d="M85 500 V520 M220 500 V520 M355 500 V520" stroke="#353833"/>
+    </g>
+  </g>
+  <g font-size="12" letter-spacing="1.5">
+    <text x="390" y="72" text-anchor="end" fill="#a7aaa2">PUBLIC EXPLAINER</text>
+    <text x="70" y="264" fill="#ff7b42">MATTER NOTE</text>
+    <text x="85" y="551" text-anchor="middle" fill="#a7aaa2">SOURCE</text>
+    <text x="220" y="551" text-anchor="middle" fill="#a7aaa2">ACCESS</text>
+    <text x="355" y="551" text-anchor="middle" fill="#a7aaa2" font-size="12" letter-spacing="0.5">PROVENANCE</text>
+  </g>
+</svg>

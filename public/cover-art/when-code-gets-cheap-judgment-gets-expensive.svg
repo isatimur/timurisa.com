@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.34,1.56,.64,1) backwards,bob 5s ease-in-out infinite}svg>:nth-child(1){animation-delay:60ms,-410ms;animation-duration:.8s,5.3s}svg>:nth-child(2){animation-delay:120ms,-820ms;animation-duration:.8s,6.0s}svg>:nth-child(3){animation-delay:180ms,-1230ms;animation-duration:.8s,4.6s}svg>:nth-child(4){animation-delay:240ms,-1640ms;animation-duration:.8s,5.3s}svg>:nth-child(5){animation-delay:300ms,-2050ms;animation-duration:.8s,6.0s}svg>:nth-child(6){animation-delay:360ms,-2460ms;animation-duration:.8s,4.6s}svg>:nth-child(7){animation-delay:420ms,-2870ms;animation-duration:.8s,5.3s}svg>:nth-child(8){animation-delay:480ms,-3280ms;animation-duration:.8s,6.0s}svg>:nth-child(9){animation-delay:540ms,-3690ms;animation-duration:.8s,4.6s}svg>:nth-child(10){animation-delay:600ms,-4100ms;animation-duration:.8s,5.3s}svg>:nth-child(11){animation-delay:660ms,-4510ms;animation-duration:.8s,6.0s}svg>:nth-child(12){animation-delay:720ms,-4920ms;animation-duration:.8s,4.6s}svg>:nth-child(13){animation-delay:780ms,-5330ms;animation-duration:.8s,5.3s}svg>:nth-child(14){animation-delay:840ms,-5740ms;animation-duration:.8s,6.0s}svg>:nth-child(15){animation-delay:900ms,-6150ms;animation-duration:.8s,4.6s}svg>:nth-child(16){animation-delay:960ms,-6560ms;animation-duration:.8s,5.3s}svg>:nth-child(17){animation-delay:1020ms,-6970ms;animation-duration:.8s,6.0s}svg>:nth-child(18){animation-delay:1080ms,-7380ms;animation-duration:.8s,4.6s}svg>:nth-child(19){animation-delay:1140ms,-7790ms;animation-duration:.8s,5.3s}svg>:nth-child(20){animation-delay:1200ms,-8200ms;animation-duration:.8s,6.0s}svg>:nth-child(21){animation-delay:1260ms,-8610ms;animation-duration:.8s,4.6s}svg>:nth-child(22){animation-delay:1320ms,-9020ms;animation-duration:.8s,5.3s}svg>:nth-child(23){animation-delay:1380ms,-9430ms;animation-duration:.8s,6.0s}svg>:nth-child(24){animation-delay:1440ms,-9840ms;animation-duration:.8s,4.6s}[fill="#ff7b42"],[stroke="#ff7b42"]{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}[stroke-dasharray]{animation:march 1.6s linear infinite}@keyframes pop{from{opacity:0;scale:.82;rotate:-3deg}}@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:.9deg}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.07;filter:drop-shadow(0 0 7px rgba(255,123,66,.6))}}@keyframes march{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <g id="versions" fill="#1e211e" stroke="#a7aaa2">
+      <rect x="40" y="70" width="80" height="100" rx="6"/>
+      <rect x="140" y="70" width="80" height="100" rx="6"/>
+      <rect x="240" y="70" width="80" height="100" rx="6"/>
+      <rect x="340" y="70" width="60" height="100" rx="6"/>
+      <rect x="40" y="190" width="80" height="100" rx="6"/>
+      <rect x="140" y="190" width="80" height="100" rx="6"/>
+      <rect x="240" y="190" width="80" height="100" rx="6"/>
+      <rect x="340" y="190" width="60" height="100" rx="6"/>
+      <rect x="40" y="310" width="80" height="100" rx="6"/>
+      <rect x="140" y="310" width="80" height="100" rx="6"/>
+    </g>
+    <g id="lines" stroke="#353833" fill="none">
+      <path d="M52 92 H108 M52 110 H96 M52 128 H108"/>
+      <path d="M152 92 H208 M152 110 H196 M152 128 H208"/>
+      <path d="M252 92 H308 M252 110 H296 M252 128 H308"/>
+      <path d="M352 92 H388 M352 110 H380"/>
+      <path d="M52 212 H108 M52 230 H96 M52 248 H108"/>
+      <path d="M252 212 H308 M252 230 H296 M252 248 H308"/>
+      <path d="M352 212 H388 M352 230 H380"/>
+      <path d="M52 332 H108 M52 350 H96 M52 368 H108"/>
+      <path d="M152 332 H208 M152 350 H196 M152 368 H208"/>
+    </g>
+    <g id="chosen">
+      <rect x="140" y="190" width="80" height="100" rx="6" fill="#1e211e" stroke="#ff7b42" stroke-width="3"/>
+      <path d="M152 212 H208 M152 230 H196 M152 248 H208" stroke="#f0eee7" fill="none"/>
+    </g>
+    <g id="loupe" fill="none">
+      <circle cx="300" cy="400" r="62" fill="#141615" fill-opacity="0.85" stroke="#a7aaa2" stroke-width="3"/>
+      <path d="M345 446 L400 510" stroke="#a7aaa2" stroke-width="5"/>
+      <path d="M272 400 L292 422 L330 378" stroke="#ff7b42" stroke-width="5"/>
+    </g>
+  </g>
+  <text x="40" y="470" font-size="14" font-weight="600" letter-spacing="3" fill="#f0eee7">TASTE</text>
+  <text x="40" y="492" font-size="12" letter-spacing="1" fill="#a7aaa2">TEN VERSIONS</text>
+</svg>

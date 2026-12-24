@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.34,1.56,.64,1) backwards,bob 5s ease-in-out infinite}svg>:nth-child(1){animation-delay:60ms,-410ms;animation-duration:.8s,5.3s}svg>:nth-child(2){animation-delay:120ms,-820ms;animation-duration:.8s,6.0s}svg>:nth-child(3){animation-delay:180ms,-1230ms;animation-duration:.8s,4.6s}svg>:nth-child(4){animation-delay:240ms,-1640ms;animation-duration:.8s,5.3s}svg>:nth-child(5){animation-delay:300ms,-2050ms;animation-duration:.8s,6.0s}svg>:nth-child(6){animation-delay:360ms,-2460ms;animation-duration:.8s,4.6s}svg>:nth-child(7){animation-delay:420ms,-2870ms;animation-duration:.8s,5.3s}svg>:nth-child(8){animation-delay:480ms,-3280ms;animation-duration:.8s,6.0s}svg>:nth-child(9){animation-delay:540ms,-3690ms;animation-duration:.8s,4.6s}svg>:nth-child(10){animation-delay:600ms,-4100ms;animation-duration:.8s,5.3s}svg>:nth-child(11){animation-delay:660ms,-4510ms;animation-duration:.8s,6.0s}svg>:nth-child(12){animation-delay:720ms,-4920ms;animation-duration:.8s,4.6s}svg>:nth-child(13){animation-delay:780ms,-5330ms;animation-duration:.8s,5.3s}svg>:nth-child(14){animation-delay:840ms,-5740ms;animation-duration:.8s,6.0s}svg>:nth-child(15){animation-delay:900ms,-6150ms;animation-duration:.8s,4.6s}svg>:nth-child(16){animation-delay:960ms,-6560ms;animation-duration:.8s,5.3s}svg>:nth-child(17){animation-delay:1020ms,-6970ms;animation-duration:.8s,6.0s}svg>:nth-child(18){animation-delay:1080ms,-7380ms;animation-duration:.8s,4.6s}svg>:nth-child(19){animation-delay:1140ms,-7790ms;animation-duration:.8s,5.3s}svg>:nth-child(20){animation-delay:1200ms,-8200ms;animation-duration:.8s,6.0s}svg>:nth-child(21){animation-delay:1260ms,-8610ms;animation-duration:.8s,4.6s}svg>:nth-child(22){animation-delay:1320ms,-9020ms;animation-duration:.8s,5.3s}svg>:nth-child(23){animation-delay:1380ms,-9430ms;animation-duration:.8s,6.0s}svg>:nth-child(24){animation-delay:1440ms,-9840ms;animation-duration:.8s,4.6s}[fill="#ff7b42"],[stroke="#ff7b42"]{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}[stroke-dasharray]{animation:march 1.6s linear infinite}@keyframes pop{from{opacity:0;scale:.82;rotate:-3deg}}@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:.9deg}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.07;filter:drop-shadow(0 0 7px rgba(255,123,66,.6))}}@keyframes march{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <path d="M170 60 L250 70 L270 130 L250 190 L262 260 L240 330 L260 400 L230 470 L250 540 L180 580 L150 520 L170 440 L150 360 L170 290 L146 220 L160 140Z" fill="#1e211e" stroke="#a7aaa2" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke-linecap="round" stroke-width="2.5" fill="none">
+    <g stroke="#a7aaa2">
+      <circle cx="200" cy="110" r="7" fill="#a7aaa2"/>
+      <path d="M214 110 H290" />
+      <circle cx="205" cy="250" r="7" fill="#a7aaa2"/>
+      <path d="M191 250 H120" />
+      <circle cx="215" cy="470" r="7" fill="#a7aaa2"/>
+      <path d="M229 470 H300" />
+      <circle cx="190" cy="530" r="7" fill="#a7aaa2"/>
+      <path d="M176 530 H110" />
+    </g>
+    <g stroke="#f0eee7" stroke-width="3">
+      <path d="M296 110 H340 M120 250 H80 M306 470 H350 M104 530 H70" stroke="#353833"/>
+    </g>
+    <g stroke="#ff7b42">
+      <circle cx="205" cy="340" r="22"/>
+      <path d="M227 340 H310"/>
+      <path d="M316 340 H380" stroke-width="3"/>
+    </g>
+  </g>
+  <g fill="#ff7b42" stroke="none">
+    <circle cx="198" cy="334" r="6"/>
+    <circle cx="212" cy="338" r="6"/>
+    <circle cx="204" cy="348" r="6"/>
+  </g>
+</svg>

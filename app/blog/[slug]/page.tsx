@@ -10,6 +10,7 @@ import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
+import CoverArt from "@/components/CoverArt";
 
 export const revalidate = 60;
 
@@ -165,13 +166,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           )}
         </header>
-        {mainImageUrl && (
+        {post.coverImage && !post.mainImage ? (
+          <div className="article-cover article-cover-art">
+            <CoverArt slug={post.slug.current} fallback={post.coverImage} priority />
+          </div>
+        ) : mainImageUrl && (
           <div className="article-cover">
             <Image
               src={mainImageUrl}
               alt={post.title}
               width={1200}
-              height={post.mainImage ? 600 : 630}
+              height={600}
               priority
             />
           </div>

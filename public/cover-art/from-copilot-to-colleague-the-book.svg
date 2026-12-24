@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.34,1.56,.64,1) backwards,bob 5s ease-in-out infinite}svg>:nth-child(1){animation-delay:60ms,-410ms;animation-duration:.8s,5.3s}svg>:nth-child(2){animation-delay:120ms,-820ms;animation-duration:.8s,6.0s}svg>:nth-child(3){animation-delay:180ms,-1230ms;animation-duration:.8s,4.6s}svg>:nth-child(4){animation-delay:240ms,-1640ms;animation-duration:.8s,5.3s}svg>:nth-child(5){animation-delay:300ms,-2050ms;animation-duration:.8s,6.0s}svg>:nth-child(6){animation-delay:360ms,-2460ms;animation-duration:.8s,4.6s}svg>:nth-child(7){animation-delay:420ms,-2870ms;animation-duration:.8s,5.3s}svg>:nth-child(8){animation-delay:480ms,-3280ms;animation-duration:.8s,6.0s}svg>:nth-child(9){animation-delay:540ms,-3690ms;animation-duration:.8s,4.6s}svg>:nth-child(10){animation-delay:600ms,-4100ms;animation-duration:.8s,5.3s}svg>:nth-child(11){animation-delay:660ms,-4510ms;animation-duration:.8s,6.0s}svg>:nth-child(12){animation-delay:720ms,-4920ms;animation-duration:.8s,4.6s}svg>:nth-child(13){animation-delay:780ms,-5330ms;animation-duration:.8s,5.3s}svg>:nth-child(14){animation-delay:840ms,-5740ms;animation-duration:.8s,6.0s}svg>:nth-child(15){animation-delay:900ms,-6150ms;animation-duration:.8s,4.6s}svg>:nth-child(16){animation-delay:960ms,-6560ms;animation-duration:.8s,5.3s}svg>:nth-child(17){animation-delay:1020ms,-6970ms;animation-duration:.8s,6.0s}svg>:nth-child(18){animation-delay:1080ms,-7380ms;animation-duration:.8s,4.6s}svg>:nth-child(19){animation-delay:1140ms,-7790ms;animation-duration:.8s,5.3s}svg>:nth-child(20){animation-delay:1200ms,-8200ms;animation-duration:.8s,6.0s}svg>:nth-child(21){animation-delay:1260ms,-8610ms;animation-duration:.8s,4.6s}svg>:nth-child(22){animation-delay:1320ms,-9020ms;animation-duration:.8s,5.3s}svg>:nth-child(23){animation-delay:1380ms,-9430ms;animation-duration:.8s,6.0s}svg>:nth-child(24){animation-delay:1440ms,-9840ms;animation-duration:.8s,4.6s}[fill="#ff7b42"],[stroke="#ff7b42"]{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}[stroke-dasharray]{animation:march 1.6s linear infinite}@keyframes pop{from{opacity:0;scale:.82;rotate:-3deg}}@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:.9deg}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.07;filter:drop-shadow(0 0 7px rgba(255,123,66,.6))}}@keyframes march{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <g fill="#1e211e" stroke="#353833">
+      <rect x="40" y="80" width="30" height="40" rx="4"/>
+      <rect x="74" y="80" width="30" height="40" rx="4"/>
+      <rect x="108" y="80" width="30" height="40" rx="4"/>
+      <rect x="142" y="80" width="30" height="40" rx="4"/>
+      <rect x="176" y="80" width="30" height="40" rx="4"/>
+      <rect x="210" y="80" width="30" height="40" rx="4"/>
+      <rect x="244" y="80" width="30" height="40" rx="4"/>
+      <rect x="278" y="80" width="30" height="40" rx="4"/>
+      <rect x="312" y="80" width="30" height="40" rx="4"/>
+      <rect x="346" y="80" width="30" height="40" rx="4"/>
+    </g>
+    <path d="M220 230 L50 270 V500 L220 460 Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M220 230 L390 270 V500 L220 460 Z" fill="#141615" stroke="#a7aaa2"/>
+    <g fill="none" stroke="#353833">
+      <path d="M80 310 L190 285 M80 340 L190 315 M80 370 L190 345 M80 400 L150 384"/>
+      <path d="M250 285 L360 310 M250 315 L360 340 M250 345 L360 370 M250 375 L320 391"/>
+    </g>
+    <path d="M300 335 L350 346" stroke="#a7aaa2" fill="none"/>
+    <path d="M220 230 V460" stroke="#f0eee7" fill="none"/>
+    <path d="M200 238 V318 L212 304 L224 318 V234 Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <path d="M50 500 L220 540 L390 500" fill="none" stroke="#f0eee7"/>
+  </g>
+</svg>

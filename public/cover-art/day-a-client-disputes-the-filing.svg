@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.34,1.56,.64,1) backwards,bob 5s ease-in-out infinite}svg>:nth-child(1){animation-delay:60ms,-410ms;animation-duration:.8s,5.3s}svg>:nth-child(2){animation-delay:120ms,-820ms;animation-duration:.8s,6.0s}svg>:nth-child(3){animation-delay:180ms,-1230ms;animation-duration:.8s,4.6s}svg>:nth-child(4){animation-delay:240ms,-1640ms;animation-duration:.8s,5.3s}svg>:nth-child(5){animation-delay:300ms,-2050ms;animation-duration:.8s,6.0s}svg>:nth-child(6){animation-delay:360ms,-2460ms;animation-duration:.8s,4.6s}svg>:nth-child(7){animation-delay:420ms,-2870ms;animation-duration:.8s,5.3s}svg>:nth-child(8){animation-delay:480ms,-3280ms;animation-duration:.8s,6.0s}svg>:nth-child(9){animation-delay:540ms,-3690ms;animation-duration:.8s,4.6s}svg>:nth-child(10){animation-delay:600ms,-4100ms;animation-duration:.8s,5.3s}svg>:nth-child(11){animation-delay:660ms,-4510ms;animation-duration:.8s,6.0s}svg>:nth-child(12){animation-delay:720ms,-4920ms;animation-duration:.8s,4.6s}svg>:nth-child(13){animation-delay:780ms,-5330ms;animation-duration:.8s,5.3s}svg>:nth-child(14){animation-delay:840ms,-5740ms;animation-duration:.8s,6.0s}svg>:nth-child(15){animation-delay:900ms,-6150ms;animation-duration:.8s,4.6s}svg>:nth-child(16){animation-delay:960ms,-6560ms;animation-duration:.8s,5.3s}svg>:nth-child(17){animation-delay:1020ms,-6970ms;animation-duration:.8s,6.0s}svg>:nth-child(18){animation-delay:1080ms,-7380ms;animation-duration:.8s,4.6s}svg>:nth-child(19){animation-delay:1140ms,-7790ms;animation-duration:.8s,5.3s}svg>:nth-child(20){animation-delay:1200ms,-8200ms;animation-duration:.8s,6.0s}svg>:nth-child(21){animation-delay:1260ms,-8610ms;animation-duration:.8s,4.6s}svg>:nth-child(22){animation-delay:1320ms,-9020ms;animation-duration:.8s,5.3s}svg>:nth-child(23){animation-delay:1380ms,-9430ms;animation-duration:.8s,6.0s}svg>:nth-child(24){animation-delay:1440ms,-9840ms;animation-duration:.8s,4.6s}[fill="#ff7b42"],[stroke="#ff7b42"]{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}[stroke-dasharray]{animation:march 1.6s linear infinite}@keyframes pop{from{opacity:0;scale:.82;rotate:-3deg}}@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:.9deg}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.07;filter:drop-shadow(0 0 7px rgba(255,123,66,.6))}}@keyframes march{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 80 V150 Q110 190 150 190 H290 Q330 190 330 230 V270 Q330 310 290 310 H150 Q110 310 110 350 V400" stroke="#353833" stroke-dasharray="3 10"/>
+    <g id="matter-files">
+      <rect x="70" y="56" width="80" height="48" rx="8" fill="#1e211e" stroke="#a7aaa2"/>
+      <path d="M84 74 H136 M84 88 H122" stroke="#a7aaa2"/>
+    </g>
+    <g id="validation-engine">
+      <circle cx="330" cy="250" r="30" fill="#1e211e" stroke="#a7aaa2"/>
+      <circle cx="330" cy="250" r="10" stroke="#a7aaa2"/>
+      <path d="M330 214 V224 M330 276 V286 M294 250 H304 M356 250 H366" stroke="#a7aaa2"/>
+    </g>
+    <g id="draft">
+      <rect x="70" y="380" width="80" height="64" rx="8" fill="#1e211e" stroke="#f0eee7"/>
+      <path d="M84 400 H136 M84 414 H136 M84 428 H116" stroke="#f0eee7"/>
+    </g>
+    <path d="M156 412 H240" stroke="#a7aaa2" stroke-dasharray="3 10"/>
+    <path d="M262 380 V460" stroke="#a7aaa2"/>
+    <g id="wall">
+      <rect x="262" y="380" width="14" height="80" rx="3" fill="#353833" stroke="#a7aaa2"/>
+    </g>
+    <g id="client">
+      <circle cx="350" cy="406" r="14" stroke="#353833"/>
+      <path d="M326 452 Q326 424 350 424 Q374 424 374 452Z" stroke="#353833"/>
+    </g>
+    <g id="lock">
+      <rect x="102" y="508" width="44" height="34" rx="6" fill="#141615" stroke="#ff7b42"/>
+      <path d="M112 508 V496 Q124 480 136 496 V508" stroke="#ff7b42"/>
+      <circle cx="124" cy="525" r="4" fill="#ff7b42" stroke="none"/>
+    </g>
+  </g>
+  <g font-size="12" letter-spacing="1.5" fill="#a7aaa2">
+    <text x="160" y="84">MATTER FILES</text>
+    <text x="330" y="204" text-anchor="middle">VALIDATION</text>
+    <text x="164" y="520">READ-ONLY</text>
+    <text x="164" y="538">TOKEN</text>
+    <text x="110" y="470">DRAFT</text>
+  </g>
+</svg>

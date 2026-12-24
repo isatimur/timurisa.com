@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .8s cubic-bezier(.34,1.56,.64,1) backwards,bob 5s ease-in-out infinite}svg>:nth-child(1){animation-delay:60ms,-410ms;animation-duration:.8s,5.3s}svg>:nth-child(2){animation-delay:120ms,-820ms;animation-duration:.8s,6.0s}svg>:nth-child(3){animation-delay:180ms,-1230ms;animation-duration:.8s,4.6s}svg>:nth-child(4){animation-delay:240ms,-1640ms;animation-duration:.8s,5.3s}svg>:nth-child(5){animation-delay:300ms,-2050ms;animation-duration:.8s,6.0s}svg>:nth-child(6){animation-delay:360ms,-2460ms;animation-duration:.8s,4.6s}svg>:nth-child(7){animation-delay:420ms,-2870ms;animation-duration:.8s,5.3s}svg>:nth-child(8){animation-delay:480ms,-3280ms;animation-duration:.8s,6.0s}svg>:nth-child(9){animation-delay:540ms,-3690ms;animation-duration:.8s,4.6s}svg>:nth-child(10){animation-delay:600ms,-4100ms;animation-duration:.8s,5.3s}svg>:nth-child(11){animation-delay:660ms,-4510ms;animation-duration:.8s,6.0s}svg>:nth-child(12){animation-delay:720ms,-4920ms;animation-duration:.8s,4.6s}svg>:nth-child(13){animation-delay:780ms,-5330ms;animation-duration:.8s,5.3s}svg>:nth-child(14){animation-delay:840ms,-5740ms;animation-duration:.8s,6.0s}svg>:nth-child(15){animation-delay:900ms,-6150ms;animation-duration:.8s,4.6s}svg>:nth-child(16){animation-delay:960ms,-6560ms;animation-duration:.8s,5.3s}svg>:nth-child(17){animation-delay:1020ms,-6970ms;animation-duration:.8s,6.0s}svg>:nth-child(18){animation-delay:1080ms,-7380ms;animation-duration:.8s,4.6s}svg>:nth-child(19){animation-delay:1140ms,-7790ms;animation-duration:.8s,5.3s}svg>:nth-child(20){animation-delay:1200ms,-8200ms;animation-duration:.8s,6.0s}svg>:nth-child(21){animation-delay:1260ms,-8610ms;animation-duration:.8s,4.6s}svg>:nth-child(22){animation-delay:1320ms,-9020ms;animation-duration:.8s,5.3s}svg>:nth-child(23){animation-delay:1380ms,-9430ms;animation-duration:.8s,6.0s}svg>:nth-child(24){animation-delay:1440ms,-9840ms;animation-duration:.8s,4.6s}[fill="#ff7b42"],[stroke="#ff7b42"]{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}[stroke-dasharray]{animation:march 1.6s linear infinite}@keyframes pop{from{opacity:0;scale:.82;rotate:-3deg}}@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:.9deg}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.07;filter:drop-shadow(0 0 7px rgba(255,123,66,.6))}}@keyframes march{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <g fill="#1e211e" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 330 L130 300 L310 300 L350 330Z"/>
+    <path d="M90 330 H350 V520 H90Z"/>
+    <path d="M150 390 H290 V440 H150Z" fill="#141615"/>
+  </g>
+  <g fill="#f0eee7" stroke="#353833" stroke-width="2" stroke-linejoin="round">
+    <path d="M140 308 L158 232 L206 242 L190 316Z"/>
+    <path d="M232 316 L240 224 L292 228 L284 316Z"/>
+  </g>
+  <g id="picked" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M178 316 L196 110 L318 124 L300 316Z" fill="#ff7b42" stroke="#ff7b42" stroke-width="2.5" transform="rotate(-6 240 220)"/>
+    <g fill="none" stroke="#141615" stroke-width="3">
+      <path d="M214 168 H290" transform="rotate(-6 240 220)"/>
+      <path d="M212 196 H278" transform="rotate(-6 240 220)"/>
+      <path d="M212 224 H270" transform="rotate(-6 240 220)"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round">
+    <path d="M110 150 V176 M97 163 H123"/>
+    <path d="M360 190 V210 M350 200 H370"/>
+    <path d="M350 80 V100 M340 90 H360"/>
+  </g>
+  <text x="220" y="425" font-size="14" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">NEW YEAR</text>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="#1e211e" stroke="#a7aaa2">
+    <circle cx="220" cy="560" r="10"/>
+    <path d="M210 560 L196 550 V570Z"/>
+    <path d="M230 560 L244 550 V570Z"/>
+  </g>
+</svg>
