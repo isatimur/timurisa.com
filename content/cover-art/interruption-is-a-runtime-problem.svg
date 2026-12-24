@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-width="3" fill="none">
+    <path d="M40 240 V260 M58 210 V290 M76 180 V320 M94 220 V280 M112 160 V340 M130 200 V300" stroke="#f0eee7"/>
+    <path d="M170 230 V250 M188 215 V265 M206 235 V245" stroke="#353833"/>
+    <path d="M150 110 V440" stroke="#ff7b42" stroke-width="3"/>
+    <g stroke-linejoin="round" stroke-width="2.5">
+      <rect x="40" y="420" width="100" height="56" rx="8" fill="#1e211e" stroke="#a7aaa2"/>
+      <rect x="170" y="420" width="100" height="56" rx="8" stroke="#353833" stroke-dasharray="2 8"/>
+      <rect x="300" y="420" width="100" height="56" rx="8" stroke="#353833" stroke-dasharray="2 8"/>
+    </g>
+    <path d="M140 448 H170 M270 448 H300" stroke="#353833" stroke-dasharray="2 8"/>
+    <path d="M70 490 V510" stroke="none"/>
+  </g>
+  <text x="90" y="454" font-size="12" text-anchor="middle" fill="#f0eee7">retrieval</text>
+  <text x="220" y="454" font-size="12" text-anchor="middle" fill="#a7aaa2">policy</text>
+  <text x="350" y="454" font-size="12" text-anchor="middle" fill="#a7aaa2">record</text>
+</svg>

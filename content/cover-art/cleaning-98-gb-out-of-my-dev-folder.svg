@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M30 560 H410" stroke="#a7aaa2"/>
+    <g id="before">
+      <rect x="50" y="90" width="120" height="470" rx="6" fill="#1e211e" stroke="#a7aaa2"/>
+      <path d="M50 150 H170 M50 210 H170 M50 270 H170 M50 330 H170 M50 390 H170 M50 450 H170" stroke="#353833"/>
+      <path d="M50 450 H170" stroke="#353833"/>
+    </g>
+    <g id="removed">
+      <rect x="250" y="90" width="120" height="365" rx="6" fill="none" stroke="#a7aaa2" stroke-dasharray="8 8"/>
+      <path d="M265 120 L355 425 M355 120 L265 425" stroke="#353833"/>
+    </g>
+    <g id="after">
+      <rect x="250" y="455" width="120" height="105" rx="6" fill="#ff7b42" stroke="#ff7b42"/>
+    </g>
+    <path d="M178 250 H242 M232 240 L242 250 L232 260" fill="none" stroke="#a7aaa2"/>
+  </g>
+  <text x="110" y="590" font-size="16" font-weight="700" text-anchor="middle" fill="#f0eee7">98 GB</text>
+  <text x="310" y="590" font-size="16" font-weight="700" text-anchor="middle" fill="#ff7b42">21 GB</text>
+  <rect x="270" y="248" width="80" height="30" rx="6" fill="#141615"/>
+  <text x="310" y="270" font-size="14" font-weight="600" letter-spacing="1" text-anchor="middle" fill="#a7aaa2">77 GB</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="100" y="70" width="240" height="340" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M130 110 H260" stroke="#f0eee7" fill="none"/>
+    <path d="M130 146 H310 M130 172 H290 M130 198 H310 M130 224 H260 M130 250 H300" stroke="#353833" fill="none"/>
+    <path d="M130 360 H310" stroke="#a7aaa2" fill="none"/>
+    <path d="M136 342 C150 310 160 350 172 332 C184 314 190 350 204 336 C216 322 224 346 240 330" stroke="#ff7b42" stroke-width="3" fill="none"/>
+    <path d="M220 410 V470" stroke="#353833" stroke-dasharray="2 8" fill="none"/>
+    <path d="M70 500 H370" stroke="#a7aaa2" fill="none"/>
+    <circle cx="70" cy="500" r="8" fill="#a7aaa2" stroke="none"/>
+    <circle cx="370" cy="500" r="8" fill="#141615" stroke="#a7aaa2"/>
+    <text x="220" y="550" font-size="14" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">six months</text>
+  </g>
+</svg>

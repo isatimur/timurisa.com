@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 230 H410" stroke="#a7aaa2" fill="none"/>
+    <path d="M30 244 Q80 256 130 244 T230 244 T330 244 T410 244" stroke="#353833" fill="none"/>
+    <path d="M30 230 H410 V590 H30Z" fill="#1e211e" stroke="none" opacity="0.6"/>
+    <path d="M30 230 H410" stroke="#a7aaa2" fill="none"/>
+    <path d="M168 230 L196 150 L218 118 L244 160 L268 230Z" fill="#f0eee7" stroke="#a7aaa2"/>
+    <path d="M168 230 L90 330 L110 430 L190 520 L270 540 L340 470 L360 360 L268 230Z" fill="#141615" stroke="#a7aaa2" stroke-dasharray="10 8"/>
+    <path d="M218 118 V90" stroke="#ff7b42" fill="none"/>
+    <path d="M218 90 L246 98 L218 106Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <g fill="none" stroke="#353833">
+      <path d="M150 290 H230 M130 330 H300 M150 372 H250 M170 414 H320 M200 456 H280"/>
+    </g>
+    <g fill="none" stroke="#a7aaa2">
+      <path d="M150 290 H170 M130 330 H160 M150 372 H178 M170 414 H196 M200 456 H220"/>
+    </g>
+  </g>
+  <g font-size="12" letter-spacing="2" fill="#a7aaa2">
+    <text x="296" y="222" text-anchor="start">SMALL TASK</text>
+  </g>
+  <text x="220" y="578" font-size="12" letter-spacing="3" text-anchor="middle" fill="#f0eee7">HIDDEN</text>
+</svg>

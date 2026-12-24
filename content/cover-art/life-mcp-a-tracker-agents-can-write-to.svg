@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M90 70 H350 A10 10 0 0 1 360 80 V130 A10 10 0 0 1 350 140 H150 L120 168 V140 H90 A10 10 0 0 1 80 130 V80 A10 10 0 0 1 90 70 Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M110 100 H280 M110 120 H220" stroke="#353833" fill="none"/>
+    <path d="M220 168 V210 M212 202 L220 210 L228 202" fill="none" stroke="#a7aaa2"/>
+    <rect x="40" y="210" width="360" height="70" rx="10" fill="#141615" stroke="#353833"/>
+    <g fill="#1e211e" stroke="#a7aaa2">
+      <rect x="56" y="231" width="28" height="28" rx="5"/>
+      <rect x="94" y="231" width="28" height="28" rx="5"/>
+      <rect x="132" y="231" width="28" height="28" rx="5"/>
+      <rect x="170" y="231" width="28" height="28" rx="5"/>
+      <rect x="208" y="231" width="28" height="28" rx="5"/>
+      <rect x="246" y="231" width="28" height="28" rx="5"/>
+      <rect x="284" y="231" width="28" height="28" rx="5"/>
+      <rect x="322" y="231" width="28" height="28" rx="5"/>
+    </g>
+    <path d="M220 280 V320 M212 312 L220 320 L228 312" fill="none" stroke="#a7aaa2"/>
+    <path d="M220 330 L270 348 V390 C270 420 245 438 220 448 C195 438 170 420 170 390 V348 Z" fill="#1e211e" stroke="#ff7b42" stroke-width="3"/>
+    <path d="M198 392 L213 407 L242 374" fill="none" stroke="#ff7b42" stroke-width="3"/>
+    <path d="M220 448 V470" fill="none" stroke="#a7aaa2"/>
+    <g fill="#1e211e" stroke="#a7aaa2">
+      <path d="M60 495 V540 A50 14 0 0 0 160 540 V495"/>
+      <path d="M170 495 V540 A50 14 0 0 0 270 540 V495"/>
+      <path d="M280 495 V540 A50 14 0 0 0 380 540 V495"/>
+    </g>
+    <g fill="#141615" stroke="#a7aaa2">
+      <ellipse cx="110" cy="495" rx="50" ry="14"/>
+      <ellipse cx="220" cy="495" rx="50" ry="14"/>
+      <ellipse cx="330" cy="495" rx="50" ry="14"/>
+    </g>
+  </g>
+</svg>

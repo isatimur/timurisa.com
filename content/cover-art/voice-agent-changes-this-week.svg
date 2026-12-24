@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <path d="M50 200 V240 M64 180 V260 M78 150 V290 M92 190 V250 M106 170 V270 M120 205 V235" stroke="#f0eee7"/>
+    <path d="M320 200 V240 M334 160 V280 M348 130 V310 M362 170 V270 M376 190 V250 M390 205 V235" stroke="#a7aaa2"/>
+    <path d="M178 210 V230 M192 195 V245 M206 205 V235" stroke="#ff7b42"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M50 380 H390" stroke="#353833"/>
+    <path d="M50 370 V390 M390 370 V390 M120 372 V388 M320 372 V388" stroke="#a7aaa2"/>
+    <path d="M120 440 H320" stroke="#ff7b42"/>
+    <path d="M132 428 L120 440 L132 452 M308 428 L320 440 L308 452" stroke="#ff7b42"/>
+    <path d="M50 380 H120 M320 380 H390" stroke="#f0eee7" stroke-width="3"/>
+    <circle cx="220" cy="505" r="36" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M220 485 V505 L234 515" stroke="#f0eee7"/>
+  </g>
+  <text x="220" y="575" font-size="16" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#f0eee7">P95</text>
+</svg>

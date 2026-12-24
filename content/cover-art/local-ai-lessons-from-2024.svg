@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="50" y="130" width="340" height="250" rx="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <rect x="66" y="146" width="308" height="218" rx="6" fill="#141615" stroke="#353833"/>
+    <path d="M30 400 H410 L394 430 H46Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M190 414 H250" stroke="#353833"/>
+    <g id="document">
+      <rect x="84" y="190" width="76" height="100" rx="4" fill="#1e211e" stroke="#a7aaa2"/>
+      <path d="M96 210 H148 M96 226 H148 M96 258 H148 M96 274 H128" stroke="#353833"/>
+      <path d="M96 242 H148" stroke="#f0eee7"/>
+    </g>
+    <path d="M168 240 H190 M182 232 L190 240 L182 248" stroke="#a7aaa2"/>
+    <g id="chip">
+      <rect x="198" y="212" width="56" height="56" rx="8" fill="#1e211e" stroke="#a7aaa2"/>
+      <rect x="212" y="226" width="28" height="28" rx="3" stroke="#353833"/>
+      <path d="M210 212 V202 M226 212 V202 M242 212 V202 M210 268 V278 M226 268 V278 M242 268 V278 M198 226 H188 M198 254 H188 M254 226 H264 M254 254 H264" stroke="#a7aaa2"/>
+    </g>
+    <path d="M276 240 H298 M290 232 L298 240 L290 248" stroke="#a7aaa2"/>
+    <g id="person">
+      <circle cx="334" cy="216" r="14" stroke="#f0eee7"/>
+      <path d="M306 276 Q306 242 334 242 Q362 242 362 276Z" stroke="#f0eee7"/>
+      <circle cx="356" cy="198" r="12" fill="#141615" stroke="#ff7b42"/>
+      <path d="M350 198 L355 203 L363 193" stroke="#ff7b42"/>
+    </g>
+  </g>
+  <text x="226" y="304" font-size="12" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">LOCAL</text>
+  <text x="220" y="500" font-size="14" letter-spacing="3" text-anchor="middle" fill="#f0eee7">2024</text>
+</svg>

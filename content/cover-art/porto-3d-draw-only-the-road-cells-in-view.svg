@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke="none" fill="#353833">
+    <rect x="100" y="90" width="240" height="96"/>
+    <rect x="100" y="186" width="240" height="48"/>
+    <rect x="148" y="186" width="144" height="192"/>
+    <rect x="196" y="378" width="48" height="96"/>
+  </g>
+  <g fill="none" stroke="#141615" stroke-width="2" stroke-linecap="round">
+    <path d="M52 138 H388 M52 186 H388 M52 234 H388 M52 282 H388 M52 330 H388 M52 378 H388 M52 426 H388"/>
+    <path d="M100 90 V474 M148 90 V474 M196 90 V474 M244 90 V474 M292 90 V474 M340 90 V474"/>
+  </g>
+  <g fill="none" stroke="#353833" stroke-width="2" stroke-linecap="round">
+    <rect x="52" y="90" width="336" height="384"/>
+    <path d="M52 138 H100 M340 138 H388 M52 186 H100 M340 186 H388 M52 234 H148 M292 234 H388 M52 282 H148 M292 282 H388 M52 330 H148 M292 330 H388 M52 378 H148 M292 378 H388 M52 426 H196 M244 426 H388"/>
+    <path d="M52 90 V474 M388 90 V474 M148 378 V474 M292 378 V474 M100 90 V186 M340 90 V186 M196 474 V378"/>
+  </g>
+  <g fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round">
+    <path d="M52 210 Q150 270 230 200 T388 250"/>
+    <path d="M180 90 Q210 250 232 474"/>
+  </g>
+  <g fill="none" stroke="#ff7b42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 540 L82 90 M220 540 L358 90"/>
+    <circle cx="220" cy="552" r="14" fill="#1e211e"/>
+    <path d="M206 552 H234" stroke-width="2.5"/>
+  </g>
+</svg>

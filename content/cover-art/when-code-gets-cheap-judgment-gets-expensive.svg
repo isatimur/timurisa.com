@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <g id="versions" fill="#1e211e" stroke="#a7aaa2">
+      <rect x="40" y="70" width="80" height="100" rx="6"/>
+      <rect x="140" y="70" width="80" height="100" rx="6"/>
+      <rect x="240" y="70" width="80" height="100" rx="6"/>
+      <rect x="340" y="70" width="60" height="100" rx="6"/>
+      <rect x="40" y="190" width="80" height="100" rx="6"/>
+      <rect x="140" y="190" width="80" height="100" rx="6"/>
+      <rect x="240" y="190" width="80" height="100" rx="6"/>
+      <rect x="340" y="190" width="60" height="100" rx="6"/>
+      <rect x="40" y="310" width="80" height="100" rx="6"/>
+      <rect x="140" y="310" width="80" height="100" rx="6"/>
+    </g>
+    <g id="lines" stroke="#353833" fill="none">
+      <path d="M52 92 H108 M52 110 H96 M52 128 H108"/>
+      <path d="M152 92 H208 M152 110 H196 M152 128 H208"/>
+      <path d="M252 92 H308 M252 110 H296 M252 128 H308"/>
+      <path d="M352 92 H388 M352 110 H380"/>
+      <path d="M52 212 H108 M52 230 H96 M52 248 H108"/>
+      <path d="M252 212 H308 M252 230 H296 M252 248 H308"/>
+      <path d="M352 212 H388 M352 230 H380"/>
+      <path d="M52 332 H108 M52 350 H96 M52 368 H108"/>
+      <path d="M152 332 H208 M152 350 H196 M152 368 H208"/>
+    </g>
+    <g id="chosen">
+      <rect x="140" y="190" width="80" height="100" rx="6" fill="#1e211e" stroke="#ff7b42" stroke-width="3"/>
+      <path d="M152 212 H208 M152 230 H196 M152 248 H208" stroke="#f0eee7" fill="none"/>
+    </g>
+    <g id="loupe" fill="none">
+      <circle cx="300" cy="400" r="62" fill="#141615" fill-opacity="0.85" stroke="#a7aaa2" stroke-width="3"/>
+      <path d="M345 446 L400 510" stroke="#a7aaa2" stroke-width="5"/>
+      <path d="M272 400 L292 422 L330 378" stroke="#ff7b42" stroke-width="5"/>
+    </g>
+  </g>
+  <text x="40" y="470" font-size="14" font-weight="600" letter-spacing="3" fill="#f0eee7">TASTE</text>
+  <text x="40" y="492" font-size="12" letter-spacing="1" fill="#a7aaa2">TEN VERSIONS</text>
+</svg>

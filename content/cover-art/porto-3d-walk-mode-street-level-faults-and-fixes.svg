@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 230 H90 V250 H150 V270 H210 V290 H270 V310 H330 V330 H410" stroke="#a7aaa2"/>
+    <path d="M30 230 H90 V250 H150 V270 H210 V290 H270 V310 H330 V330 H410 V360 H30Z" fill="#1e211e" stroke="none"/>
+    <path d="M30 230 H90 V250 H150 V270 H210 V290 H270 V310 H330 V330 H410" stroke="#a7aaa2"/>
+    <path d="M30 230 L410 330" stroke="#ff7b42"/>
+    <circle cx="80" cy="190" r="8" fill="#f0eee7" stroke="none"/>
+    <path d="M80 198 V228" stroke="#f0eee7"/>
+    <path d="M80 190 H140" stroke="#a7aaa2" stroke-dasharray="2 8"/>
+    <path d="M30 470 H410" stroke="#353833"/>
+    <path d="M30 470 C120 470 150 410 220 410 C290 410 320 470 410 470" stroke="#a7aaa2"/>
+    <path d="M30 520 H410" stroke="#ff7b42"/>
+    <path d="M30 590 H410" stroke="#353833" stroke-dasharray="2 8"/>
+    <path d="M220 420 V460" stroke="#a7aaa2" stroke-dasharray="2 8"/>
+    <path d="M214 452 L220 460 L226 452" stroke="#a7aaa2"/>
+  </g>
+</svg>

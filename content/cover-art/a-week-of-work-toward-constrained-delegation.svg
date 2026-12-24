@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M60 280 A160 160 0 0 1 380 280" stroke="#353833" stroke-width="14"/>
+    <path d="M60 280 A160 160 0 0 1 140 141" stroke="#a7aaa2" stroke-width="14"/>
+    <path d="M220 280 L300 160" stroke="#ff7b42" stroke-width="4"/>
+    <circle cx="220" cy="280" r="14" fill="#1e211e" stroke="#ff7b42"/>
+    <path d="M60 310 H380" stroke="#353833"/>
+  </g>
+  <text x="220" y="345" font-size="14" letter-spacing="3" text-anchor="middle" fill="#a7aaa2">AUTONOMY DIAL</text>
+  <g stroke-linejoin="round" stroke-width="2.5" fill="#1e211e">
+    <path d="M70 400 L220 440 L370 400 L220 360Z" stroke="#a7aaa2"/>
+    <path d="M70 400 V420 L220 460 V440Z" stroke="#a7aaa2" fill="#141615"/>
+    <path d="M370 400 V420 L220 460 V440Z" stroke="#a7aaa2" fill="#141615"/>
+    <path d="M70 440 L220 480 L370 440 L220 400Z" stroke="#a7aaa2"/>
+    <path d="M70 440 V460 L220 500 V480Z" stroke="#a7aaa2" fill="#141615"/>
+    <path d="M370 440 V460 L220 500 V480Z" stroke="#a7aaa2" fill="#141615"/>
+    <path d="M70 480 L220 520 L370 480 L220 440Z" stroke="#a7aaa2"/>
+    <path d="M70 480 V500 L220 540 V520Z" stroke="#a7aaa2" fill="#141615"/>
+    <path d="M370 480 V500 L220 540 V520Z" stroke="#a7aaa2" fill="#141615"/>
+  </g>
+  <g stroke-linejoin="round" stroke-width="2.5">
+    <path d="M70 520 L220 560 L370 520 L220 480Z" stroke="#ff7b42" fill="#1e211e"/>
+    <path d="M70 520 V535 L220 575 V560Z" stroke="#ff7b42" fill="#141615"/>
+    <path d="M370 520 V535 L220 575 V560Z" stroke="#ff7b42" fill="#141615"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="60" y="80" width="320" height="190" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <g fill="none" stroke="#353833">
+      <path d="M84 116 H200 M84 142 H260 M84 168 H220"/>
+    </g>
+    <path d="M84 194 H250" stroke="#f0eee7" fill="none"/>
+    <g fill="none" stroke="#f0eee7">
+      <path d="M92 236 L102 246 L120 224"/>
+      <path d="M172 236 L182 246 L200 224"/>
+      <path d="M252 236 L262 246 L280 224"/>
+    </g>
+    <path d="M220 270 V320 M212 312 L220 320 L228 312" fill="none" stroke="#a7aaa2"/>
+    <text x="60" y="352" font-size="14" letter-spacing="2" fill="#a7aaa2">BACKFILLS</text>
+    <g fill="#a7aaa2" stroke="none">
+      <rect x="60" y="372" width="320" height="16" rx="8"/>
+      <rect x="60" y="404" width="320" height="16" rx="8"/>
+    </g>
+    <rect x="60" y="436" width="320" height="16" rx="8" fill="#141615" stroke="#353833"/>
+    <rect x="60" y="436" width="130" height="16" rx="8" fill="#ff7b42" stroke="none"/>
+    <path d="M232 428 V460 M252 428 V460" stroke="#ff7b42" fill="none"/>
+    <rect x="60" y="468" width="320" height="16" rx="8" fill="#141615" stroke="#353833"/>
+    <rect x="60" y="500" width="320" height="16" rx="8" fill="#141615" stroke="#353833"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 80 V150 Q110 190 150 190 H290 Q330 190 330 230 V270 Q330 310 290 310 H150 Q110 310 110 350 V400" stroke="#353833" stroke-dasharray="3 10"/>
+    <g id="matter-files">
+      <rect x="70" y="56" width="80" height="48" rx="8" fill="#1e211e" stroke="#a7aaa2"/>
+      <path d="M84 74 H136 M84 88 H122" stroke="#a7aaa2"/>
+    </g>
+    <g id="validation-engine">
+      <circle cx="330" cy="250" r="30" fill="#1e211e" stroke="#a7aaa2"/>
+      <circle cx="330" cy="250" r="10" stroke="#a7aaa2"/>
+      <path d="M330 214 V224 M330 276 V286 M294 250 H304 M356 250 H366" stroke="#a7aaa2"/>
+    </g>
+    <g id="draft">
+      <rect x="70" y="380" width="80" height="64" rx="8" fill="#1e211e" stroke="#f0eee7"/>
+      <path d="M84 400 H136 M84 414 H136 M84 428 H116" stroke="#f0eee7"/>
+    </g>
+    <path d="M156 412 H240" stroke="#a7aaa2" stroke-dasharray="3 10"/>
+    <path d="M262 380 V460" stroke="#a7aaa2"/>
+    <g id="wall">
+      <rect x="262" y="380" width="14" height="80" rx="3" fill="#353833" stroke="#a7aaa2"/>
+    </g>
+    <g id="client">
+      <circle cx="350" cy="406" r="14" stroke="#353833"/>
+      <path d="M326 452 Q326 424 350 424 Q374 424 374 452Z" stroke="#353833"/>
+    </g>
+    <g id="lock">
+      <rect x="102" y="508" width="44" height="34" rx="6" fill="#141615" stroke="#ff7b42"/>
+      <path d="M112 508 V496 Q124 480 136 496 V508" stroke="#ff7b42"/>
+      <circle cx="124" cy="525" r="4" fill="#ff7b42" stroke="none"/>
+    </g>
+  </g>
+  <g font-size="12" letter-spacing="1.5" fill="#a7aaa2">
+    <text x="160" y="84">MATTER FILES</text>
+    <text x="330" y="204" text-anchor="middle">VALIDATION</text>
+    <text x="164" y="520">READ-ONLY</text>
+    <text x="164" y="538">TOKEN</text>
+    <text x="110" y="470">DRAFT</text>
+  </g>
+</svg>

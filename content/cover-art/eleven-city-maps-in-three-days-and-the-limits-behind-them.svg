@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <g fill="#1e211e" stroke="#a7aaa2">
+      <path d="M75 150 L120 172 L75 194 L30 172 Z"/>
+      <path d="M175 150 L220 172 L175 194 L130 172 Z"/>
+      <path d="M275 150 L320 172 L275 194 L230 172 Z"/>
+      <path d="M375 150 L420 172 L375 194 L330 172 Z"/>
+      <path d="M75 260 L120 282 L75 304 L30 282 Z"/>
+      <path d="M175 260 L220 282 L175 304 L130 282 Z"/>
+      <path d="M275 260 L320 282 L275 304 L230 282 Z"/>
+      <path d="M375 260 L420 282 L375 304 L330 282 Z"/>
+      <path d="M125 370 L170 392 L125 414 L80 392 Z"/>
+      <path d="M225 370 L270 392 L225 414 L180 392 Z"/>
+    </g>
+    <path d="M325 370 L370 392 L325 414 L280 392 Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <g fill="#353833" stroke="#f0eee7">
+      <path d="M65 168 V148 H85 V168 Z"/>
+      <path d="M165 168 V140 H185 V168 Z"/>
+      <path d="M265 168 V152 H285 V168 Z"/>
+      <path d="M365 168 V144 H385 V168 Z"/>
+      <path d="M65 278 V256 H85 V278 Z"/>
+      <path d="M165 278 V250 H185 V278 Z"/>
+      <path d="M265 278 V258 H285 V278 Z"/>
+      <path d="M365 278 V248 H385 V278 Z"/>
+      <path d="M115 388 V362 H135 V388 Z"/>
+      <path d="M215 388 V356 H235 V388 Z"/>
+    </g>
+    <g fill="#1e211e" stroke="#a7aaa2">
+      <rect x="40" y="480" width="80" height="40" rx="6"/>
+      <rect x="130" y="480" width="80" height="40" rx="6"/>
+      <rect x="220" y="480" width="80" height="40" rx="6"/>
+      <rect x="310" y="480" width="80" height="40" rx="6"/>
+    </g>
+    <path d="M40 555 H390" stroke="#353833" fill="none"/>
+  </g>
+</svg>

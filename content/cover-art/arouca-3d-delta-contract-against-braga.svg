@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <text x="40" y="110" font-size="40" font-weight="700" fill="#a7aaa2">15</text>
+    <rect x="40" y="130" width="61" height="34" rx="4" fill="#1e211e" stroke="#a7aaa2"/>
+    <text x="104" y="156" font-size="12" letter-spacing="2" fill="#a7aaa2">IDENTICAL</text>
+    <text x="40" y="270" font-size="56" font-weight="700" fill="#ff7b42">88</text>
+    <rect x="40" y="290" width="360" height="34" rx="4" fill="#292727" stroke="#ff7b42"/>
+    <path d="M40 307 H400" stroke="#ff7b42" stroke-dasharray="3 9" fill="none"/>
+    <text x="40" y="350" font-size="12" letter-spacing="2" fill="#a7aaa2">SHARED FILES DIFFER</text>
+    <text x="40" y="450" font-size="40" font-weight="700" fill="#f0eee7">62</text>
+    <rect x="40" y="470" width="250" height="34" rx="4" fill="#141615" stroke="#a7aaa2" stroke-dasharray="3 8"/>
+    <text x="40" y="530" font-size="12" letter-spacing="2" fill="#a7aaa2">ONLY IN BRAGA</text>
+  </g>
+</svg>

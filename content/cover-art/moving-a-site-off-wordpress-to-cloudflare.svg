@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="40" y="60" width="110" height="80" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M56 84 H120 M56 102 H134 M56 120 H100" stroke="#353833" stroke-width="2"/>
+    <path d="M40 60 L150 140 M150 60 L40 140" stroke="#353833" stroke-width="2"/>
+    <path d="M170 100 H250"/>
+    <path d="M240 92 L250 100 L240 108"/>
+    <path d="M290 130 Q270 130 272 112 Q274 92 296 94 Q304 70 332 74 Q362 78 360 104 Q392 104 390 128 Q388 140 368 140 H296 Q290 140 290 130Z" fill="#1e211e" stroke="#f0eee7"/>
+    <path d="M330 90 L318 122 H334 L326 138" stroke="#ff7b42"/>
+    <path d="M110 400 A110 110 0 1 1 330 400" stroke="#353833" stroke-width="12"/>
+    <path d="M110 400 A110 110 0 0 1 313 340" stroke="#ff7b42" stroke-width="12"/>
+  </g>
+  <text x="220" y="410" font-size="64" font-weight="700" text-anchor="middle" fill="#f0eee7">93</text>
+  <text x="220" y="450" font-size="14" letter-spacing="3" text-anchor="middle" fill="#a7aaa2">PAGESPEED</text>
+  <g fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round">
+    <path d="M110 520 H330"/>
+    <path d="M150 548 H290"/>
+  </g>
+</svg>
