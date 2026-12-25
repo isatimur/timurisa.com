@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.34,1.56,.64,1) backwards,sway 4s ease-in-out infinite}svg>:nth-child(1){animation-delay:55ms,-410ms;animation-duration:.9s,3.95s}svg>:nth-child(2){animation-delay:110ms,-820ms;animation-duration:.9s,4.50s}svg>:nth-child(3){animation-delay:165ms,-1230ms;animation-duration:.9s,5.05s}svg>:nth-child(4){animation-delay:220ms,-1640ms;animation-duration:.9s,3.40s}svg>:nth-child(5){animation-delay:275ms,-2050ms;animation-duration:.9s,3.95s}svg>:nth-child(6){animation-delay:330ms,-2460ms;animation-duration:.9s,4.50s}svg>:nth-child(7){animation-delay:385ms,-2870ms;animation-duration:.9s,5.05s}svg>:nth-child(8){animation-delay:440ms,-3280ms;animation-duration:.9s,3.40s}svg>:nth-child(9){animation-delay:495ms,-3690ms;animation-duration:.9s,3.95s}svg>:nth-child(10){animation-delay:550ms,-4100ms;animation-duration:.9s,4.50s}svg>:nth-child(11){animation-delay:605ms,-4510ms;animation-duration:.9s,5.05s}svg>:nth-child(12){animation-delay:660ms,-4920ms;animation-duration:.9s,3.40s}svg>:nth-child(13){animation-delay:715ms,-5330ms;animation-duration:.9s,3.95s}svg>:nth-child(14){animation-delay:770ms,-5740ms;animation-duration:.9s,4.50s}svg>:nth-child(15){animation-delay:825ms,-6150ms;animation-duration:.9s,5.05s}svg>:nth-child(16){animation-delay:880ms,-6560ms;animation-duration:.9s,3.40s}svg>:nth-child(17){animation-delay:935ms,-6970ms;animation-duration:.9s,3.95s}svg>:nth-child(18){animation-delay:990ms,-7380ms;animation-duration:.9s,4.50s}svg>:nth-child(19){animation-delay:1045ms,-7790ms;animation-duration:.9s,5.05s}svg>:nth-child(20){animation-delay:1100ms,-8200ms;animation-duration:.9s,3.40s}svg>:nth-child(21){animation-delay:1155ms,-8610ms;animation-duration:.9s,3.95s}svg>:nth-child(22){animation-delay:1210ms,-9020ms;animation-duration:.9s,4.50s}svg>:nth-child(23){animation-delay:1265ms,-9430ms;animation-duration:.9s,5.05s}svg>:nth-child(24){animation-delay:1320ms,-9840ms;animation-duration:.9s,3.40s}[fill="#ff7b42"],[stroke="#ff7b42"]{animation:pulse 2s ease-in-out infinite}[stroke-dasharray]{animation:march 1.2s linear infinite}svg>.spark{animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{opacity:0;scale:.5 1.3;rotate:-8deg;translate:0 24px}60%{opacity:1;scale:1.12 .9;rotate:2deg;translate:0 -6px}100%{scale:1;rotate:0deg;translate:0 0}}@keyframes hop{0%,100%{translate:0 0;scale:1 1}18%{translate:0 0;scale:1.06 .92}45%{translate:0 -13px;scale:.97 1.05}70%{translate:0 0;scale:1.04 .95}85%{scale:.99 1.01}}@keyframes wiggle{0%,100%{rotate:0deg}20%{rotate:-3.2deg}40%{rotate:2.6deg}60%{rotate:-1.6deg}80%{rotate:1deg}}@keyframes sway{0%,100%{translate:-7px 0;rotate:-1.4deg}50%{translate:7px -4px;rotate:1.4deg}}@keyframes jelly{0%,100%{scale:1 1}25%{scale:1.07 .94}50%{scale:.95 1.06}75%{scale:1.04 .97}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.1;filter:drop-shadow(0 0 9px rgba(255,123,66,.75))}}@keyframes march{to{stroke-dashoffset:-18}}@keyframes twinkle{0%,100%{opacity:0;scale:0;rotate:0deg}50%{opacity:1;scale:1;rotate:90deg}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.spark{display:none}}</style>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g id="defects-top" fill="#a7aaa2" stroke="none">
+      <circle cx="80" cy="70" r="7"/>
+      <circle cx="130" cy="96" r="7"/>
+      <circle cx="180" cy="66" r="7"/>
+      <circle cx="240" cy="100" r="7"/>
+      <circle cx="290" cy="70" r="7"/>
+      <circle cx="340" cy="96" r="7"/>
+      <circle cx="116" cy="140" r="7"/>
+      <circle cx="210" cy="140" r="7"/>
+      <circle cx="310" cy="138" r="7"/>
+    </g>
+    <g id="gate-linters">
+      <path d="M30 190 H170 M270 190 H410" stroke="#a7aaa2"/>
+    </g>
+    <g fill="#a7aaa2" stroke="none">
+      <circle cx="190" cy="226" r="7"/>
+      <circle cx="250" cy="234" r="7"/>
+      <circle cx="220" cy="262" r="7"/>
+    </g>
+    <g id="gate-tests">
+      <path d="M30 310 H120 M200 310 H410" stroke="#a7aaa2"/>
+    </g>
+    <g fill="#a7aaa2" stroke="none">
+      <circle cx="140" cy="346" r="7"/>
+      <circle cx="176" cy="368" r="7"/>
+    </g>
+    <g id="gate-review">
+      <path d="M30 430 H200 M240 430 H410" stroke="#a7aaa2"/>
+    </g>
+    <circle cx="220" cy="468" r="9" fill="#ff7b42" stroke="none"/>
+    <path d="M220 480 V540 M210 530 L220 540 L230 530" stroke="#ff7b42"/>
+    <g id="caught">
+      <circle cx="300" cy="400" r="9" stroke="#a7aaa2"/>
+      <path d="M294 394 L306 406 M306 394 L294 406" stroke="#a7aaa2"/>
+    </g>
+  </g>
+  <g font-size="12" letter-spacing="2" fill="#a7aaa2">
+    <text x="30" y="178">LINTERS</text>
+    <text x="30" y="298">TESTS</text>
+    <text x="30" y="418">REVIEW</text>
+  </g>
+<path class="spark" fill="#ff7b42" style="animation-delay:-0.52s;animation-duration:2.58s" d="M215.0 150.7L218.1 158.8L226.1 161.9L218.1 165.0L215.0 173.0L211.9 165.0L203.9 161.9L211.9 158.8Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-2.07s;animation-duration:2.25s" d="M318.3 360.1L320.3 365.0L325.2 366.9L320.3 368.8L318.3 373.7L316.4 368.8L311.5 366.9L316.4 365.0Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-0.86s;animation-duration:3.20s" d="M103.5 557.6L105.2 561.9L109.5 563.6L105.2 565.2L103.5 569.5L101.9 565.2L97.6 563.6L101.9 561.9Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-1.74s;animation-duration:1.96s" d="M59.5 72.7L62.4 80.0L69.8 82.9L62.4 85.7L59.5 93.1L56.7 85.7L49.3 82.9L56.7 80.0Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-0.99s;animation-duration:1.87s" d="M196.7 187.9L200.0 196.2L208.3 199.4L200.0 202.7L196.7 211.0L193.5 202.7L185.2 199.4L193.5 196.2Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.76s;animation-duration:2.82s" d="M91.4 363.6L94.1 370.5L101.1 373.2L94.1 375.9L91.4 382.9L88.7 375.9L81.8 373.2L88.7 370.5Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-2.54s;animation-duration:3.15s" d="M68.3 359.7L70.8 366.3L77.4 368.9L70.8 371.5L68.3 378.0L65.7 371.5L59.1 368.9L65.7 366.3Z"/></svg>

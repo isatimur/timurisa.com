@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.34,1.56,.64,1) backwards,hop 4s ease-in-out infinite}svg>:nth-child(1){animation-delay:55ms,-410ms;animation-duration:.9s,3.95s}svg>:nth-child(2){animation-delay:110ms,-820ms;animation-duration:.9s,4.50s}svg>:nth-child(3){animation-delay:165ms,-1230ms;animation-duration:.9s,5.05s}svg>:nth-child(4){animation-delay:220ms,-1640ms;animation-duration:.9s,3.40s}svg>:nth-child(5){animation-delay:275ms,-2050ms;animation-duration:.9s,3.95s}svg>:nth-child(6){animation-delay:330ms,-2460ms;animation-duration:.9s,4.50s}svg>:nth-child(7){animation-delay:385ms,-2870ms;animation-duration:.9s,5.05s}svg>:nth-child(8){animation-delay:440ms,-3280ms;animation-duration:.9s,3.40s}svg>:nth-child(9){animation-delay:495ms,-3690ms;animation-duration:.9s,3.95s}svg>:nth-child(10){animation-delay:550ms,-4100ms;animation-duration:.9s,4.50s}svg>:nth-child(11){animation-delay:605ms,-4510ms;animation-duration:.9s,5.05s}svg>:nth-child(12){animation-delay:660ms,-4920ms;animation-duration:.9s,3.40s}svg>:nth-child(13){animation-delay:715ms,-5330ms;animation-duration:.9s,3.95s}svg>:nth-child(14){animation-delay:770ms,-5740ms;animation-duration:.9s,4.50s}svg>:nth-child(15){animation-delay:825ms,-6150ms;animation-duration:.9s,5.05s}svg>:nth-child(16){animation-delay:880ms,-6560ms;animation-duration:.9s,3.40s}svg>:nth-child(17){animation-delay:935ms,-6970ms;animation-duration:.9s,3.95s}svg>:nth-child(18){animation-delay:990ms,-7380ms;animation-duration:.9s,4.50s}svg>:nth-child(19){animation-delay:1045ms,-7790ms;animation-duration:.9s,5.05s}svg>:nth-child(20){animation-delay:1100ms,-8200ms;animation-duration:.9s,3.40s}svg>:nth-child(21){animation-delay:1155ms,-8610ms;animation-duration:.9s,3.95s}svg>:nth-child(22){animation-delay:1210ms,-9020ms;animation-duration:.9s,4.50s}svg>:nth-child(23){animation-delay:1265ms,-9430ms;animation-duration:.9s,5.05s}svg>:nth-child(24){animation-delay:1320ms,-9840ms;animation-duration:.9s,3.40s}[fill="#ff7b42"],[stroke="#ff7b42"]{animation:pulse 2s ease-in-out infinite}[stroke-dasharray]{animation:march 1.2s linear infinite}svg>.spark{animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{opacity:0;scale:.5 1.3;rotate:-8deg;translate:0 24px}60%{opacity:1;scale:1.12 .9;rotate:2deg;translate:0 -6px}100%{scale:1;rotate:0deg;translate:0 0}}@keyframes hop{0%,100%{translate:0 0;scale:1 1}18%{translate:0 0;scale:1.06 .92}45%{translate:0 -13px;scale:.97 1.05}70%{translate:0 0;scale:1.04 .95}85%{scale:.99 1.01}}@keyframes wiggle{0%,100%{rotate:0deg}20%{rotate:-3.2deg}40%{rotate:2.6deg}60%{rotate:-1.6deg}80%{rotate:1deg}}@keyframes sway{0%,100%{translate:-7px 0;rotate:-1.4deg}50%{translate:7px -4px;rotate:1.4deg}}@keyframes jelly{0%,100%{scale:1 1}25%{scale:1.07 .94}50%{scale:.95 1.06}75%{scale:1.04 .97}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.1;filter:drop-shadow(0 0 9px rgba(255,123,66,.75))}}@keyframes march{to{stroke-dashoffset:-18}}@keyframes twinkle{0%,100%{opacity:0;scale:0;rotate:0deg}50%{opacity:1;scale:1;rotate:90deg}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.spark{display:none}}</style>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <g fill="#1e211e" stroke="#a7aaa2">
+      <path d="M75 150 L120 172 L75 194 L30 172 Z"/>
+      <path d="M175 150 L220 172 L175 194 L130 172 Z"/>
+      <path d="M275 150 L320 172 L275 194 L230 172 Z"/>
+      <path d="M375 150 L420 172 L375 194 L330 172 Z"/>
+      <path d="M75 260 L120 282 L75 304 L30 282 Z"/>
+      <path d="M175 260 L220 282 L175 304 L130 282 Z"/>
+      <path d="M275 260 L320 282 L275 304 L230 282 Z"/>
+      <path d="M375 260 L420 282 L375 304 L330 282 Z"/>
+      <path d="M125 370 L170 392 L125 414 L80 392 Z"/>
+      <path d="M225 370 L270 392 L225 414 L180 392 Z"/>
+    </g>
+    <path d="M325 370 L370 392 L325 414 L280 392 Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <g fill="#353833" stroke="#f0eee7">
+      <path d="M65 168 V148 H85 V168 Z"/>
+      <path d="M165 168 V140 H185 V168 Z"/>
+      <path d="M265 168 V152 H285 V168 Z"/>
+      <path d="M365 168 V144 H385 V168 Z"/>
+      <path d="M65 278 V256 H85 V278 Z"/>
+      <path d="M165 278 V250 H185 V278 Z"/>
+      <path d="M265 278 V258 H285 V278 Z"/>
+      <path d="M365 278 V248 H385 V278 Z"/>
+      <path d="M115 388 V362 H135 V388 Z"/>
+      <path d="M215 388 V356 H235 V388 Z"/>
+    </g>
+    <g fill="#1e211e" stroke="#a7aaa2">
+      <rect x="40" y="480" width="80" height="40" rx="6"/>
+      <rect x="130" y="480" width="80" height="40" rx="6"/>
+      <rect x="220" y="480" width="80" height="40" rx="6"/>
+      <rect x="310" y="480" width="80" height="40" rx="6"/>
+    </g>
+    <path d="M40 555 H390" stroke="#353833" fill="none"/>
+  </g>
+<path class="spark" fill="#ff7b42" style="animation-delay:-0.46s;animation-duration:2.78s" d="M244.4 435.3L247.4 443.0L255.1 446.0L247.4 449.0L244.4 456.7L241.5 449.0L233.8 446.0L241.5 443.0Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-2.37s;animation-duration:2.97s" d="M47.0 205.0L49.4 211.2L55.6 213.6L49.4 216.1L47.0 222.3L44.6 216.1L38.4 213.6L44.6 211.2Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-0.55s;animation-duration:1.86s" d="M307.7 471.5L311.0 480.0L319.4 483.3L311.0 486.6L307.7 495.0L304.4 486.6L295.9 483.3L304.4 480.0Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-0.46s;animation-duration:2.75s" d="M42.5 30.1L44.8 35.9L50.6 38.2L44.8 40.4L42.5 46.3L40.3 40.4L34.4 38.2L40.3 35.9Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-0.81s;animation-duration:2.13s" d="M342.7 169.6L345.5 176.7L352.6 179.4L345.5 182.2L342.7 189.2L340.0 182.2L332.9 179.4L340.0 176.7Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.48s;animation-duration:3.54s" d="M49.1 442.3L52.1 450.1L59.9 453.1L52.1 456.1L49.1 463.9L46.0 456.1L38.2 453.1L46.0 450.1Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-1.43s;animation-duration:2.41s" d="M169.7 285.1L172.7 292.8L180.5 295.8L172.7 298.8L169.7 306.6L166.7 298.8L159.0 295.8L166.7 292.8Z"/></svg>

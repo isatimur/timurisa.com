@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.34,1.56,.64,1) backwards,sway 4s ease-in-out infinite}svg>:nth-child(1){animation-delay:55ms,-410ms;animation-duration:.9s,3.95s}svg>:nth-child(2){animation-delay:110ms,-820ms;animation-duration:.9s,4.50s}svg>:nth-child(3){animation-delay:165ms,-1230ms;animation-duration:.9s,5.05s}svg>:nth-child(4){animation-delay:220ms,-1640ms;animation-duration:.9s,3.40s}svg>:nth-child(5){animation-delay:275ms,-2050ms;animation-duration:.9s,3.95s}svg>:nth-child(6){animation-delay:330ms,-2460ms;animation-duration:.9s,4.50s}svg>:nth-child(7){animation-delay:385ms,-2870ms;animation-duration:.9s,5.05s}svg>:nth-child(8){animation-delay:440ms,-3280ms;animation-duration:.9s,3.40s}svg>:nth-child(9){animation-delay:495ms,-3690ms;animation-duration:.9s,3.95s}svg>:nth-child(10){animation-delay:550ms,-4100ms;animation-duration:.9s,4.50s}svg>:nth-child(11){animation-delay:605ms,-4510ms;animation-duration:.9s,5.05s}svg>:nth-child(12){animation-delay:660ms,-4920ms;animation-duration:.9s,3.40s}svg>:nth-child(13){animation-delay:715ms,-5330ms;animation-duration:.9s,3.95s}svg>:nth-child(14){animation-delay:770ms,-5740ms;animation-duration:.9s,4.50s}svg>:nth-child(15){animation-delay:825ms,-6150ms;animation-duration:.9s,5.05s}svg>:nth-child(16){animation-delay:880ms,-6560ms;animation-duration:.9s,3.40s}svg>:nth-child(17){animation-delay:935ms,-6970ms;animation-duration:.9s,3.95s}svg>:nth-child(18){animation-delay:990ms,-7380ms;animation-duration:.9s,4.50s}svg>:nth-child(19){animation-delay:1045ms,-7790ms;animation-duration:.9s,5.05s}svg>:nth-child(20){animation-delay:1100ms,-8200ms;animation-duration:.9s,3.40s}svg>:nth-child(21){animation-delay:1155ms,-8610ms;animation-duration:.9s,3.95s}svg>:nth-child(22){animation-delay:1210ms,-9020ms;animation-duration:.9s,4.50s}svg>:nth-child(23){animation-delay:1265ms,-9430ms;animation-duration:.9s,5.05s}svg>:nth-child(24){animation-delay:1320ms,-9840ms;animation-duration:.9s,3.40s}[fill="#ff7b42"],[stroke="#ff7b42"]{animation:pulse 2s ease-in-out infinite}[stroke-dasharray]{animation:march 1.2s linear infinite}svg>.spark{animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{opacity:0;scale:.5 1.3;rotate:-8deg;translate:0 24px}60%{opacity:1;scale:1.12 .9;rotate:2deg;translate:0 -6px}100%{scale:1;rotate:0deg;translate:0 0}}@keyframes hop{0%,100%{translate:0 0;scale:1 1}18%{translate:0 0;scale:1.06 .92}45%{translate:0 -13px;scale:.97 1.05}70%{translate:0 0;scale:1.04 .95}85%{scale:.99 1.01}}@keyframes wiggle{0%,100%{rotate:0deg}20%{rotate:-3.2deg}40%{rotate:2.6deg}60%{rotate:-1.6deg}80%{rotate:1deg}}@keyframes sway{0%,100%{translate:-7px 0;rotate:-1.4deg}50%{translate:7px -4px;rotate:1.4deg}}@keyframes jelly{0%,100%{scale:1 1}25%{scale:1.07 .94}50%{scale:.95 1.06}75%{scale:1.04 .97}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.1;filter:drop-shadow(0 0 9px rgba(255,123,66,.75))}}@keyframes march{to{stroke-dashoffset:-18}}@keyframes twinkle{0%,100%{opacity:0;scale:0;rotate:0deg}50%{opacity:1;scale:1;rotate:90deg}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.spark{display:none}}</style>
+  <g id="phone">
+    <rect x="130" y="70" width="180" height="330" rx="24" fill="#1e211e" stroke="#a7aaa2" stroke-width="2"/>
+    <rect x="142" y="96" width="156" height="278" rx="6" fill="#141615"/>
+    <rect x="200" y="80" width="40" height="6" rx="3" fill="#353833"/>
+  </g>
+  <g id="status">
+    <text x="156" y="124" font-size="12" letter-spacing="2" fill="#ff7b42">OFFLINE</text>
+    <g fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round">
+      <path d="M250 118 Q268 102 286 118"/>
+      <path d="M257 126 Q268 116 279 126"/>
+    </g>
+    <circle cx="268" cy="133" r="3" fill="#a7aaa2"/>
+    <path d="M251 138 L285 102" stroke="#ff7b42" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="city" stroke-linejoin="round">
+    <path d="M220 211 L298 250 L220 289 L142 250Z" fill="#232821" stroke="#656b5d" stroke-width="1.5"/>
+    <g id="tower" stroke="#141615" stroke-width="1.5">
+      <path d="M184 173 L210 186 L210 242 L184 229Z" fill="#656b5d"/>
+      <path d="M210 186 L236 173 L236 229 L210 242Z" fill="#495140"/>
+      <path d="M210 160 L236 173 L210 186 L184 173Z" fill="#a7aaa2"/>
+    </g>
+    <g id="block-right" stroke="#141615" stroke-width="1.5">
+      <path d="M236 231 L258 242 L258 268 L236 257Z" fill="#656b5d"/>
+      <path d="M258 242 L280 231 L280 257 L258 268Z" fill="#495140"/>
+      <path d="M258 220 L280 231 L258 242 L236 231Z" fill="#a7aaa2"/>
+    </g>
+    <g id="block-front" stroke="#141615" stroke-width="1.5">
+      <path d="M172 246 L192 256 L192 272 L172 262Z" fill="#656b5d"/>
+      <path d="M192 256 L212 246 L212 262 L192 272Z" fill="#495140"/>
+      <path d="M192 236 L212 246 L192 256 L172 246Z" fill="#a7aaa2"/>
+    </g>
+    <g id="pin">
+      <path d="M210 150 V168" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="210" cy="146" r="7" fill="#ff7b42"/>
+    </g>
+  </g>
+  <g id="pack">
+    <text x="158" y="316" font-size="11" letter-spacing="1.5" fill="#a7aaa2">CORE PACK</text>
+    <rect x="158" y="326" width="124" height="6" rx="3" fill="#ff7b42"/>
+    <text x="158" y="354" font-size="14" font-weight="600" fill="#f0eee7">29.9 MB</text>
+  </g>
+  <g id="arrow" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 408 V434"/>
+    <path d="M212 426 L220 434 L228 426"/>
+  </g>
+  <text x="238" y="426" font-size="12" letter-spacing="2" fill="#a7aaa2">4 CACHES</text>
+  <g id="caches" stroke-linejoin="round" stroke-width="1.5">
+    <g stroke="#656b5d">
+      <path d="M110 554 L220 582 L220 590 L110 562Z" fill="#1e211e"/>
+      <path d="M220 582 L330 554 L330 562 L220 590Z" fill="#181b17"/>
+      <path d="M220 526 L330 554 L220 582 L110 554Z" fill="#232821"/>
+    </g>
+    <g stroke="#656b5d">
+      <path d="M110 526 L220 554 L220 562 L110 534Z" fill="#1e211e"/>
+      <path d="M220 554 L330 526 L330 534 L220 562Z" fill="#181b17"/>
+      <path d="M220 498 L330 526 L220 554 L110 526Z" fill="#232821"/>
+    </g>
+    <g stroke="#656b5d">
+      <path d="M110 498 L220 526 L220 534 L110 506Z" fill="#1e211e"/>
+      <path d="M220 526 L330 498 L330 506 L220 534Z" fill="#181b17"/>
+      <path d="M220 470 L330 498 L220 526 L110 498Z" fill="#232821"/>
+    </g>
+    <g stroke="#ff7b42">
+      <path d="M110 470 L220 498 L220 506 L110 478Z" fill="#1e211e"/>
+      <path d="M220 498 L330 470 L330 478 L220 506Z" fill="#181b17"/>
+      <path d="M220 442 L330 470 L220 498 L110 470Z" fill="#292727"/>
+    </g>
+  </g>
+<path class="spark" fill="#ff7b42" style="animation-delay:-1.27s;animation-duration:3.14s" d="M212.9 86.2L215.1 91.8L220.7 94.0L215.1 96.2L212.9 101.8L210.7 96.2L205.1 94.0L210.7 91.8Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-2.33s;animation-duration:3.51s" d="M247.3 159.0L249.4 164.3L254.7 166.4L249.4 168.5L247.3 173.8L245.2 168.5L239.9 166.4L245.2 164.3Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-0.74s;animation-duration:3.31s" d="M167.0 318.1L169.7 325.2L176.8 327.9L169.7 330.6L167.0 337.7L164.3 330.6L157.2 327.9L164.3 325.2Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-0.83s;animation-duration:3.38s" d="M142.1 447.4L143.5 451.1L147.3 452.6L143.5 454.0L142.1 457.8L140.6 454.0L136.9 452.6L140.6 451.1Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.97s;animation-duration:2.07s" d="M182.7 384.8L184.7 389.9L189.8 391.9L184.7 393.9L182.7 399.0L180.7 393.9L175.6 391.9L180.7 389.9Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-0.20s;animation-duration:2.57s" d="M182.4 134.6L184.7 140.6L190.8 143.0L184.7 145.3L182.4 151.3L180.1 145.3L174.0 143.0L180.1 140.6Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-1.18s;animation-duration:1.96s" d="M219.6 240.9L221.6 246.2L226.9 248.2L221.6 250.3L219.6 255.6L217.5 250.3L212.2 248.2L217.5 246.2Z"/></svg>

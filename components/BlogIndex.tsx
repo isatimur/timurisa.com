@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowUpRight, Search, ArrowRight } from "lucide-react";
 import { NavBar } from "@/components/NavBar";
 import { SiteFooter } from "@/components/SiteFooter";
+import CoverArt from "@/components/CoverArt";
 import type { PostSummary } from "@/lib/posts";
 export default function BlogIndex({ initialPosts }: { initialPosts: PostSummary[] }) {
   const [input, setInput] = useState("");
@@ -79,12 +80,7 @@ export default function BlogIndex({ initialPosts }: { initialPosts: PostSummary[
                       height={i === 0 ? 650 : 420}
                     />
                   ) : post.coverImage ? (
-                    <Image
-                      src={post.coverImage}
-                      alt={post.title}
-                      width={i === 0 ? 1100 : 650}
-                      height={i === 0 ? 650 : 420}
-                    />
+                    <CoverArt slug={post.slug.current} fallback={post.coverImage} />
                   ) : (
                     <div className="article-placeholder" aria-hidden="true">
                       <span>{post.authorName === "Shamim Bhuiyan" ? "sb." : "ti."}</span>
