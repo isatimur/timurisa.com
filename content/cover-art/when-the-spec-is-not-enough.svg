@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#a7aaa2" fill="#1e211e">
+      <rect x="50" y="70" width="50" height="50" rx="6"/><rect x="120" y="70" width="50" height="50" rx="6"/><rect x="190" y="70" width="50" height="50" rx="6"/><rect x="260" y="70" width="50" height="50" rx="6"/><rect x="330" y="70" width="50" height="50" rx="6"/>
+      <rect x="50" y="140" width="50" height="50" rx="6"/><rect x="120" y="140" width="50" height="50" rx="6"/><rect x="190" y="140" width="50" height="50" rx="6"/><rect x="260" y="140" width="50" height="50" rx="6"/><rect x="330" y="140" width="50" height="50" rx="6"/>
+      <rect x="50" y="210" width="50" height="50" rx="6"/><rect x="120" y="210" width="50" height="50" rx="6"/><rect x="190" y="210" width="50" height="50" rx="6"/><rect x="260" y="210" width="50" height="50" rx="6"/><rect x="330" y="210" width="50" height="50" rx="6"/>
+    </g>
+    <g stroke="#f0eee7">
+      <path d="M62 96 L72 106 L90 84 M132 96 L142 106 L160 84 M202 96 L212 106 L230 84 M272 96 L282 106 L300 84 M342 96 L352 106 L370 84"/>
+      <path d="M62 166 L72 176 L90 154 M132 166 L142 176 L160 154 M202 166 L212 176 L230 154 M272 166 L282 176 L300 154 M342 166 L352 176 L370 154"/>
+      <path d="M62 236 L72 246 L90 224 M132 236 L142 246 L160 224 M202 236 L212 246 L230 224 M272 236 L282 246 L300 224 M342 236 L352 246 L370 224"/>
+    </g>
+    <text x="50" y="304" font-size="14" font-weight="600" fill="#f0eee7">15 of 15</text>
+    <path d="M50 380 H390" stroke="#a7aaa2"/>
+    <g fill="#141615" stroke="#a7aaa2">
+      <circle cx="80" cy="380" r="9"/><circle cx="170" cy="380" r="9"/>
+    </g>
+    <path d="M250 380 H390" stroke="#ff7b42" stroke-dasharray="3 9"/>
+    <g stroke="#ff7b42" stroke-dasharray="4 7" fill="none">
+      <rect x="210" y="440" width="60" height="60" rx="6"/>
+      <rect x="290" y="440" width="60" height="60" rx="6"/>
+    </g>
+    <circle cx="260" cy="380" r="9" fill="#ff7b42" stroke="none"/>
+    <path d="M50 440 H190 V500 H50Z" fill="#1e211e" stroke="#353833"/>
+    <path d="M80 550 H350" stroke="#ff7b42"/>
+    <path d="M92 542 L80 550 L92 558" stroke="#ff7b42"/>
+  </g>
+</svg>

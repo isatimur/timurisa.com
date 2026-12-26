@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="100" y="70" width="240" height="70" rx="10" fill="#1e211e" stroke="#ff7b42"/>
+    <text x="220" y="112" font-size="18" font-weight="600" text-anchor="middle" fill="#ff7b42">mcp-agent</text>
+    <path d="M220 140 V190 M212 182 L220 190 L228 182" fill="none" stroke="#a7aaa2"/>
+    <rect x="100" y="190" width="240" height="70" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <text x="220" y="232" font-size="18" font-weight="600" text-anchor="middle" fill="#f0eee7">MCP</text>
+    <path d="M220 260 V310 M212 302 L220 310 L228 302" fill="none" stroke="#a7aaa2"/>
+    <rect x="100" y="310" width="240" height="70" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <text x="220" y="352" font-size="18" font-weight="600" text-anchor="middle" fill="#f0eee7">FastAPI</text>
+    <path d="M220 380 V430 M212 422 L220 430 L228 422" fill="none" stroke="#a7aaa2"/>
+    <path d="M140 450 V520 A80 22 0 0 0 300 520 V450" fill="#1e211e" stroke="#a7aaa2"/>
+    <ellipse cx="220" cy="450" rx="80" ry="22" fill="#141615" stroke="#a7aaa2"/>
+    <text x="220" y="508" font-size="18" font-weight="600" text-anchor="middle" fill="#f0eee7">Redis</text>
+    <path d="M100 105 H60 V225 H100" fill="none" stroke="#353833" stroke-dasharray="2 8"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="60" y="70" width="320" height="330" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <g fill="none" stroke="#353833">
+      <path d="M84 138 H356 M84 206 H356 M84 274 H356 M84 342 H356"/>
+    </g>
+    <g fill="#ff7b42" stroke="none">
+      <circle cx="96" cy="108" r="6"/>
+    </g>
+    <g fill="#a7aaa2" stroke="none">
+      <circle cx="96" cy="176" r="6"/><circle cx="96" cy="244" r="6"/><circle cx="96" cy="312" r="6"/>
+    </g>
+    <g fill="none" stroke="#a7aaa2">
+      <path d="M118 124 H320 M118 192 H300 M118 260 H330 M118 328 H290" stroke="#353833"/>
+    </g>
+    <path d="M150 400 V440" fill="none" stroke="#a7aaa2" stroke-dasharray="4 8"/>
+    <circle cx="220" cy="490" r="26" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M168 580 Q168 530 220 530 Q272 530 272 580Z" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M196 468 L220 456 L244 468" fill="none" stroke="#ff7b42"/>
+  </g>
+  <g font-size="12" letter-spacing="1.5" fill="#f0eee7">
+    <text x="118" y="116">OUTCOMES</text>
+    <text x="118" y="184">CONTEXT</text>
+    <text x="118" y="252">CONSTRAINTS</text>
+    <text x="118" y="320">EVALUATION</text>
+  </g>
+</svg>

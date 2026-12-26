@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="60" y="60" width="200" height="260" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M85 100 H235 M85 130 H235 M85 160 H190 M85 220 H235 M85 250 H210" stroke="#353833"/>
+    <path d="M200 160 H235" stroke="#353833" stroke-dasharray="3 7"/>
+    <path d="M85 190 H150" stroke="#ff7b42"/>
+    <path d="M250 80 H400 V300 H250" stroke="#353833" stroke-width="2" stroke-dasharray="3 9"/>
+    <path d="M110 370 Q110 330 130 330 H310 Q330 330 330 370" stroke="#a7aaa2"/>
+    <path d="M110 370 Q100 530 220 530 Q340 530 330 370" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M110 370 Q220 390 330 370" stroke="#353833" stroke-width="2"/>
+    <path d="M170 460 Q215 410 265 450 Q285 460 285 460 Q270 480 265 478 Q215 500 170 460Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <path d="M170 460 L140 430 Q148 460 140 490 Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <path d="M200 520 H240" stroke="#353833" stroke-width="2"/>
+  </g>
+  <circle cx="255" cy="452" r="4" fill="#141615"/>
+  <path d="M130 560 H310" stroke="#353833" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

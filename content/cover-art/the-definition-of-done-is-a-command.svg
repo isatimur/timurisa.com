@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="40" y="90" width="360" height="430" rx="12" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M40 130 H400" stroke="#353833" fill="none"/>
+    <circle cx="64" cy="110" r="5" fill="#353833" stroke="none"/>
+    <circle cx="84" cy="110" r="5" fill="#353833" stroke="none"/>
+    <circle cx="104" cy="110" r="5" fill="#353833" stroke="none"/>
+    <text x="64" y="170" font-size="18" font-weight="600" fill="#ff7b42">$ npm run verify</text>
+    <g fill="none" stroke="#f0eee7">
+      <path d="M66 205 L74 213 L88 197"/>
+      <path d="M66 233 L74 241 L88 225"/>
+      <path d="M66 261 L74 269 L88 253"/>
+      <path d="M66 289 L74 297 L88 281"/>
+      <path d="M66 317 L74 325 L88 309"/>
+      <path d="M66 345 L74 353 L88 337"/>
+      <path d="M66 373 L74 381 L88 365"/>
+      <path d="M66 401 L74 409 L88 393"/>
+      <path d="M66 429 L74 437 L88 421"/>
+      <path d="M66 457 L74 465 L88 449"/>
+      <path d="M66 485 L74 493 L88 477"/>
+    </g>
+    <g fill="none" stroke="#353833">
+      <path d="M110 205 H300"/>
+      <path d="M110 233 H340"/>
+      <path d="M110 261 H270"/>
+      <path d="M110 289 H320"/>
+      <path d="M110 317 H290"/>
+      <path d="M110 345 H350"/>
+      <path d="M110 373 H260"/>
+      <path d="M110 401 H330"/>
+      <path d="M110 429 H280"/>
+      <path d="M110 457 H310"/>
+      <path d="M110 485 H240"/>
+    </g>
+  </g>
+</svg>

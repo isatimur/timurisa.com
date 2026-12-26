@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="50" y="110" width="340" height="270" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <text x="70" y="140" font-size="14" letter-spacing="2" fill="#a7aaa2">.pptx</text>
+    <path d="M360 190 H230" stroke="#f0eee7" stroke-width="3" fill="none"/>
+    <g fill="none" stroke="#353833">
+      <path d="M360 230 H150"/>
+      <path d="M360 262 H190"/>
+      <path d="M360 294 H130"/>
+      <path d="M360 326 H220"/>
+    </g>
+    <g fill="#a7aaa2" stroke="none">
+      <circle cx="372" cy="230" r="4"/>
+      <circle cx="372" cy="262" r="4"/>
+      <circle cx="372" cy="294" r="4"/>
+      <circle cx="372" cy="326" r="4"/>
+    </g>
+    <path d="M390 450 H70 M96 424 L70 450 L96 476" fill="none" stroke="#ff7b42" stroke-width="3"/>
+    <path d="M70 520 H370" stroke="#353833" fill="none"/>
+    <path d="M370 520 L346 508 M370 520 L346 532" stroke="#353833" fill="none"/>
+  </g>
+</svg>

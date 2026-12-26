@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none">
+    <g id="flow" stroke="#a7aaa2">
+      <path d="M110 150 V196 M102 188 L110 196 L118 188"/>
+      <path d="M110 256 V282 M102 274 L110 282 L118 274"/>
+      <path d="M110 342 V368 M102 360 L110 368 L118 360"/>
+      <path d="M170 224 H286 M278 216 L286 224 L278 232"/>
+    </g>
+    <g id="nodes">
+      <rect x="60" y="100" width="100" height="50" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+      <rect x="60" y="196" width="100" height="60" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+      <rect x="60" y="282" width="100" height="60" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+      <rect x="60" y="368" width="100" height="50" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    </g>
+    <g id="retry" stroke="#a7aaa2" stroke-dasharray="6 7">
+      <path d="M60 312 H34 V226 H52"/>
+    </g>
+    <g id="gate">
+      <path d="M340 184 L394 224 L340 264 L286 224Z" fill="#1e211e" stroke="#ff7b42" stroke-width="3"/>
+      <path d="M326 226 L336 238 L356 212" stroke="#ff7b42" stroke-width="3.5"/>
+    </g>
+    <g id="state">
+      <path d="M130 500 V560 A90 20 0 0 0 310 560 V500" fill="#1e211e" stroke="#a7aaa2"/>
+      <ellipse cx="220" cy="500" rx="90" ry="20" fill="#353833" stroke="#a7aaa2"/>
+    </g>
+    <g stroke="#353833">
+      <path d="M110 418 V450 H190 V482"/>
+      <path d="M340 264 V450 H250 V482"/>
+    </g>
+  </g>
+  <g font-size="12" letter-spacing="2" fill="#a7aaa2">
+    <text x="220" y="545" text-anchor="middle" fill="#f0eee7" font-weight="700">STATE</text>
+    <text x="340" y="296" text-anchor="middle">HUMAN REVIEW</text>
+  </g>
+</svg>

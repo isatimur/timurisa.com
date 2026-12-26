@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.34,1.56,.64,1) backwards,hop 4s ease-in-out infinite}svg>:nth-child(1){animation-delay:55ms,-410ms;animation-duration:.9s,3.95s}svg>:nth-child(2){animation-delay:110ms,-820ms;animation-duration:.9s,4.50s}svg>:nth-child(3){animation-delay:165ms,-1230ms;animation-duration:.9s,5.05s}svg>:nth-child(4){animation-delay:220ms,-1640ms;animation-duration:.9s,3.40s}svg>:nth-child(5){animation-delay:275ms,-2050ms;animation-duration:.9s,3.95s}svg>:nth-child(6){animation-delay:330ms,-2460ms;animation-duration:.9s,4.50s}svg>:nth-child(7){animation-delay:385ms,-2870ms;animation-duration:.9s,5.05s}svg>:nth-child(8){animation-delay:440ms,-3280ms;animation-duration:.9s,3.40s}svg>:nth-child(9){animation-delay:495ms,-3690ms;animation-duration:.9s,3.95s}svg>:nth-child(10){animation-delay:550ms,-4100ms;animation-duration:.9s,4.50s}svg>:nth-child(11){animation-delay:605ms,-4510ms;animation-duration:.9s,5.05s}svg>:nth-child(12){animation-delay:660ms,-4920ms;animation-duration:.9s,3.40s}svg>:nth-child(13){animation-delay:715ms,-5330ms;animation-duration:.9s,3.95s}svg>:nth-child(14){animation-delay:770ms,-5740ms;animation-duration:.9s,4.50s}svg>:nth-child(15){animation-delay:825ms,-6150ms;animation-duration:.9s,5.05s}svg>:nth-child(16){animation-delay:880ms,-6560ms;animation-duration:.9s,3.40s}svg>:nth-child(17){animation-delay:935ms,-6970ms;animation-duration:.9s,3.95s}svg>:nth-child(18){animation-delay:990ms,-7380ms;animation-duration:.9s,4.50s}svg>:nth-child(19){animation-delay:1045ms,-7790ms;animation-duration:.9s,5.05s}svg>:nth-child(20){animation-delay:1100ms,-8200ms;animation-duration:.9s,3.40s}svg>:nth-child(21){animation-delay:1155ms,-8610ms;animation-duration:.9s,3.95s}svg>:nth-child(22){animation-delay:1210ms,-9020ms;animation-duration:.9s,4.50s}svg>:nth-child(23){animation-delay:1265ms,-9430ms;animation-duration:.9s,5.05s}svg>:nth-child(24){animation-delay:1320ms,-9840ms;animation-duration:.9s,3.40s}[fill="#ff7b42"],[stroke="#ff7b42"]{animation:pulse 2s ease-in-out infinite}[stroke-dasharray]{animation:march 1.2s linear infinite}svg>.spark{animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{opacity:0;scale:.5 1.3;rotate:-8deg;translate:0 24px}60%{opacity:1;scale:1.12 .9;rotate:2deg;translate:0 -6px}100%{scale:1;rotate:0deg;translate:0 0}}@keyframes hop{0%,100%{translate:0 0;scale:1 1}18%{translate:0 0;scale:1.06 .92}45%{translate:0 -13px;scale:.97 1.05}70%{translate:0 0;scale:1.04 .95}85%{scale:.99 1.01}}@keyframes wiggle{0%,100%{rotate:0deg}20%{rotate:-3.2deg}40%{rotate:2.6deg}60%{rotate:-1.6deg}80%{rotate:1deg}}@keyframes sway{0%,100%{translate:-7px 0;rotate:-1.4deg}50%{translate:7px -4px;rotate:1.4deg}}@keyframes jelly{0%,100%{scale:1 1}25%{scale:1.07 .94}50%{scale:.95 1.06}75%{scale:1.04 .97}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.1;filter:drop-shadow(0 0 9px rgba(255,123,66,.75))}}@keyframes march{to{stroke-dashoffset:-18}}@keyframes twinkle{0%,100%{opacity:0;scale:0;rotate:0deg}50%{opacity:1;scale:1;rotate:90deg}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.spark{display:none}}</style>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="40" y="90" width="360" height="430" rx="12" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M40 130 H400" stroke="#353833" fill="none"/>
+    <circle cx="64" cy="110" r="5" fill="#353833" stroke="none"/>
+    <circle cx="84" cy="110" r="5" fill="#353833" stroke="none"/>
+    <circle cx="104" cy="110" r="5" fill="#353833" stroke="none"/>
+    <text x="64" y="170" font-size="18" font-weight="600" fill="#ff7b42">$ npm run verify</text>
+    <g fill="none" stroke="#f0eee7">
+      <path d="M66 205 L74 213 L88 197"/>
+      <path d="M66 233 L74 241 L88 225"/>
+      <path d="M66 261 L74 269 L88 253"/>
+      <path d="M66 289 L74 297 L88 281"/>
+      <path d="M66 317 L74 325 L88 309"/>
+      <path d="M66 345 L74 353 L88 337"/>
+      <path d="M66 373 L74 381 L88 365"/>
+      <path d="M66 401 L74 409 L88 393"/>
+      <path d="M66 429 L74 437 L88 421"/>
+      <path d="M66 457 L74 465 L88 449"/>
+      <path d="M66 485 L74 493 L88 477"/>
+    </g>
+    <g fill="none" stroke="#353833">
+      <path d="M110 205 H300"/>
+      <path d="M110 233 H340"/>
+      <path d="M110 261 H270"/>
+      <path d="M110 289 H320"/>
+      <path d="M110 317 H290"/>
+      <path d="M110 345 H350"/>
+      <path d="M110 373 H260"/>
+      <path d="M110 401 H330"/>
+      <path d="M110 429 H280"/>
+      <path d="M110 457 H310"/>
+      <path d="M110 485 H240"/>
+    </g>
+  </g>
+<path class="spark" fill="#ff7b42" style="animation-delay:-1.02s;animation-duration:2.28s" d="M284.7 538.9L287.6 546.3L295.0 549.1L287.6 552.0L284.7 559.4L281.8 552.0L274.4 549.1L281.8 546.3Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.87s;animation-duration:3.38s" d="M52.8 122.2L55.1 128.2L61.1 130.5L55.1 132.8L52.8 138.8L50.5 132.8L44.5 130.5L50.5 128.2Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-2.28s;animation-duration:3.28s" d="M363.9 444.3L366.8 451.8L374.2 454.6L366.8 457.5L363.9 465.0L361.0 457.5L353.6 454.6L361.0 451.8Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-1.81s;animation-duration:2.92s" d="M194.6 307.3L196.9 313.2L202.9 315.6L196.9 317.9L194.6 323.9L192.3 317.9L186.3 315.6L192.3 313.2Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-2.33s;animation-duration:3.14s" d="M33.9 78.0L35.6 82.3L39.9 84.0L35.6 85.6L33.9 89.9L32.2 85.6L28.0 84.0L32.2 82.3Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.03s;animation-duration:2.24s" d="M317.4 43.2L319.7 49.3L325.8 51.6L319.7 54.0L317.4 60.0L315.0 54.0L309.0 51.6L315.0 49.3Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-0.72s;animation-duration:2.87s" d="M138.2 278.1L141.3 285.9L149.1 289.0L141.3 292.0L138.2 299.8L135.2 292.0L127.4 289.0L135.2 285.9Z"/></svg>

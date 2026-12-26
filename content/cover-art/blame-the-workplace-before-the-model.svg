@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke="#a7aaa2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 90 H390 V540 H50Z"/>
+    <path d="M50 250 H150 M200 250 H390"/>
+    <path d="M220 90 V180 M220 230 V330"/>
+    <path d="M50 400 H260 M310 400 H390"/>
+    <path d="M300 250 V400"/>
+    <path d="M130 400 V540"/>
+  </g>
+  <g fill="none" stroke="#353833" stroke-width="3" stroke-linecap="round">
+    <path d="M220 330 V400"/>
+  </g>
+  <circle cx="90" cy="470" r="20" fill="#1e211e" stroke="#f0eee7" stroke-width="2.5"/>
+  <g fill="none" stroke="#f0eee7" stroke-width="2.5" stroke-linecap="round">
+    <path d="M82 466 H98 M82 476 H98"/>
+  </g>
+  <path d="M110 470 H200 Q220 470 220 450 V420" fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 9"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M335 120 V200" fill="none" stroke="#a7aaa2"/>
+    <path d="M335 120 H385 L395 140 L385 160 H335Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <path d="M345 140 H375" fill="none" stroke="#141615" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round">
+    <path d="M150 250 L200 250" stroke-dasharray="3 7"/>
+  </g>
+</svg>

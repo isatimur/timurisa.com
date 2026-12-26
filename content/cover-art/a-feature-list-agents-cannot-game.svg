@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M70 80 H300 L350 130 V550 H70Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M300 80 V130 H350" fill="none" stroke="#a7aaa2"/>
+    <g fill="#141615" stroke="#353833">
+      <rect x="92" y="170" width="236" height="96" rx="6"/>
+      <rect x="92" y="290" width="236" height="96" rx="6" stroke="#ff7b42"/>
+      <rect x="92" y="410" width="236" height="96" rx="6"/>
+    </g>
+    <g fill="none" stroke="#a7aaa2">
+      <rect x="108" y="186" width="20" height="20" rx="3"/>
+      <rect x="108" y="426" width="20" height="20" rx="3"/>
+      <path d="M144 196 H260 M144 224 H220 M144 244 H280"/>
+      <path d="M144 436 H250 M144 464 H210 M144 484 H270"/>
+    </g>
+    <g fill="none" stroke="#f0eee7">
+      <rect x="108" y="306" width="20" height="20" rx="3" stroke="#ff7b42"/>
+      <path d="M112 316 L117 321 L125 311" stroke="#ff7b42"/>
+      <path d="M144 316 H250 M144 344 H200 M144 364 H300"/>
+    </g>
+    <circle cx="324" cy="384" r="30" fill="#ff7b42" stroke="none" transform="translate(0 0)"/>
+    <path d="M312 384 L321 393 L338 374" fill="none" stroke="#141615" stroke-width="3.5"/>
+  </g>
+  <text x="90" y="120" font-size="14" font-weight="600" fill="#f0eee7">feature_list.json</text>
+  <text x="90" y="144" font-size="12" letter-spacing="2" fill="#a7aaa2">evidence</text>
+</svg>

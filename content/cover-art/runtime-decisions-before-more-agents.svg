@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <circle cx="220" cy="90" r="22" fill="#ff7b42" stroke="#ff7b42"/>
+    <path d="M220 112 V150 M220 150 H110 V190 M220 150 H330 V190" stroke="#f0eee7"/>
+    <rect x="50" y="190" width="120" height="260" rx="12" fill="#1e211e" stroke="#a7aaa2"/>
+    <rect x="270" y="190" width="120" height="260" rx="12" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M70 260 H150 M70 295 H150 M70 330 H150 M70 365 H150 M70 400 H150" stroke="#353833"/>
+    <circle cx="80" cy="260" r="5" fill="#f0eee7" stroke="#f0eee7"/>
+    <circle cx="100" cy="295" r="5" fill="#f0eee7" stroke="#f0eee7"/>
+    <circle cx="120" cy="330" r="5" fill="#f0eee7" stroke="#f0eee7"/>
+    <circle cx="90" cy="365" r="5" fill="#f0eee7" stroke="#f0eee7"/>
+    <circle cx="135" cy="400" r="5" fill="#f0eee7" stroke="#f0eee7"/>
+    <rect x="290" y="350" width="80" height="80" rx="8" fill="#353833" stroke="#a7aaa2"/>
+    <rect x="290" y="320" width="80" height="20" rx="6" fill="none" stroke="#353833"/>
+    <rect x="290" y="290" width="80" height="20" rx="6" fill="none" stroke="#353833"/>
+    <path d="M110 450 V490 H220 V520 M330 450 V490 H220" stroke="#a7aaa2"/>
+    <path d="M212 512 L220 520 L228 512" stroke="#a7aaa2"/>
+    <rect x="150" y="530" width="140" height="40" rx="10" fill="none" stroke="#f0eee7"/>
+  </g>
+  <g font-size="12" letter-spacing="2" fill="#a7aaa2" text-anchor="middle">
+    <text x="110" y="222">REPLAY</text>
+    <text x="330" y="222">SNAPSHOTS</text>
+  </g>
+</svg>

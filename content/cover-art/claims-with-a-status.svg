@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="40" y="70" width="360" height="400" rx="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M40 120 H400" fill="none" stroke="#a7aaa2"/>
+    <g fill="none">
+      <rect x="60" y="150" width="86" height="34" rx="17" stroke="#f0eee7"/>
+      <path d="M166 167 H380" stroke="#353833"/>
+      <rect x="60" y="250" width="86" height="34" rx="17" stroke="#a7aaa2"/>
+      <path d="M166 267 H350" stroke="#353833"/>
+      <rect x="60" y="350" width="86" height="34" rx="17" stroke="#ff7b42" fill="#ff7b42" fill-opacity="0.2"/>
+      <path d="M166 367 H370" stroke="#353833"/>
+      <path d="M166 195 H300 M166 295 H280 M166 395 H320" stroke="#353833" stroke-width="2" stroke-dasharray="2 8"/>
+    </g>
+  </g>
+  <g font-size="12" letter-spacing="1" fill="#f0eee7" text-anchor="middle">
+    <text x="103" y="172">works</text>
+    <text x="103" y="272" fill="#a7aaa2">trying</text>
+    <text x="103" y="372" fill="#ff7b42">idea</text>
+  </g>
+  <text x="60" y="102" font-size="14" fill="#a7aaa2">data/claims.json</text>
+  <g fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 480 V545"/>
+    <path d="M122 537 L130 545 L138 537"/>
+  </g>
+  <text x="150" y="575" font-size="14" letter-spacing="3" fill="#f0eee7">STATUS + SOURCE</text>
+</svg>

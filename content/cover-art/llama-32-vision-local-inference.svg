@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g id="book-cover">
+      <rect x="150" y="60" width="140" height="150" rx="6" fill="#1e211e" stroke="#a7aaa2"/>
+      <path d="M166 60 V210" stroke="#353833"/>
+      <path d="M184 90 H270 M184 106 H250" stroke="#f0eee7"/>
+      <circle cx="228" cy="156" r="22" stroke="#a7aaa2"/>
+      <path d="M206 184 L222 168 L236 180 L250 164 L262 184" stroke="#353833"/>
+    </g>
+    <path d="M220 214 V250 M212 242 L220 250 L228 242" stroke="#a7aaa2"/>
+    <g id="processor">
+      <rect x="110" y="258" width="220" height="64" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    </g>
+    <path d="M220 326 V362 M212 354 L220 362 L228 354" stroke="#a7aaa2"/>
+    <g id="model">
+      <rect x="110" y="370" width="220" height="100" rx="10" fill="#141615" stroke="#ff7b42"/>
+      <g stroke="#a7aaa2">
+        <circle cx="150" cy="402" r="7"/>
+        <circle cx="150" cy="438" r="7"/>
+        <circle cx="220" cy="388" r="7"/>
+        <circle cx="220" cy="420" r="7"/>
+        <circle cx="220" cy="452" r="7"/>
+        <circle cx="290" cy="402" r="7"/>
+        <circle cx="290" cy="438" r="7"/>
+        <path d="M157 402 L213 388 M157 402 L213 420 M157 438 L213 420 M157 438 L213 452 M227 388 L283 402 M227 420 L283 402 M227 420 L283 438 M227 452 L283 438" stroke="#353833"/>
+      </g>
+    </g>
+    <path d="M220 474 V510 M212 502 L220 510 L228 502" stroke="#a7aaa2"/>
+    <g id="text-out" stroke="#f0eee7">
+      <path d="M120 540 H320 M120 560 H290 M120 580 H240"/>
+    </g>
+  </g>
+  <text x="220" y="304" font-size="12" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">PROCESSOR</text>
+  <text x="400" y="424" font-size="12" letter-spacing="2" text-anchor="end" fill="#a7aaa2">MODEL</text>
+</svg>

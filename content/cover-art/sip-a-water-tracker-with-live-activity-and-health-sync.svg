@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none">
+    <g id="activity">
+      <rect x="120" y="60" width="200" height="48" rx="24" fill="#141615" stroke="#a7aaa2"/>
+      <path d="M152 76 Q142 90 152 96 Q162 90 152 76Z" fill="#ff7b42" stroke="#ff7b42"/>
+      <text x="236" y="90" font-size="14" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#f0eee7" stroke="none">SIP</text>
+    </g>
+    <g id="glass">
+      <path d="M120 150 L320 150 L296 440 Q294 456 278 456 L162 456 Q146 456 144 440Z" fill="#1e211e" stroke="#a7aaa2"/>
+      <path d="M128 256 Q160 242 190 256 T252 256 T314 256 L296 440 Q294 456 278 456 L162 456 Q146 456 144 440Z" fill="#353833" stroke="#ff7b42" stroke-width="3"/>
+      <path d="M170 300 V390" stroke="#a7aaa2"/>
+    </g>
+    <g id="heart">
+      <path d="M220 560 C170 530 150 500 168 482 C184 468 208 476 220 496 C232 476 256 468 272 482 C290 500 270 530 220 560Z" fill="#1e211e" stroke="#a7aaa2"/>
+    </g>
+    <g id="sync" stroke="#a7aaa2">
+      <path d="M316 500 A32 32 0 0 1 350 540 M340 532 L350 540 L352 526"/>
+      <path d="M124 540 A32 32 0 0 1 90 500 M100 508 L90 500 L88 514"/>
+    </g>
+  </g>
+  <text x="220" y="590" font-size="12" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">APPLE HEALTH</text>
+</svg>

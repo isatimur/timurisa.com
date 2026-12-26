@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="60" y="60" width="320" height="200" rx="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M90 100 H350 M90 150 H350 M90 200 H350" stroke="#353833" stroke-width="2"/>
+    <rect x="84" y="86" width="24" height="24" rx="5" stroke="#f0eee7"/>
+    <path d="M90 98 L95 104 L104 92" stroke="#f0eee7"/>
+    <rect x="84" y="136" width="24" height="24" rx="5" stroke="#f0eee7"/>
+    <path d="M90 148 L95 154 L104 142" stroke="#f0eee7"/>
+    <rect x="84" y="186" width="24" height="24" rx="5" stroke="#f0eee7"/>
+    <path d="M90 198 L95 204 L104 192" stroke="#f0eee7"/>
+    <path d="M130 98 H300 M130 148 H260 M130 198 H320" stroke="#a7aaa2"/>
+    <path d="M220 270 V340" stroke="#ff7b42"/>
+    <path d="M210 330 L220 340 L230 330" stroke="#ff7b42"/>
+  </g>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+    <path d="M130 420 L220 465 L220 545 L130 500Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M220 465 L310 420 L310 500 L220 545Z" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M220 375 L310 420 L220 465 L130 420Z" fill="#ff7b42" stroke="#ff7b42"/>
+    <path d="M175 398 L265 443" stroke="#141615"/>
+  </g>
+  <text x="220" y="584" font-size="12" letter-spacing="3" text-anchor="middle" fill="#a7aaa2">OLLAMA</text>
+</svg>

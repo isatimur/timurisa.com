@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="220" cy="250" r="160" fill="#1e211e" stroke="#a7aaa2"/>
+    <ellipse cx="220" cy="250" rx="160" ry="50" stroke="#353833"/>
+    <ellipse cx="220" cy="250" rx="60" ry="160" stroke="#353833"/>
+    <ellipse cx="220" cy="250" rx="120" ry="160" stroke="#353833"/>
+    <path d="M220 90 V410" stroke="#353833"/>
+    <path d="M80 170 Q220 210 360 170 M80 330 Q220 290 360 330" stroke="#353833"/>
+    <g fill="#141615" stroke="#a7aaa2" stroke-width="2">
+      <circle cx="150" cy="150" r="7"/>
+      <circle cx="210" cy="124" r="7"/>
+      <circle cx="270" cy="140" r="7"/>
+      <circle cx="320" cy="190" r="7"/>
+      <circle cx="120" cy="220" r="7"/>
+      <circle cx="180" cy="196" r="7"/>
+      <circle cx="240" cy="210" r="7"/>
+      <circle cx="296" cy="250" r="7"/>
+      <circle cx="108" cy="290" r="7"/>
+      <circle cx="160" cy="270" r="7"/>
+      <circle cx="220" cy="280" r="7"/>
+      <circle cx="270" cy="320" r="7"/>
+      <circle cx="140" cy="340" r="7"/>
+      <circle cx="200" cy="360" r="7"/>
+      <circle cx="250" cy="376" r="7"/>
+      <circle cx="320" cy="300" r="7"/>
+    </g>
+    <path d="M180 196 Q220 150 270 140" stroke="#a7aaa2" stroke-dasharray="3 7"/>
+    <rect x="30" y="456" width="380" height="120" rx="12" fill="#141615" stroke="#ff7b42"/>
+  </g>
+  <text x="120" y="544" font-size="72" font-weight="700" text-anchor="middle" fill="#ff7b42">5</text>
+  <text x="180" y="508" font-size="12" letter-spacing="2" fill="#a7aaa2">DRAW CALLS</text>
+  <text x="180" y="536" font-size="12" letter-spacing="2" fill="#a7aaa2">SIXTEEN PINS</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="60" y="70" width="100" height="70" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="110" cy="105" r="14" fill="none" stroke="#a7aaa2"/>
+    <path d="M110 140 V210 H190" fill="none" stroke="#a7aaa2"/>
+    <path d="M182 202 L190 210 L182 218" fill="none" stroke="#a7aaa2"/>
+    <circle cx="260" cy="290" r="90" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="260" cy="290" r="58" fill="none" stroke="#353833"/>
+    <path d="M120 290 H170 M350 290 H390" fill="none" stroke="#353833" stroke-dasharray="4 8"/>
+    <g fill="#141615" stroke="#a7aaa2">
+      <rect x="226" y="270" width="68" height="44" rx="4"/>
+    </g>
+    <path d="M226 270 L260 296 L294 270" fill="none" stroke="#ff7b42"/>
+    <path d="M334 190 L316 224" fill="none" stroke="#ff7b42"/>
+    <circle cx="338" cy="182" r="10" fill="#ff7b42" stroke="none"/>
+    <rect x="280" y="480" width="100" height="70" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="330" cy="515" r="14" fill="none" stroke="#a7aaa2"/>
+    <path d="M330 480 V430 H300 L270 390" fill="none" stroke="#ff7b42"/>
+    <path d="M270 400 L270 390 L282 394" fill="none" stroke="#ff7b42"/>
+    <rect x="60" y="480" width="100" height="70" rx="10" fill="#1e211e" stroke="#353833" stroke-dasharray="6 6"/>
+    <path d="M90 505 L130 525 M130 505 L90 525" fill="none" stroke="#353833"/>
+    <path d="M110 480 V420 H190 L230 380" fill="none" stroke="#a7aaa2" stroke-dasharray="4 8"/>
+  </g>
+  <g font-size="12" letter-spacing="2" fill="#a7aaa2">
+    <text x="338" y="162" text-anchor="middle">RETAINED</text>
+    <text x="52" y="578">LAST WILL</text>
+    <text x="172" y="198">QoS</text>
+  </g>
+</svg>

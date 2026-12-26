@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <circle cx="60" cy="80" r="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="140" cy="80" r="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="220" cy="80" r="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="300" cy="80" r="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="380" cy="80" r="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M60 96 V130 Q60 150 90 160 L200 200 M140 96 V130 Q140 150 160 160 L205 195 M220 96 V190 M300 96 V130 Q300 150 280 160 L235 195 M380 96 V130 Q380 150 350 160 L240 200" stroke="#a7aaa2" stroke-width="2"/>
+    <path d="M220 190 L290 250 L220 310 L150 250Z" fill="#1e211e" stroke="#ff7b42"/>
+    <path d="M220 310 V380" stroke="#f0eee7"/>
+    <path d="M212 372 L220 380 L228 372" stroke="#f0eee7"/>
+    <rect x="130" y="390" width="180" height="56" rx="12" fill="#141615" stroke="#f0eee7"/>
+    <path d="M290 250 H360 V420 H320" stroke="#353833" stroke-dasharray="3 8"/>
+    <path d="M150 250 H100 V520" stroke="#a7aaa2" stroke-width="2"/>
+    <rect x="50" y="520" width="100" height="44" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M70 542 H130" stroke="#353833"/>
+  </g>
+  <text x="220" y="424" font-size="14" letter-spacing="1" text-anchor="middle" fill="#f0eee7">no captions</text>
+  <path d="M205 245 L217 257 L238 235" fill="none" stroke="#ff7b42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
