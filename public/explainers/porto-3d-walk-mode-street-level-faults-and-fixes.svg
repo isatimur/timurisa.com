@@ -10,6 +10,14 @@
     .step { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #ff7a45; }
     .head { font: 700 16px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #f1efe8; }
     .txt { font: 400 14px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #c4c2b9; }
+      svg>*:not(title):not(desc):not(style):not(.bg){transform-box:fill-box;transform-origin:center;animation:ex-pop .7s cubic-bezier(.34,1.56,.64,1) backwards}
+    svg>:nth-child(4){animation-delay:0ms}svg>:nth-child(5){animation-delay:45ms}svg>:nth-child(6){animation-delay:90ms}svg>:nth-child(7){animation-delay:135ms}svg>:nth-child(8){animation-delay:180ms}svg>:nth-child(9){animation-delay:225ms}svg>:nth-child(10){animation-delay:270ms}svg>:nth-child(11){animation-delay:315ms}svg>:nth-child(12){animation-delay:360ms}svg>:nth-child(13){animation-delay:405ms}svg>:nth-child(14){animation-delay:450ms}svg>:nth-child(15){animation-delay:495ms}svg>:nth-child(16){animation-delay:540ms}svg>:nth-child(17){animation-delay:585ms}svg>:nth-child(18){animation-delay:630ms}svg>:nth-child(19){animation-delay:675ms}svg>:nth-child(20){animation-delay:720ms}svg>:nth-child(21){animation-delay:765ms}svg>:nth-child(22){animation-delay:810ms}svg>:nth-child(23){animation-delay:855ms}svg>:nth-child(24){animation-delay:900ms}svg>:nth-child(25){animation-delay:945ms}svg>:nth-child(26){animation-delay:990ms}svg>:nth-child(27){animation-delay:1035ms}svg>:nth-child(28){animation-delay:1080ms}svg>:nth-child(29){animation-delay:1125ms}svg>:nth-child(30){animation-delay:1170ms}svg>:nth-child(31){animation-delay:1215ms}svg>:nth-child(32){animation-delay:1260ms}svg>:nth-child(33){animation-delay:1305ms}svg>:nth-child(34){animation-delay:1350ms}svg>:nth-child(35){animation-delay:1395ms}svg>:nth-child(36){animation-delay:1440ms}svg>:nth-child(37){animation-delay:1485ms}svg>:nth-child(38){animation-delay:1530ms}svg>:nth-child(39){animation-delay:1575ms}svg>:nth-child(40){animation-delay:1620ms}svg>:nth-child(41){animation-delay:1665ms}svg>:nth-child(42){animation-delay:1710ms}svg>:nth-child(43){animation-delay:1755ms}
+    .bar,.cache,.hot{animation:ex-pop .7s cubic-bezier(.34,1.56,.64,1) backwards,ex-glow 2.4s ease-in-out infinite}
+    [stroke-dasharray]{animation:ex-march 1.4s linear infinite}
+    @keyframes ex-pop{from{opacity:0;scale:.9;translate:0 10px}}
+    @keyframes ex-glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,122,69,0))}50%{filter:drop-shadow(0 0 7px rgba(255,122,69,.65))}}
+    @keyframes ex-march{to{stroke-dashoffset:-16}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   </style>
   <rect class="bg" width="760" height="500"/>
   <text class="title" x="20" y="34">Four faults: the measure before and after each fix</text>
