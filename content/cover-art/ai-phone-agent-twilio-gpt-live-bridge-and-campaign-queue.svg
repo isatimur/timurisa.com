@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g id="laptop">
+    <rect x="40" y="70" width="110" height="74" rx="8" fill="#1e211e" stroke="#a7aaa2" stroke-width="2"/>
+    <rect x="50" y="80" width="90" height="54" rx="3" fill="#141615"/>
+    <path d="M58 98 H92 M58 110 H116 M58 122 H80" stroke="#656b5d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M28 152 H162 L154 160 H36Z" fill="#353833" stroke="#a7aaa2" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <g id="path" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8">
+    <path d="M96 168 V214"/>
+    <path d="M96 288 V334"/>
+    <path d="M96 408 V454"/>
+  </g>
+  <g id="twilio">
+    <rect x="40" y="214" width="150" height="74" rx="12" fill="#232821" stroke="#656b5d" stroke-width="2"/>
+    <circle cx="82" cy="251" r="18" fill="none" stroke="#f0eee7" stroke-width="2.5"/>
+    <circle cx="75" cy="244" r="4" fill="#f0eee7"/>
+    <circle cx="89" cy="244" r="4" fill="#f0eee7"/>
+    <circle cx="75" cy="258" r="4" fill="#f0eee7"/>
+    <circle cx="89" cy="258" r="4" fill="#f0eee7"/>
+    <text x="114" y="256" font-size="14" font-weight="700" fill="#f0eee7">TWILIO</text>
+  </g>
+  <g id="bridge">
+    <rect x="40" y="334" width="150" height="74" rx="12" fill="#232821" stroke="#656b5d" stroke-width="2"/>
+    <path d="M62 371 H88 M128 371 H168" stroke="#a7aaa2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M88 371 Q108 346 128 371" fill="none" stroke="#a7aaa2" stroke-width="3" stroke-linecap="round"/>
+    <text x="115" y="396" font-size="10" letter-spacing="1.5" fill="#a7aaa2" text-anchor="middle">BRIDGE</text>
+  </g>
+  <g id="model">
+    <rect x="40" y="454" width="150" height="74" rx="12" fill="#1e211e" stroke="#ff7b42" stroke-width="2.5"/>
+    <text x="115" y="498" font-size="15" font-weight="700" fill="#f0eee7" text-anchor="middle">GPT-Live</text>
+  </g>
+  <g id="phone">
+    <rect x="262" y="214" width="128" height="238" rx="20" fill="#1e211e" stroke="#a7aaa2" stroke-width="2"/>
+    <rect x="272" y="238" width="108" height="186" rx="6" fill="#141615"/>
+    <rect x="304" y="224" width="44" height="5" rx="2.5" fill="#353833"/>
+    <path d="M300 352 q-8 -14 4 -26 l10 8 q-6 6 0 14 q6 8 14 2 l8 10 q-12 12 -26 -2z" transform="translate(6 -34)" fill="#ff7b42"/>
+    <path d="M334 270 q16 14 0 28 M344 262 q24 22 0 44" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g id="link" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8">
+    <path d="M190 251 H262"/>
+  </g>
+  <g id="goodbye">
+    <rect x="236" y="480" width="160" height="46" rx="23" fill="#1e211e" stroke="#a7aaa2" stroke-width="2"/>
+    <path d="M280 526 L270 546 L304 526Z" fill="#1e211e" stroke="#a7aaa2" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="278" y="520" width="28" height="8" fill="#1e211e"/>
+    <text x="316" y="509" font-size="16" font-weight="700" fill="#f0eee7" text-anchor="middle">Adeus</text>
+  </g>
+  <g id="retry">
+    <path d="M60 574 H350" stroke="#353833" stroke-width="2"/>
+    <g fill="#141615" stroke="#a7aaa2" stroke-width="2">
+      <circle cx="60" cy="574" r="9"/>
+      <circle cx="157" cy="574" r="9"/>
+      <circle cx="254" cy="574" r="9"/>
+    </g>
+    <circle cx="350" cy="574" r="11" fill="#ff7b42"/>
+    <path d="M254 556 Q205 532 157 556" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+    <path d="M165 548 L157 556 L168 560" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="205" y="610" font-size="11" letter-spacing="2" fill="#a7aaa2" text-anchor="middle">RETRY QUEUE</text>
+  </g>
+</svg>
