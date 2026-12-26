@@ -7,7 +7,8 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/timur_isachenko/Dev/timurisa.com/scripts/factory/weekly-review.sh</string>
+    <string>-c</string>
+    <string>C=/Users/timur_isachenko/.factory/scripts-weekly; [ -d "$C" ] || git -C /Users/timur_isachenko/Dev/timurisa.com worktree add -q --detach "$C" origin/main; git -C "$C" fetch -q origin main &amp;&amp; git -C "$C" checkout -q --detach origin/main &amp;&amp; exec /bin/bash "$C/scripts/factory/weekly-review.sh"</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>

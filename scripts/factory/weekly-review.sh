@@ -17,16 +17,7 @@ exec > >(tee -a "$LOG") 2>&1
 TG_DIR="$HOME/.claude/channels/telegram"
 STAMP=$(date +%Y-%m-%d)
 
-notify() {
-  local text="$1"
-  [ "$DRY" = 1 ] && { echo "[dry] would notify: $text"; return 0; }
-  [ -f "$TG_DIR/.env" ] || { echo "no telegram config"; return 0; }
-  local token chat
-  token=$(grep '^TELEGRAM_BOT_TOKEN=' "$TG_DIR/.env" | cut -d= -f2-)
-  chat=$(python3 -c "import json;print(json.load(open('$TG_DIR/access.json'))['allowFrom'][0])")
-  printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" |
-    curl -s -K - --data-urlencode "chat_id=$chat" --data-urlencode "text=$text" -o /dev/null || echo "telegram send failed"
-}
+. "$(cd "$(dirname "$0")" && pwd)/notify.sh"
 
 rm -rf "$WORK"/*; cd "$WORK"
 SCAN_FLAGS="--days 7 --json"; [ "$DRY" = 1 ] && SCAN_FLAGS="$SCAN_FLAGS --no-record"

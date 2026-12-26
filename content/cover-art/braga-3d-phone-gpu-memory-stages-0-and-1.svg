@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M40 540 H400" fill="none" stroke="#a7aaa2"/>
+    <rect x="70" y="140" width="110" height="400" rx="6" fill="#1e211e" stroke="#a7aaa2"/>
+    <rect x="260" y="306" width="110" height="234" rx="6" fill="#ff7b42" stroke="#ff7b42"/>
+    <g fill="none" stroke="#353833">
+      <path d="M86 180 H164 M86 220 H164 M86 260 H164 M86 300 H164 M86 340 H164 M86 380 H164 M86 420 H164 M86 460 H164 M86 500 H164"/>
+    </g>
+    <path d="M200 160 H228 V300 M220 290 L228 300 L236 290" fill="none" stroke="#a7aaa2"/>
+    <path d="M200 262 H400" fill="none" stroke="#f0eee7" stroke-dasharray="8 8"/>
+  </g>
+  <g font-size="16" font-weight="600" fill="#f0eee7">
+    <text x="70" y="124">359 MB</text>
+    <text x="250" y="294">203 to 212 MB</text>
+  </g>
+  <text x="250" y="250" font-size="12" letter-spacing="2" fill="#f0eee7">250 MB</text>
+  <text x="70" y="576" font-size="12" letter-spacing="2" fill="#a7aaa2">GPU MEMORY</text>
+</svg>

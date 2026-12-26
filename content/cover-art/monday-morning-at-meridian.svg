@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#a7aaa2" fill="#1e211e">
+      <rect x="40" y="90" width="104" height="94" rx="8"/>
+      <rect x="168" y="90" width="104" height="94" rx="8"/>
+      <rect x="296" y="90" width="104" height="94" rx="8"/>
+      <rect x="40" y="208" width="104" height="94" rx="8"/>
+      <rect x="168" y="208" width="104" height="94" rx="8"/>
+      <rect x="296" y="208" width="104" height="94" rx="8" stroke="#ff7b42"/>
+      <rect x="40" y="326" width="104" height="94" rx="8"/>
+      <rect x="168" y="326" width="104" height="94" rx="8"/>
+      <rect x="296" y="326" width="104" height="94" rx="8"/>
+      <rect x="40" y="444" width="104" height="94" rx="8"/>
+      <rect x="168" y="444" width="104" height="94" rx="8"/>
+      <rect x="296" y="444" width="104" height="94" rx="8"/>
+    </g>
+    <g stroke="#353833">
+      <path d="M56 114 H112 M56 130 H96 M184 114 H240 M184 130 H224 M312 114 H368 M312 130 H352"/>
+      <path d="M56 232 H112 M56 248 H96 M184 232 H240 M184 248 H224 M312 232 H368 M312 248 H352"/>
+      <path d="M56 350 H112 M56 366 H96 M184 350 H240 M184 366 H224 M312 350 H368 M312 366 H352"/>
+      <path d="M56 468 H112 M56 484 H96 M184 468 H240 M184 484 H224 M312 468 H368 M312 484 H352"/>
+    </g>
+    <g stroke="#a7aaa2">
+      <path d="M110 160 L118 168 L130 152"/>
+      <path d="M238 160 L246 168 L258 152"/>
+      <path d="M366 160 L374 168 L386 152"/>
+      <path d="M110 278 L118 286 L130 270"/>
+      <path d="M238 278 L246 286 L258 270"/>
+      <path d="M110 396 L118 404 L130 388"/>
+      <path d="M238 396 L246 404 L258 388"/>
+      <path d="M366 396 L374 404 L386 388"/>
+      <path d="M110 514 L118 522 L130 506"/>
+      <path d="M238 514 L246 522 L258 506"/>
+      <path d="M366 514 L374 522 L386 506"/>
+    </g>
+    <g stroke="#ff7b42">
+      <path d="M366 278 L374 286 L386 270"/>
+    </g>
+  </g>
+  <text x="220" y="584" font-size="12" letter-spacing="3" text-anchor="middle" fill="#a7aaa2">TWELVE PULL REQUESTS</text>
+  <text x="40" y="68" font-size="12" letter-spacing="3" fill="#f0eee7">MONDAY</text>
+</svg>

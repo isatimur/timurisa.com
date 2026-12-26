@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="150" y="70" width="140" height="56" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M220 126 V170" fill="none" stroke="#353833" stroke-dasharray="4 8"/>
+    <path d="M220 170 V200 M212 192 L220 200 L228 192" fill="none" stroke="#a7aaa2"/>
+    <path d="M70 230 H370 V550 H70Z" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M70 230 L110 200 H330 L370 230" fill="#1e211e" stroke="#a7aaa2"/>
+    <g fill="#1e211e" stroke="#353833">
+      <rect x="96" y="262" width="248" height="52" rx="6"/>
+      <rect x="96" y="332" width="248" height="52" rx="6"/>
+      <rect x="96" y="402" width="248" height="52" rx="6"/>
+    </g>
+    <g fill="none" stroke="#f0eee7">
+      <path d="M116 288 L124 296 L138 280"/>
+      <path d="M116 358 L124 366 L138 350"/>
+      <path d="M116 428 L124 436 L138 420"/>
+    </g>
+    <g fill="none" stroke="#a7aaa2">
+      <path d="M158 288 H320 M158 358 H300 M158 428 H310"/>
+    </g>
+    <circle cx="220" cy="504" r="22" fill="#ff7b42" stroke="none"/>
+    <path d="M209 504 L217 512 L232 495" fill="none" stroke="#141615" stroke-width="3.5"/>
+  </g>
+  <text x="220" y="105" font-size="12" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">ANSWER</text>
+</svg>

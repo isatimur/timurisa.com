@@ -16,18 +16,7 @@ LOG="$LOG_DIR/skill-improve-$(date +%Y%m%d-%H%M%S).log"
 exec > >(tee -a "$LOG") 2>&1
 TG_DIR="$HOME/.claude/channels/telegram"
 
-notify() {
-  local text="$1"
-  [ "$DRY" = 1 ] && { echo "[dry] would notify: $text"; return 0; }
-  [ -f "$TG_DIR/.env" ] || { echo "no telegram config"; return 0; }
-  local token chat status
-  token=$(grep '^TELEGRAM_BOT_TOKEN=' "$TG_DIR/.env" | cut -d= -f2- || true)
-  chat=$(python3 -c "import json;print(json.load(open('$TG_DIR/access.json'))['allowFrom'][0])" || true)
-  [ -n "$token" ] && [ -n "$chat" ] || { echo "telegram config incomplete"; return 0; }
-  status=$(printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" |
-    curl -s -K - --data-urlencode "chat_id=$chat" --data-urlencode "text=$text" -o /dev/null -w '%{http_code}' || true)
-  if [ "$status" = 200 ]; then echo "telegram sent"; else echo "telegram send failed (HTTP ${status:-none})"; fi
-}
+. "$FACTORY_SCRIPTS/notify.sh"
 trap 'notify "Skill improve ($STAMP) failed at line $LINENO. Skills may be partly changed; undo: cp -R $BACKUP/. $SKILLS/ (log: $LOG)"' ERR
 
 find "$WORK" -mindepth 1 -delete; cd "$WORK"

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+    <path d="M60 400 L220 480 L380 400 L220 320Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M60 400 V430 L220 510 V480Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M220 480 V510 L380 430 V400Z" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M60 400 V350 L220 430 V480Z" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M220 430 L380 350 V400 L220 480Z" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M60 350 L220 270 L380 350 L220 430Z" fill="#141615" stroke="#a7aaa2"/>
+    <path d="M60 350 L220 270 L380 350" fill="none" stroke="#a7aaa2"/>
+    <path d="M190 330 L220 315 L250 330 L220 345Z" fill="#a7aaa2" stroke="#141615"/>
+    <path d="M190 330 V362 L220 377 V345Z" fill="#a7aaa2" stroke="#141615"/>
+    <path d="M220 345 V377 L250 362 V330Z" fill="#353833" stroke="#141615"/>
+    <path d="M250 340 L330 300 L370 320" fill="none" stroke="#a7aaa2" stroke-dasharray="4 9"/>
+  </g>
+  <g fill="none" stroke="#ff7b42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M290 150 L370 190" stroke="#a7aaa2" stroke-dasharray="4 9"/>
+    <circle cx="330" cy="150" r="26"/>
+    <path d="M318 138 L342 162 M342 138 L318 162"/>
+  </g>
+  <g fill="none" stroke="#f0eee7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="150" cy="140" r="22"/>
+    <path d="M140 140 L147 147 L161 132"/>
+  </g>
+</svg>

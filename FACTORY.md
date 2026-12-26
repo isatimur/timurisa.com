@@ -19,6 +19,7 @@ Only these. Read `factory/sources.txt` for the list. Anything else is off limits
 
 ## Pipeline
 
+0. **Wait.** If a PR with the `factory` label is still open, the run stops and messages the owner. One post waits for review at a time. The runner reinstalls `node_modules` with `npm ci` when `package-lock.json` changes.
 1. **Pick.** Take the first unchecked topic in `factory/backlog.md`. If none, scan the allowlist for new commits, handoff notes, and book notes since `lastSourceScan` in `factory/state.json`, add 5 topics, then pick one.
 2. **Write.** Follow `factory/prompts/writer.md`. Output: a draft in `content/drafts/stories/<slug>.md`, and `factory/sources/<slug>.md` listing each fact with a `Source:` path.
 3. **Review.** A separate agent with no memory of the writing follows `factory/prompts/reviewer.md`. It writes `factory/reviews/<slug>.md` that ends with `VERDICT: PASS` or `VERDICT: FAIL`. One rewrite round is allowed.
@@ -37,6 +38,7 @@ Only these. Read `factory/sources.txt` for the list. Anything else is off limits
 
 ## When to message the owner (and only then)
 
+- A post PR still waits for review when the next run starts.
 - The gate fails twice for the same post.
 - The reviewer fails the rewrite.
 - A deploy of a merged PR does not reach Ready.
@@ -45,6 +47,7 @@ Only these. Read `factory/sources.txt` for the list. Anything else is off limits
 ## Files
 
 - `scripts/factory/verify.mjs` is the gate. `scripts/factory/run.sh` is the runner. `factory/launchd/` holds the schedule.
+- Each launchd job runs its script from its own worktree under `~/.factory/scripts-<job>`, set to `origin/main` before each run. The owner's checkout can be on any branch; the jobs still run merged code. `HOME_REPO` stays `~/Dev/timurisa.com`, for `.env.local` and the git repository.
 - `.github/workflows/verify.yml` runs the gate on every PR. `.github/workflows/dependabot-automerge.yml` handles maintenance.
 - `factory/state.json` holds run state. `factory/backlog.md` holds topics.
 

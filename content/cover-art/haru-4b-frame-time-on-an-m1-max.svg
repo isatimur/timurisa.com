@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke="#a7aaa2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 150 L64 150 L76 100 L92 200 L108 70 L124 230 L140 120 L156 170 L172 140 L196 150 L230 150 L246 120 L262 180 L278 150 L330 150 L346 134 L362 166 L378 150 L400 150"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="40" y="290" width="360" height="40" rx="6" fill="#1e211e" stroke="#a7aaa2"/>
+    <rect x="40" y="370" width="116" height="40" rx="6" fill="#a7aaa2" stroke="#a7aaa2"/>
+    <rect x="40" y="440" width="84" height="40" rx="6" fill="#ff7b42" stroke="#ff7b42"/>
+    <path d="M40 270 V500 M400 270 V500" fill="none" stroke="#353833" stroke-dasharray="4 8"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#f0eee7">
+    <text x="40" y="270">133 ms</text>
+    <text x="168" y="396">43 ms</text>
+    <text x="136" y="466">31 ms</text>
+  </g>
+  <g font-size="12" letter-spacing="2" fill="#a7aaa2">
+    <text x="40" y="540">M1 MAX</text>
+    <text x="168" y="412">bfloat16</text>
+    <text x="136" y="482">8-bit</text>
+  </g>
+</svg>

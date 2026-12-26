@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <rect x="60" y="80" width="320" height="220" rx="12" fill="#141615" stroke="#a7aaa2" stroke-dasharray="10 8"/>
+    <g fill="none" stroke="#a7aaa2">
+      <path d="M60 112 H380"/>
+    </g>
+    <g fill="#353833" stroke="none">
+      <circle cx="84" cy="96" r="5"/>
+      <circle cx="104" cy="96" r="5"/>
+      <circle cx="124" cy="96" r="5"/>
+    </g>
+    <g fill="#1e211e" stroke="#353833">
+      <rect x="82" y="134" width="130" height="70" rx="6"/>
+      <rect x="228" y="134" width="130" height="70" rx="6"/>
+      <rect x="82" y="216" width="276" height="62" rx="6"/>
+    </g>
+    <g fill="none" stroke="#ff7b42">
+      <path d="M62 150 V82 H130 M310 82 H378 V150 M378 230 V298 H310 M130 298 H62 V230" transform="translate(0 0)"/>
+    </g>
+    <g fill="none" stroke="#a7aaa2">
+      <path d="M220 300 V350 M212 342 L220 350 L228 342"/>
+    </g>
+    <g fill="#1e211e" stroke="#a7aaa2">
+      <rect x="40" y="380" width="64" height="48" rx="5"/>
+      <rect x="116" y="380" width="64" height="48" rx="5"/>
+      <rect x="192" y="380" width="64" height="48" rx="5"/>
+      <rect x="268" y="380" width="64" height="48" rx="5"/>
+      <rect x="344" y="380" width="64" height="48" rx="5" stroke="#ff7b42"/>
+    </g>
+    <g fill="none" stroke="#353833">
+      <path d="M50 396 H94 M126 396 H170 M202 396 H246 M278 396 H322 M354 396 H398"/>
+      <path d="M50 410 H80 M126 410 H156 M202 410 H232 M278 410 H308 M354 410 H384"/>
+    </g>
+  </g>
+  <g font-size="14" font-weight="600" fill="#f0eee7">
+    <text x="40" y="480">Playwright</text>
+  </g>
+  <g font-size="12" letter-spacing="1" fill="#a7aaa2">
+    <text x="40" y="510">Linear  Resend  Raycast</text>
+    <text x="40" y="530">Cursor  Framer</text>
+  </g>
+</svg>

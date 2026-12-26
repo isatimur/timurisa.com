@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none">
+    <g id="rule">
+      <rect x="60" y="70" width="320" height="130" rx="10" fill="#1e211e" stroke="#a7aaa2"/>
+      <text x="84" y="104" font-size="14" font-weight="700" letter-spacing="3" fill="#f0eee7" stroke="none">EARS</text>
+      <path d="M84 128 H356 M84 148 H320 M84 168 H340" stroke="#a7aaa2"/>
+    </g>
+    <path d="M220 206 V256 M210 246 L220 256 L230 246" stroke="#a7aaa2"/>
+    <g id="invariant">
+      <rect x="110" y="262" width="220" height="44" rx="22" fill="#353833" stroke="#a7aaa2"/>
+      <text x="220" y="290" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle" fill="#f0eee7" stroke="none">INVARIANT</text>
+    </g>
+    <path d="M220 312 V352 M210 342 L220 352 L230 342" stroke="#a7aaa2"/>
+    <g id="inputs" fill="#a7aaa2" stroke="none">
+      <circle cx="50" cy="390" r="5"/><circle cx="88" cy="390" r="5"/><circle cx="126" cy="390" r="5"/><circle cx="164" cy="390" r="5"/><circle cx="202" cy="390" r="5"/><circle cx="240" cy="390" r="5"/><circle cx="278" cy="390" r="5"/><circle cx="316" cy="390" r="5"/><circle cx="354" cy="390" r="5"/><circle cx="392" cy="390" r="5"/>
+      <circle cx="50" cy="425" r="5"/><circle cx="88" cy="425" r="5"/><circle cx="126" cy="425" r="5"/><circle cx="164" cy="425" r="5"/><circle cx="202" cy="425" r="5"/><circle cx="240" cy="425" r="5"/><circle cx="278" cy="425" r="5"/><circle cx="316" cy="425" r="5"/><circle cx="354" cy="425" r="5"/><circle cx="392" cy="425" r="5"/>
+      <circle cx="50" cy="460" r="5"/><circle cx="88" cy="460" r="5"/><circle cx="126" cy="460" r="5"/><circle cx="164" cy="460" r="5"/><circle cx="202" cy="460" r="5"/><circle cx="240" cy="460" r="5"/><circle cx="278" cy="460" r="5"/><circle cx="354" cy="460" r="5"/><circle cx="392" cy="460" r="5"/>
+      <circle cx="50" cy="495" r="5"/><circle cx="88" cy="495" r="5"/><circle cx="126" cy="495" r="5"/><circle cx="164" cy="495" r="5"/><circle cx="202" cy="495" r="5"/><circle cx="240" cy="495" r="5"/><circle cx="278" cy="495" r="5"/><circle cx="316" cy="495" r="5"/><circle cx="354" cy="495" r="5"/><circle cx="392" cy="495" r="5"/>
+    </g>
+    <g id="counterexample" stroke="#ff7b42" stroke-width="4">
+      <path d="M306 450 L326 470 M326 450 L306 470"/>
+      <circle cx="316" cy="460" r="20"/>
+    </g>
+  </g>
+  <text x="220" y="556" font-size="12" letter-spacing="2" text-anchor="middle" fill="#a7aaa2">COUNTEREXAMPLE</text>
+</svg>

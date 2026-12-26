@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 80 V190" stroke="#a7aaa2"/>
+    <path d="M110 214 V326" stroke="#ff7b42" stroke-dasharray="3 10"/>
+    <path d="M110 350 V440" stroke="#a7aaa2"/>
+    <circle cx="110" cy="80" r="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="110" cy="202" r="14" fill="#141615" stroke="#ff7b42"/>
+    <circle cx="110" cy="338" r="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <circle cx="110" cy="440" r="14" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M130 202 H170" stroke="#ff7b42"/>
+    <rect x="170" y="178" width="190" height="48" rx="8" fill="#1e211e" stroke="#ff7b42"/>
+    <path d="M130 338 H170" stroke="#a7aaa2"/>
+    <rect x="170" y="314" width="190" height="48" rx="8" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M60 520 H380" stroke="#353833"/>
+    <rect x="40" y="546" width="190" height="44" rx="8" fill="#1e211e" stroke="#a7aaa2"/>
+    <path d="M240 568 H290 M282 560 L290 568 L282 576" stroke="#a7aaa2"/>
+    <rect x="300" y="540" width="90" height="56" rx="6" fill="#141615" stroke="#353833"/>
+    <path d="M316 560 H374 M316 576 H356" stroke="#a7aaa2"/>
+  </g>
+  <g font-size="12" fill="#f0eee7">
+    <text x="186" y="207">import coast.js</text>
+    <text x="186" y="343">coast.js</text>
+    <text x="56" y="573">data/fits.json</text>
+  </g>
+  <g font-size="12" letter-spacing="1.5" fill="#a7aaa2">
+    <text x="170" y="392">NEXT COMMIT</text>
+  </g>
+</svg>

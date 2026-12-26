@@ -1,12 +1,13 @@
 // Renders one 1200x630 cover per local post into public/blog-covers/<slug>.webp.
 // Palette comes from DESIGN.md. The motif is seeded by the slug, so a rerun gives the same image.
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 
 const W = 1200;
 const H = 630;
 const OUT = new URL('../public/blog-covers/', import.meta.url);
+const ART = new URL('../content/cover-art/', import.meta.url);
 const posts = JSON.parse(readFileSync(new URL('../content/posts/archive.json', import.meta.url), 'utf8'));
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -55,6 +56,15 @@ function motif(slug) {
   return shapes.join('');
 }
 
+// A post can replace the seeded motif with hand-drawn art: content/cover-art/<slug>.svg,
+// a standalone SVG with viewBox "0 0 440 630". It fills the right panel over the grid.
+function art(slug) {
+  const file = new URL(`${slug}.svg`, ART);
+  if (!existsSync(file)) return motif(slug);
+  const inner = readFileSync(file, 'utf8').replace(/<\?xml[^>]*\?>/, '').replace(/<svg/, '<svg x="760" y="0" width="440" height="630"');
+  return inner;
+}
+
 function svg(post) {
   const slug = post.slug.current;
   const roomy = wrap(post.title, 20, 99);
@@ -76,7 +86,7 @@ function svg(post) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <rect width="${W}" height="${H}" fill="#141615"/>
 ${grid}
-${motif(slug)}
+${art(slug)}
 <text x="72" y="96" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#ff7b42">${category}</text>
 <text x="72" y="210" font-family="Helvetica, Arial, sans-serif" font-size="${size}" font-weight="600" fill="#f0eee7">${tspans}</text>
 <text x="72" y="${H - 64}" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#f0eee7">ti<tspan fill="#ff7b42">.</tspan></text>
