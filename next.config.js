@@ -14,7 +14,10 @@ const nextConfig = {
     // Static artifacts live at public/a/<slug>/index.html (see scripts/publish-artifact.sh).
     async rewrites() {
         return {
-            beforeFiles: [{ source: "/a/:slug", destination: "/a/:slug/index.html" }],
+            beforeFiles: [
+                { source: "/a/:slug", destination: "/a/:slug/index.html" },
+                { source: "/explainers/:slug([a-z0-9-]+)", destination: "/explainers/:slug/index.html" },
+            ],
         }
     },
 }
