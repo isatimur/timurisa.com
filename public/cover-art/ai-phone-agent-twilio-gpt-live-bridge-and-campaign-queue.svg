@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.34,1.56,.64,1) backwards,jelly 4s ease-in-out infinite}svg>:nth-child(1){animation-delay:55ms,-410ms;animation-duration:.9s,3.95s}svg>:nth-child(2){animation-delay:110ms,-820ms;animation-duration:.9s,4.50s}svg>:nth-child(3){animation-delay:165ms,-1230ms;animation-duration:.9s,5.05s}svg>:nth-child(4){animation-delay:220ms,-1640ms;animation-duration:.9s,3.40s}svg>:nth-child(5){animation-delay:275ms,-2050ms;animation-duration:.9s,3.95s}svg>:nth-child(6){animation-delay:330ms,-2460ms;animation-duration:.9s,4.50s}svg>:nth-child(7){animation-delay:385ms,-2870ms;animation-duration:.9s,5.05s}svg>:nth-child(8){animation-delay:440ms,-3280ms;animation-duration:.9s,3.40s}svg>:nth-child(9){animation-delay:495ms,-3690ms;animation-duration:.9s,3.95s}svg>:nth-child(10){animation-delay:550ms,-4100ms;animation-duration:.9s,4.50s}svg>:nth-child(11){animation-delay:605ms,-4510ms;animation-duration:.9s,5.05s}svg>:nth-child(12){animation-delay:660ms,-4920ms;animation-duration:.9s,3.40s}svg>:nth-child(13){animation-delay:715ms,-5330ms;animation-duration:.9s,3.95s}svg>:nth-child(14){animation-delay:770ms,-5740ms;animation-duration:.9s,4.50s}svg>:nth-child(15){animation-delay:825ms,-6150ms;animation-duration:.9s,5.05s}svg>:nth-child(16){animation-delay:880ms,-6560ms;animation-duration:.9s,3.40s}svg>:nth-child(17){animation-delay:935ms,-6970ms;animation-duration:.9s,3.95s}svg>:nth-child(18){animation-delay:990ms,-7380ms;animation-duration:.9s,4.50s}svg>:nth-child(19){animation-delay:1045ms,-7790ms;animation-duration:.9s,5.05s}svg>:nth-child(20){animation-delay:1100ms,-8200ms;animation-duration:.9s,3.40s}svg>:nth-child(21){animation-delay:1155ms,-8610ms;animation-duration:.9s,3.95s}svg>:nth-child(22){animation-delay:1210ms,-9020ms;animation-duration:.9s,4.50s}svg>:nth-child(23){animation-delay:1265ms,-9430ms;animation-duration:.9s,5.05s}svg>:nth-child(24){animation-delay:1320ms,-9840ms;animation-duration:.9s,3.40s}[fill="#ff7b42"],[stroke="#ff7b42"]{animation:pulse 2s ease-in-out infinite}[stroke-dasharray]{animation:march 1.2s linear infinite}svg>.spark{animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{opacity:0;scale:.5 1.3;rotate:-8deg;translate:0 24px}60%{opacity:1;scale:1.12 .9;rotate:2deg;translate:0 -6px}100%{scale:1;rotate:0deg;translate:0 0}}@keyframes hop{0%,100%{translate:0 0;scale:1 1}18%{translate:0 0;scale:1.06 .92}45%{translate:0 -13px;scale:.97 1.05}70%{translate:0 0;scale:1.04 .95}85%{scale:.99 1.01}}@keyframes wiggle{0%,100%{rotate:0deg}20%{rotate:-3.2deg}40%{rotate:2.6deg}60%{rotate:-1.6deg}80%{rotate:1deg}}@keyframes sway{0%,100%{translate:-7px 0;rotate:-1.4deg}50%{translate:7px -4px;rotate:1.4deg}}@keyframes jelly{0%,100%{scale:1 1}25%{scale:1.07 .94}50%{scale:.95 1.06}75%{scale:1.04 .97}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.1;filter:drop-shadow(0 0 9px rgba(255,123,66,.75))}}@keyframes march{to{stroke-dashoffset:-18}}@keyframes twinkle{0%,100%{opacity:0;scale:0;rotate:0deg}50%{opacity:1;scale:1;rotate:90deg}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.spark{display:none}}</style>
+  <g id="laptop">
+    <rect x="40" y="70" width="110" height="74" rx="8" fill="#1e211e" stroke="#a7aaa2" stroke-width="2"/>
+    <rect x="50" y="80" width="90" height="54" rx="3" fill="#141615"/>
+    <path d="M58 98 H92 M58 110 H116 M58 122 H80" stroke="#656b5d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M28 152 H162 L154 160 H36Z" fill="#353833" stroke="#a7aaa2" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <g id="path" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8">
+    <path d="M96 168 V214"/>
+    <path d="M96 288 V334"/>
+    <path d="M96 408 V454"/>
+  </g>
+  <g id="twilio">
+    <rect x="40" y="214" width="150" height="74" rx="12" fill="#232821" stroke="#656b5d" stroke-width="2"/>
+    <circle cx="82" cy="251" r="18" fill="none" stroke="#f0eee7" stroke-width="2.5"/>
+    <circle cx="75" cy="244" r="4" fill="#f0eee7"/>
+    <circle cx="89" cy="244" r="4" fill="#f0eee7"/>
+    <circle cx="75" cy="258" r="4" fill="#f0eee7"/>
+    <circle cx="89" cy="258" r="4" fill="#f0eee7"/>
+    <text x="114" y="256" font-size="14" font-weight="700" fill="#f0eee7">TWILIO</text>
+  </g>
+  <g id="bridge">
+    <rect x="40" y="334" width="150" height="74" rx="12" fill="#232821" stroke="#656b5d" stroke-width="2"/>
+    <path d="M62 371 H88 M128 371 H168" stroke="#a7aaa2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M88 371 Q108 346 128 371" fill="none" stroke="#a7aaa2" stroke-width="3" stroke-linecap="round"/>
+    <text x="115" y="396" font-size="10" letter-spacing="1.5" fill="#a7aaa2" text-anchor="middle">BRIDGE</text>
+  </g>
+  <g id="model">
+    <rect x="40" y="454" width="150" height="74" rx="12" fill="#1e211e" stroke="#ff7b42" stroke-width="2.5"/>
+    <text x="115" y="498" font-size="15" font-weight="700" fill="#f0eee7" text-anchor="middle">GPT-Live</text>
+  </g>
+  <g id="phone">
+    <rect x="262" y="214" width="128" height="238" rx="20" fill="#1e211e" stroke="#a7aaa2" stroke-width="2"/>
+    <rect x="272" y="238" width="108" height="186" rx="6" fill="#141615"/>
+    <rect x="304" y="224" width="44" height="5" rx="2.5" fill="#353833"/>
+    <path d="M300 352 q-8 -14 4 -26 l10 8 q-6 6 0 14 q6 8 14 2 l8 10 q-12 12 -26 -2z" transform="translate(6 -34)" fill="#ff7b42"/>
+    <path d="M334 270 q16 14 0 28 M344 262 q24 22 0 44" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g id="link" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8">
+    <path d="M190 251 H262"/>
+  </g>
+  <g id="goodbye">
+    <rect x="236" y="480" width="160" height="46" rx="23" fill="#1e211e" stroke="#a7aaa2" stroke-width="2"/>
+    <path d="M280 526 L270 546 L304 526Z" fill="#1e211e" stroke="#a7aaa2" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="278" y="520" width="28" height="8" fill="#1e211e"/>
+    <text x="316" y="509" font-size="16" font-weight="700" fill="#f0eee7" text-anchor="middle">Adeus</text>
+  </g>
+  <g id="retry">
+    <path d="M60 574 H350" stroke="#353833" stroke-width="2"/>
+    <g fill="#141615" stroke="#a7aaa2" stroke-width="2">
+      <circle cx="60" cy="574" r="9"/>
+      <circle cx="157" cy="574" r="9"/>
+      <circle cx="254" cy="574" r="9"/>
+    </g>
+    <circle cx="350" cy="574" r="11" fill="#ff7b42"/>
+    <path d="M254 556 Q205 532 157 556" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+    <path d="M165 548 L157 556 L168 560" fill="none" stroke="#ff7b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="205" y="610" font-size="11" letter-spacing="2" fill="#a7aaa2" text-anchor="middle">RETRY QUEUE</text>
+  </g>
+<path class="spark" fill="#ff7b42" style="animation-delay:-1.47s;animation-duration:2.50s" d="M152.2 303.7L154.5 309.8L160.6 312.2L154.5 314.6L152.2 320.6L149.8 314.6L143.7 312.2L149.8 309.8Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.93s;animation-duration:3.16s" d="M400.5 58.0L403.8 66.3L412.1 69.6L403.8 72.9L400.5 81.2L397.3 72.9L388.9 69.6L397.3 66.3Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.78s;animation-duration:2.25s" d="M284.9 21.2L286.6 25.7L291.1 27.4L286.6 29.2L284.9 33.7L283.1 29.2L278.7 27.4L283.1 25.7Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-0.30s;animation-duration:2.28s" d="M198.0 181.4L201.0 189.1L208.6 192.1L201.0 195.1L198.0 202.7L195.0 195.1L187.3 192.1L195.0 189.1Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.80s;animation-duration:2.03s" d="M110.5 276.1L112.6 281.5L117.9 283.6L112.6 285.7L110.5 291.1L108.4 285.7L103.0 283.6L108.4 281.5Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.21s;animation-duration:2.27s" d="M124.0 596.7L126.4 603.0L132.6 605.4L126.4 607.8L124.0 614.1L121.6 607.8L115.3 605.4L121.6 603.0Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-0.63s;animation-duration:2.21s" d="M398.3 395.3L400.4 400.8L405.9 403.0L400.4 405.1L398.3 410.7L396.1 405.1L390.6 403.0L396.1 400.8Z"/></svg>

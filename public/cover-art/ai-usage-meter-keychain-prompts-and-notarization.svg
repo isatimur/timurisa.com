@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" font-family="Helvetica, Arial, sans-serif"><style>svg>*{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.34,1.56,.64,1) backwards,jelly 4s ease-in-out infinite}svg>:nth-child(1){animation-delay:55ms,-410ms;animation-duration:.9s,3.95s}svg>:nth-child(2){animation-delay:110ms,-820ms;animation-duration:.9s,4.50s}svg>:nth-child(3){animation-delay:165ms,-1230ms;animation-duration:.9s,5.05s}svg>:nth-child(4){animation-delay:220ms,-1640ms;animation-duration:.9s,3.40s}svg>:nth-child(5){animation-delay:275ms,-2050ms;animation-duration:.9s,3.95s}svg>:nth-child(6){animation-delay:330ms,-2460ms;animation-duration:.9s,4.50s}svg>:nth-child(7){animation-delay:385ms,-2870ms;animation-duration:.9s,5.05s}svg>:nth-child(8){animation-delay:440ms,-3280ms;animation-duration:.9s,3.40s}svg>:nth-child(9){animation-delay:495ms,-3690ms;animation-duration:.9s,3.95s}svg>:nth-child(10){animation-delay:550ms,-4100ms;animation-duration:.9s,4.50s}svg>:nth-child(11){animation-delay:605ms,-4510ms;animation-duration:.9s,5.05s}svg>:nth-child(12){animation-delay:660ms,-4920ms;animation-duration:.9s,3.40s}svg>:nth-child(13){animation-delay:715ms,-5330ms;animation-duration:.9s,3.95s}svg>:nth-child(14){animation-delay:770ms,-5740ms;animation-duration:.9s,4.50s}svg>:nth-child(15){animation-delay:825ms,-6150ms;animation-duration:.9s,5.05s}svg>:nth-child(16){animation-delay:880ms,-6560ms;animation-duration:.9s,3.40s}svg>:nth-child(17){animation-delay:935ms,-6970ms;animation-duration:.9s,3.95s}svg>:nth-child(18){animation-delay:990ms,-7380ms;animation-duration:.9s,4.50s}svg>:nth-child(19){animation-delay:1045ms,-7790ms;animation-duration:.9s,5.05s}svg>:nth-child(20){animation-delay:1100ms,-8200ms;animation-duration:.9s,3.40s}svg>:nth-child(21){animation-delay:1155ms,-8610ms;animation-duration:.9s,3.95s}svg>:nth-child(22){animation-delay:1210ms,-9020ms;animation-duration:.9s,4.50s}svg>:nth-child(23){animation-delay:1265ms,-9430ms;animation-duration:.9s,5.05s}svg>:nth-child(24){animation-delay:1320ms,-9840ms;animation-duration:.9s,3.40s}[fill="#ff7b42"],[stroke="#ff7b42"]{animation:pulse 2s ease-in-out infinite}[stroke-dasharray]{animation:march 1.2s linear infinite}svg>.spark{animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{opacity:0;scale:.5 1.3;rotate:-8deg;translate:0 24px}60%{opacity:1;scale:1.12 .9;rotate:2deg;translate:0 -6px}100%{scale:1;rotate:0deg;translate:0 0}}@keyframes hop{0%,100%{translate:0 0;scale:1 1}18%{translate:0 0;scale:1.06 .92}45%{translate:0 -13px;scale:.97 1.05}70%{translate:0 0;scale:1.04 .95}85%{scale:.99 1.01}}@keyframes wiggle{0%,100%{rotate:0deg}20%{rotate:-3.2deg}40%{rotate:2.6deg}60%{rotate:-1.6deg}80%{rotate:1deg}}@keyframes sway{0%,100%{translate:-7px 0;rotate:-1.4deg}50%{translate:7px -4px;rotate:1.4deg}}@keyframes jelly{0%,100%{scale:1 1}25%{scale:1.07 .94}50%{scale:.95 1.06}75%{scale:1.04 .97}}@keyframes pulse{0%,100%{opacity:.8;scale:1;filter:drop-shadow(0 0 0 rgba(255,123,66,0))}50%{opacity:1;scale:1.1;filter:drop-shadow(0 0 9px rgba(255,123,66,.75))}}@keyframes march{to{stroke-dashoffset:-18}}@keyframes twinkle{0%,100%{opacity:0;scale:0;rotate:0deg}50%{opacity:1;scale:1;rotate:90deg}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.spark{display:none}}</style>
+  <g id="menubar">
+    <rect x="40" y="60" width="360" height="34" rx="8" fill="#1e211e" stroke="#353833" stroke-width="1.5"/>
+    <rect x="58" y="72" width="40" height="10" rx="5" fill="#353833"/>
+    <rect x="108" y="72" width="28" height="10" rx="5" fill="#353833"/>
+    <rect x="320" y="70" width="60" height="14" rx="7" fill="#ff7b42"/>
+    <rect x="328" y="75" width="30" height="4" rx="2" fill="#141615"/>
+  </g>
+  <g id="prompt-back">
+    <rect x="96" y="136" width="260" height="150" rx="14" fill="#1e211e" stroke="#353833" stroke-width="1.5"/>
+  </g>
+  <g id="prompt-mid">
+    <rect x="80" y="152" width="260" height="150" rx="14" fill="#1e211e" stroke="#656b5d" stroke-width="1.5"/>
+  </g>
+  <g id="prompt">
+    <rect x="64" y="168" width="260" height="150" rx="14" fill="#232821" stroke="#a7aaa2" stroke-width="2"/>
+    <circle cx="96" cy="200" r="12" fill="none" stroke="#ff7b42" stroke-width="2.5"/>
+    <rect x="93" y="197" width="6" height="8" rx="1" fill="#ff7b42"/>
+    <text x="118" y="205" font-size="14" font-weight="700" fill="#f0eee7">KEYCHAIN</text>
+    <rect x="84" y="226" width="200" height="8" rx="4" fill="#353833"/>
+    <rect x="84" y="244" width="150" height="8" rx="4" fill="#353833"/>
+    <rect x="84" y="276" width="86" height="26" rx="6" fill="#141615" stroke="#a7aaa2" stroke-width="1.5"/>
+    <rect x="182" y="276" width="86" height="26" rx="6" fill="#ff7b42"/>
+    <rect x="200" y="286" width="50" height="6" rx="3" fill="#141615"/>
+  </g>
+  <g id="key" fill="none" stroke="#f0eee7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="330" cy="370" r="22"/>
+    <circle cx="330" cy="370" r="7" fill="#ff7b42" stroke="none"/>
+    <path d="M308 370 H220"/>
+    <path d="M244 370 V388"/>
+    <path d="M266 370 V384"/>
+  </g>
+  <g id="stamp">
+    <rect x="56" y="420" width="328" height="86" rx="12" fill="#1e211e" stroke="#a7aaa2" stroke-width="2"/>
+    <text x="76" y="448" font-size="11" letter-spacing="2" fill="#a7aaa2">NOTARIZATION</text>
+    <rect x="76" y="462" width="150" height="8" rx="4" fill="#353833"/>
+    <rect x="76" y="480" width="110" height="8" rx="4" fill="#353833"/>
+    <circle cx="326" cy="463" r="26" fill="#141615" stroke="#ff7b42" stroke-width="3"/>
+    <path d="M314 451 L338 475 M338 451 L314 475" stroke="#ff7b42" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="versions">
+    <path d="M56 560 H384" stroke="#353833" stroke-width="2"/>
+    <g fill="#141615" stroke="#a7aaa2" stroke-width="2">
+      <circle cx="56" cy="560" r="7"/>
+      <circle cx="165" cy="560" r="7"/>
+      <circle cx="274" cy="560" r="7"/>
+    </g>
+    <circle cx="384" cy="560" r="9" fill="#ff7b42"/>
+    <text x="56" y="594" font-size="12" fill="#a7aaa2" text-anchor="middle">0.1.1</text>
+    <text x="384" y="594" font-size="12" font-weight="700" fill="#f0eee7" text-anchor="middle">0.1.9</text>
+  </g>
+<path class="spark" fill="#ff7b42" style="animation-delay:-1.08s;animation-duration:3.51s" d="M47.9 299.5L49.6 303.7L53.8 305.3L49.6 306.9L47.9 311.2L46.3 306.9L42.1 305.3L46.3 303.7Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-0.03s;animation-duration:2.74s" d="M76.7 560.2L79.0 566.1L84.9 568.4L79.0 570.7L76.7 576.6L74.4 570.7L68.5 568.4L74.4 566.1Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.87s;animation-duration:2.60s" d="M201.7 342.2L204.4 349.3L211.5 352.0L204.4 354.7L201.7 361.8L198.9 354.7L191.9 352.0L198.9 349.3Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-1.92s;animation-duration:2.74s" d="M384.3 301.4L386.0 305.9L390.5 307.6L386.0 309.4L384.3 313.9L382.5 309.4L378.0 307.6L382.5 305.9Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.83s;animation-duration:1.95s" d="M61.4 119.9L63.1 124.3L67.5 126.1L63.1 127.8L61.4 132.2L59.7 127.8L55.2 126.1L59.7 124.3Z"/><path class="spark" fill="#f0eee7" style="animation-delay:-1.08s;animation-duration:1.88s" d="M197.3 322.0L200.4 330.0L208.3 333.1L200.4 336.1L197.3 344.1L194.2 336.1L186.3 333.1L194.2 330.0Z"/><path class="spark" fill="#ff7b42" style="animation-delay:-1.83s;animation-duration:2.97s" d="M388.8 562.9L390.2 566.6L393.9 568.1L390.2 569.5L388.8 573.3L387.3 569.5L383.6 568.1L387.3 566.6Z"/></svg>
